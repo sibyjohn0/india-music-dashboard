@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-28T08:58:43.466496+00:00",
+  "generated_at": "2026-11-29T08:42:27.663867+00:00",
   "counts": {
     "festivals": 25,
     "tours": 13,
     "marquee": 14,
-    "international": 8,
-    "indian": 30,
-    "new_this_run": 0
+    "international": 6,
+    "indian": 32,
+    "new_this_run": 7
   },
   "festivals": [
     {
@@ -44,19 +44,19 @@
     {
       "title": "Sunburn Festival",
       "type": "festival",
-      "key": "sunburn festival",
+      "key": "sunburn arena ft dj snake",
       "cities": [
-        "Mumbai"
+        "Bengaluru"
       ],
       "dates": [
         {
           "date": "2026-12-18",
           "date_obj": "2026-12-18",
-          "city": "Mumbai",
-          "venue": "Mahalaxmi Race Course",
+          "city": "Bengaluru",
+          "venue": "NICE Grounds",
           "time": "",
-          "price": "from ₹2,500",
-          "url": "https://in.bookmyshow.com/events/sunburn-festival-2026/ET00498558",
+          "price": "from ₹1,500",
+          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-dj-snake/ET00514999",
           "source": "bookmyshow"
         }
       ],
@@ -70,37 +70,6 @@
         "dance"
       ],
       "home_city": "Goa",
-      "origin": "international"
-    },
-    {
-      "title": "Lollapalooza India",
-      "type": "festival",
-      "key": "lollapalooza india",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2027-01-23",
-          "date_obj": "2027-01-23",
-          "city": "Mumbai",
-          "venue": "Mahalaxmi Race Course",
-          "time": "",
-          "price": "from ₹4,499",
-          "url": "https://in.bookmyshow.com/events/lollapalooza-india-2027/ET00513740",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2027-01-23",
-      "marquee": true,
-      "official_url": "https://www.lollapaloozaindia.com/",
-      "ig": "lollapaloozaind",
-      "season": "Jan – Mar",
-      "tags": [
-        "international",
-        "multi-genre"
-      ],
-      "home_city": "Mumbai",
       "origin": "international"
     },
     {
@@ -146,6 +115,27 @@
       ],
       "home_city": "Kisama, Nagaland",
       "origin": "indian"
+    },
+    {
+      "title": "Lollapalooza India",
+      "type": "festival",
+      "key": "lollapalooza india",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [],
+      "soonest": null,
+      "marquee": true,
+      "status": "dates TBA",
+      "official_url": "https://www.lollapaloozaindia.com/",
+      "ig": "lollapaloozaind",
+      "season": "Jan – Mar",
+      "tags": [
+        "international",
+        "multi-genre"
+      ],
+      "home_city": "Mumbai",
+      "origin": "international"
     },
     {
       "title": "Magnetic Fields Festival",
@@ -336,25 +326,79 @@
       "origin": "indian"
     },
     {
-      "title": "Horn OK Please - The Happiest Food Festival 17.0",
+      "title": "Olly Fest After Hours",
       "type": "festival",
-      "key": "horn ok please",
+      "key": "olly fest after hours",
       "cities": [
-        "Delhi"
+        "Mumbai"
       ],
       "dates": [
         {
-          "date": "2026-11-28",
-          "date_obj": "2026-11-28",
-          "city": "Delhi",
-          "venue": "",
-          "time": "12:00 PM",
-          "price": "₹299–₹1,899",
-          "url": "https://www.skillboxes.com/events/horn-ok-please-the-happiest-food-festival-17-0-sblmnevx",
-          "source": "skillboxes"
+          "date": "2026-11-29",
+          "date_obj": "2026-11-29",
+          "city": "Mumbai",
+          "venue": "East Indian Hall",
+          "time": "",
+          "price": "from ₹1,000",
+          "url": "https://in.bookmyshow.com/events/olly-fest-after-hours/ET00522993",
+          "source": "bookmyshow"
         }
       ],
-      "soonest": "2026-11-28",
+      "soonest": "2026-11-29",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Devgandharva Mahotsav 2026",
+      "type": "festival",
+      "key": "devgandharva mahotsav",
+      "cities": [
+        "Kalyan"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-11",
+          "date_obj": "2026-12-11",
+          "city": "Kalyan",
+          "venue": "Acharya Pralhad Keshav Atre RangMandir",
+          "time": "",
+          "price": "from ₹800",
+          "url": "https://in.bookmyshow.com/events/devgandharva-mahotsav-2026/et951jb72g",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2026-12-11",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Falcon Festival 2026",
+      "type": "festival",
+      "key": "falcon festival",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-11",
+          "date_obj": "2026-12-11",
+          "city": "Mumbai",
+          "venue": "Umrangso Golf Course",
+          "time": "",
+          "price": "from ₹1,500",
+          "url": "https://in.bookmyshow.com/events/falcon-festival/eth7z66t76",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2026-12-11",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -415,60 +459,6 @@
       "season": "",
       "tags": [],
       "origin": "indian"
-    },
-    {
-      "title": "Sunburn Arena ft. DJ Snake",
-      "type": "festival",
-      "key": "sunburn arena ft dj snake",
-      "cities": [
-        "Bengaluru"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-18",
-          "date_obj": "2026-12-18",
-          "city": "Bengaluru",
-          "venue": "NICE Grounds",
-          "time": "",
-          "price": "from ₹1,500",
-          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-dj-snake/ET00514999",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2026-12-18",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "international"
-    },
-    {
-      "title": "Sunburn Fest Closing Party Ft. HUGEL",
-      "type": "festival",
-      "key": "sunburn fest closing party ft hugel",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-20",
-          "date_obj": "2026-12-20",
-          "city": "Mumbai",
-          "venue": "MMRDA Grounds",
-          "time": "",
-          "price": "from ₹3,500",
-          "url": "https://in.bookmyshow.com/events/sunburn-festival-closing-party/et68z70ukf",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2026-12-20",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "international"
     },
     {
       "title": "HEYA FESTIVAL GOA",
@@ -579,25 +569,25 @@
       "origin": "indian"
     },
     {
-      "title": "Sunburn Arena Ft. Martin Garrix",
+      "title": "Johnny&Co Music Festival Ft.Charlie Puth & Ellie G",
       "type": "festival",
-      "key": "sunburn arena ft martin garrix",
+      "key": "johnny co music festival ft charlie puth ellie g",
       "cities": [
         "Mumbai"
       ],
       "dates": [
         {
-          "date": "2027-03-21",
-          "date_obj": "2027-03-21",
+          "date": "2027-02-13",
+          "date_obj": "2027-02-13",
           "city": "Mumbai",
-          "venue": "MMRDA Grounds",
+          "venue": "Mahalaxmi Race Course",
           "time": "",
-          "price": "from ₹1,750",
-          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-martin-garrix-mumbai/et3f4m680d",
+          "price": "from ₹4,499",
+          "url": "https://in.bookmyshow.com/events/johnnie-co-music-festival/etz57x87nj",
           "source": "bookmyshow"
         }
       ],
-      "soonest": "2027-03-21",
+      "soonest": "2027-02-13",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -634,158 +624,6 @@
     }
   ],
   "tours": [
-    {
-      "title": "Karan Kanchan's Kitty Party India Tour",
-      "type": "tour",
-      "key": "karan kanchan s kitty party india tour",
-      "cities": [
-        "Hyderabad"
-      ],
-      "dates": [
-        {
-          "date": "2026-11-28",
-          "date_obj": "2026-11-28",
-          "city": "Hyderabad",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "₹499–₹1,499",
-          "url": "https://www.skillboxes.com/events/karan-kanchan-kitty-party-india-tour-hyderabad-sbpxkvyd",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-11-28",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "Karan Kanchan's Kitty Party – India Tour",
-      "type": "tour",
-      "key": "karan kanchan s kitty party",
-      "cities": [
-        "Hyderabad"
-      ],
-      "dates": [
-        {
-          "date": "2026-11-28",
-          "date_obj": "2026-11-28",
-          "city": "Hyderabad",
-          "venue": "KING’DOME",
-          "time": "08:00 PM",
-          "price": "from ₹499",
-          "url": "https://www.skillboxes.com/events/karan-kanchan-s-kitty-party-india-tour-live-at-king-dome-sbrmzwno",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-11-28",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "Papon Live In Concert",
-      "type": "tour",
-      "key": "papon live in concert",
-      "cities": [
-        "Hyderabad",
-        "Kolkata",
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2026-11-28",
-          "date_obj": "2026-11-28",
-          "city": "Hyderabad",
-          "venue": "Venue to be announced",
-          "time": "13:30",
-          "price": "from ₹999",
-          "url": "https://www.district.in/events/papon-live-in-concert-hyderabad-2026",
-          "source": "district"
-        },
-        {
-          "date": "2026-12-12",
-          "date_obj": "2026-12-12",
-          "city": "Mumbai",
-          "venue": "Venue to be announced",
-          "time": "13:30",
-          "price": "from ₹999",
-          "url": "https://www.district.in/events/papon-live-in-concert-mumbai-2026",
-          "source": "district"
-        },
-        {
-          "date": "2027-01-23",
-          "date_obj": "2027-01-23",
-          "city": "Kolkata",
-          "venue": "Venue to be announced",
-          "time": "13:30",
-          "price": "from ₹999",
-          "url": "https://www.district.in/events/papon-live-in-concert-kolkata-2027",
-          "source": "district"
-        }
-      ],
-      "soonest": "2026-11-28",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "Rainburn: Adrift in India Tour",
-      "type": "tour",
-      "key": "rainburn adrift in india tour",
-      "cities": [
-        "Chennai",
-        "Goa",
-        "Guwahati"
-      ],
-      "dates": [
-        {
-          "date": "2026-11-28",
-          "date_obj": "2026-11-28",
-          "city": "Guwahati",
-          "venue": "Guwahati",
-          "time": "08:00 PM",
-          "price": "",
-          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-guwahati-sbgqdtrc",
-          "source": "skillboxes"
-        },
-        {
-          "date": "2026-12-04",
-          "date_obj": "2026-12-04",
-          "city": "Chennai",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "from ₹499",
-          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-chennai-sbgsiqyt",
-          "source": "skillboxes"
-        },
-        {
-          "date": "2026-12-11",
-          "date_obj": "2026-12-11",
-          "city": "Goa",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "from ₹499",
-          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-goa-sbgunogk",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-11-28",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
     {
       "title": "BENNY DAYAL Live in BENGALURU",
       "type": "tour",
@@ -844,6 +682,109 @@
         }
       ],
       "soonest": "2026-11-29",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Rainburn: Adrift in India Tour",
+      "type": "tour",
+      "key": "rainburn adrift in india tour",
+      "cities": [
+        "Chennai",
+        "Goa"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-04",
+          "date_obj": "2026-12-04",
+          "city": "Chennai",
+          "venue": "",
+          "time": "08:00 PM",
+          "price": "from ₹499",
+          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-chennai-sbgsiqyt",
+          "source": "skillboxes"
+        },
+        {
+          "date": "2026-12-11",
+          "date_obj": "2026-12-11",
+          "city": "Goa",
+          "venue": "",
+          "time": "08:00 PM",
+          "price": "from ₹499",
+          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-goa-sbgunogk",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-04",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Spitty: Hello World Tour (Mumbai)",
+      "type": "tour",
+      "key": "spitty hello world tour",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-06",
+          "date_obj": "2026-12-06",
+          "city": "Mumbai",
+          "venue": "Khar Social",
+          "time": "",
+          "price": "from ₹299",
+          "url": "https://in.bookmyshow.com/events/spitty-hello-world-tour-mumbai/ET00524247",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2026-12-06",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Papon Live In Concert",
+      "type": "tour",
+      "key": "papon live in concert",
+      "cities": [
+        "Kolkata",
+        "Mumbai"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-12",
+          "date_obj": "2026-12-12",
+          "city": "Mumbai",
+          "venue": "Venue to be announced",
+          "time": "13:30",
+          "price": "from ₹999",
+          "url": "https://www.district.in/events/papon-live-in-concert-mumbai-2026",
+          "source": "district"
+        },
+        {
+          "date": "2027-01-23",
+          "date_obj": "2027-01-23",
+          "city": "Kolkata",
+          "venue": "Venue to be announced",
+          "time": "13:30",
+          "price": "from ₹999",
+          "url": "https://www.district.in/events/papon-live-in-concert-kolkata-2027",
+          "source": "district"
+        }
+      ],
+      "soonest": "2026-12-12",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -950,33 +891,6 @@
       "origin": "indian"
     },
     {
-      "title": "Aditya Rikhari's Meri Paro India Tour",
-      "type": "tour",
-      "key": "aditya rikhari s meri paro india tour",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-19",
-          "date_obj": "2026-12-19",
-          "city": "Mumbai",
-          "venue": "DOME, SVP Stadium",
-          "time": "",
-          "price": "from ₹1,299",
-          "url": "https://in.bookmyshow.com/events/aditya-rikhari-s-meri-paro-india-tour-mumbai/et7ga0g7fe",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2026-12-19",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
       "title": "FlyHigh Band - Live In Concert",
       "type": "tour",
       "key": "flyhigh band",
@@ -1069,6 +983,60 @@
       "origin": "indian"
     },
     {
+      "title": "Lakhwinder Wadali India Tour",
+      "type": "tour",
+      "key": "lakhwinder wadali india tour",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [
+        {
+          "date": "2027-04-17",
+          "date_obj": "2027-04-17",
+          "city": "Mumbai",
+          "venue": "Shanmukhananda Hall",
+          "time": "",
+          "price": "from ₹499",
+          "url": "https://in.bookmyshow.com/events/lakhwinder-wadali-india-tour-mumbai/ET00514015",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2027-04-17",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Abhijeet Bhattacharya live in concert - 2027",
+      "type": "tour",
+      "key": "abhijeet bhattacharya live in concert",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [
+        {
+          "date": "2027-06-19",
+          "date_obj": "2027-06-19",
+          "city": "Mumbai",
+          "venue": "Shanmukhananda Hall",
+          "time": "",
+          "price": "from ₹999",
+          "url": "https://in.bookmyshow.com/events/abhijeet-bhattacharya-live-in-concert-2027/et724r7bkg",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2027-06-19",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "Last Minute India on Tour",
       "type": "tour",
       "key": "last minute india on tour",
@@ -1096,10 +1064,16 @@
       "origin": "indian"
     }
   ],
-  "new_this_run": [],
+  "new_this_run": [
+    "Olly Fest After Hours",
+    "Spitty: Hello World Tour (Mumbai)",
+    "Devgandharva Mahotsav 2026",
+    "Falcon Festival 2026",
+    "Johnny&Co Music Festival Ft.Charlie Puth & Ellie G",
+    "Lakhwinder Wadali India Tour",
+    "Abhijeet Bhattacharya live in concert - 2027"
+  ],
   "_all_keys": [
-    "horn ok please",
-    "karan kanchan s kitty party",
     "rainburn adrift in india tour",
     "renault hifaf festival pass",
     "khalid live in",
@@ -1111,21 +1085,23 @@
     "structure music festival",
     "flyhigh band",
     "the festival of lights",
-    "karan kanchan s kitty party india tour",
     "benny dayal live in",
     "parvati shangri",
     "last minute india on tour",
+    "olly fest after hours",
+    "spitty hello world tour",
+    "devgandharva mahotsav",
+    "falcon festival",
     "sunburn arena ft dj snake",
-    "sunburn festival",
-    "aditya rikhari s meri paro india tour",
-    "sunburn fest closing party ft hugel",
-    "lollapalooza india",
-    "sunburn arena ft martin garrix",
+    "johnny co music festival ft charlie puth ellie g",
     "ar rahman the wonderment tour live",
-    "papon live in concert",
+    "lakhwinder wadali india tour",
+    "abhijeet bhattacharya live in concert",
     "echoes of earth",
+    "papon live in concert",
     "gorillaz the mountain tour",
     "nh7 weekender",
+    "lollapalooza india",
     "magnetic fields festival",
     "ziro festival of music",
     "mahindra blues festival",

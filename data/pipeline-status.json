@@ -1,83 +1,83 @@
 {
-  "last_run": "2026-11-28T08:44:52.151201+00:00",
-  "overall": "ok",
+  "last_run": "2026-11-29T08:25:36.042769+00:00",
+  "overall": "partial",
   "sources": {
     "youtube": {
       "status": "ok",
       "records": 225,
-      "ms": 225355,
+      "ms": 209009,
       "error": null
     },
     "lastfm": {
       "status": "ok",
-      "records": 149,
-      "ms": 71557,
+      "records": 148,
+      "ms": 73960,
       "error": null
     },
     "radar": {
       "status": "ok",
       "records": 142,
-      "ms": 27,
+      "ms": 28,
       "error": null
     },
     "insights": {
       "status": "ok",
       "records": null,
-      "ms": 610,
+      "ms": 646,
       "error": null
     },
     "venue_analysis": {
       "status": "ok",
       "records": null,
-      "ms": 37,
+      "ms": 38,
       "error": null
     },
     "monthly_digest": {
       "status": "ok",
       "records": null,
-      "ms": 178,
+      "ms": 137,
       "error": null
     },
     "spotify": {
       "status": "ok",
-      "records": 71,
-      "ms": 51561,
+      "records": 67,
+      "ms": 46982,
       "error": null
     },
     "playlist_insights": {
       "status": "ok",
       "records": null,
-      "ms": 477,
+      "ms": 213113,
       "error": null
     },
     "playlist_insights_pages": {
       "status": "ok",
       "records": null,
-      "ms": 66,
+      "ms": 67,
       "error": null
     },
     "radar_social": {
       "status": "ok",
       "records": null,
-      "ms": 152,
+      "ms": 155,
       "error": null
     },
     "social": {
       "status": "ok",
-      "records": 319,
-      "ms": 21985,
+      "records": 317,
+      "ms": 21299,
       "error": null
     },
     "playboard": {
       "status": "ok",
       "records": null,
-      "ms": 50662,
+      "ms": 50671,
       "error": null
     },
     "jiosaavn": {
       "status": "ok",
       "records": null,
-      "ms": 1161,
+      "ms": 1165,
       "error": null
     },
     "events_paytm": {
@@ -89,43 +89,43 @@
     "news_rss": {
       "status": "ok",
       "records": null,
-      "ms": 22551,
+      "ms": 6051,
       "error": null
     },
     "news_page": {
       "status": "ok",
       "records": null,
-      "ms": 27,
+      "ms": 28,
       "error": null
     },
     "events_district": {
       "status": "ok",
       "records": 92,
-      "ms": 105756,
+      "ms": 105630,
       "error": null
     },
     "spotify_playwright": {
       "status": "ok",
       "records": 0,
-      "ms": 197835,
+      "ms": 197843,
       "error": null
     },
     "bookmyshow": {
       "status": "ok",
       "records": 32,
-      "ms": 41547,
+      "ms": 42149,
       "error": null
     },
     "skillboxes": {
       "status": "ok",
-      "records": 237,
-      "ms": 34875,
+      "records": 238,
+      "ms": 37932,
       "error": null
     },
     "events_thumpn": {
       "status": "ok",
       "records": 0,
-      "ms": 4762,
+      "ms": 4584,
       "error": null
     },
     "festivals_build": {
@@ -149,13 +149,55 @@
     "venues_pages": {
       "status": "ok",
       "records": null,
-      "ms": 31,
+      "ms": 32,
       "error": null
     },
     "radar_static": {
       "status": "ok",
       "records": null,
-      "ms": 24,
+      "ms": 25,
+      "error": null
+    },
+    "industry": {
+      "status": "failed",
+      "records": null,
+      "ms": 25,
+      "error": "ERROR: pip install requests"
+    },
+    "reviewers_editorial": {
+      "status": "ok",
+      "records": null,
+      "ms": 14875,
+      "error": null
+    },
+    "reviewers_podcasts": {
+      "status": "ok",
+      "records": null,
+      "ms": 10715,
+      "error": null
+    },
+    "reviewers_spotify": {
+      "status": "failed",
+      "records": null,
+      "ms": 600098,
+      "error": "timeout"
+    },
+    "reviewers_youtube": {
+      "status": "ok",
+      "records": null,
+      "ms": 172775,
+      "error": null
+    },
+    "reviewers_merge": {
+      "status": "ok",
+      "records": 1132,
+      "ms": 96,
+      "error": null
+    },
+    "reviewers_genre_summary": {
+      "status": "ok",
+      "records": null,
+      "ms": 72,
       "error": null
     }
   }

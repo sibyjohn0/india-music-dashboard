@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T08:49:49.734435+00:00",
-  "snapshot_date": "2026-11-28",
+  "generated_at": "2026-11-29T08:30:19.720120+00:00",
+  "snapshot_date": "2026-11-29",
   "cities": {
     "Mumbai": {
       "total_shows": 44,
@@ -27,7 +27,7 @@
           "price_min": 2500,
           "price_max": 4499,
           "next_date": "2026-12-18",
-          "growth": -1
+          "growth": 0
         },
         {
           "name": "MMRDA Grounds",
@@ -195,7 +195,7 @@
       "unlisted_shows": 0
     },
     "Bangalore": {
-      "total_shows": 74,
+      "total_shows": 73,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -310,7 +310,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 52
+      "unlisted_shows": 51
     },
     "Ahmedabad": {
       "total_shows": 2,
@@ -333,36 +333,6 @@
         }
       ],
       "unlisted_shows": 0
-    },
-    "Hyderabad": {
-      "total_shows": 11,
-      "venues": [
-        {
-          "name": "Venue to be announced",
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "2026-11-28",
-          "growth": 0
-        },
-        {
-          "name": "KING\u2019DOME",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "2026-11-28",
-          "growth": 0
-        },
-        {
-          "name": "Ayaan & Tushara",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "29 Nov Sun",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 8
     },
     "Goa": {
       "total_shows": 29,
@@ -438,8 +408,66 @@
       ],
       "unlisted_shows": 0
     },
+    "Dehradun": {
+      "total_shows": 4,
+      "venues": [
+        {
+          "name": "DEHARADUN",
+          "shows": 1,
+          "price_min": 349,
+          "price_max": 349,
+          "next_date": "29 Nov Sun",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 3
+    },
+    "Hyderabad": {
+      "total_shows": 10,
+      "venues": [
+        {
+          "name": "Ayaan & Tushara",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "29 Nov Sun",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 9
+    },
+    "Chennai": {
+      "total_shows": 4,
+      "venues": [
+        {
+          "name": "Watson\u2019s Chennai.",
+          "shows": 1,
+          "price_min": 300,
+          "price_max": 300,
+          "next_date": "22 Nov Sun",
+          "growth": 0
+        },
+        {
+          "name": "Edition 54",
+          "shows": 1,
+          "price_min": 379,
+          "price_max": 379,
+          "next_date": "29 Nov Sun",
+          "growth": 0
+        },
+        {
+          "name": "Watsons.pub Chennai.",
+          "shows": 1,
+          "price_min": 300,
+          "price_max": 300,
+          "next_date": "29 Nov Sun",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 1
+    },
     "Delhi": {
-      "total_shows": 39,
+      "total_shows": 40,
       "venues": [
         {
           "name": "PER SE ROOFTOP",
@@ -482,6 +510,14 @@
           "growth": 0
         },
         {
+          "name": "India Music Collective",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "27 Dec Sun",
+          "growth": null
+        },
+        {
           "name": "Room Xo",
           "shows": 1,
           "price_min": 999,
@@ -514,6 +550,14 @@
           "growth": 0
         },
         {
+          "name": "Agave Room",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "27 Nov Fri",
+          "growth": null
+        },
+        {
           "name": "KAI ROOM, GURGAON",
           "shows": 1,
           "price_min": 799,
@@ -538,51 +582,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 26
-    },
-    "Dehradun": {
-      "total_shows": 4,
-      "venues": [
-        {
-          "name": "DEHARADUN",
-          "shows": 1,
-          "price_min": 349,
-          "price_max": 349,
-          "next_date": "29 Nov Sun",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 3
-    },
-    "Chennai": {
-      "total_shows": 4,
-      "venues": [
-        {
-          "name": "Watson\u2019s Chennai.",
-          "shows": 1,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "22 Nov Sun",
-          "growth": 0
-        },
-        {
-          "name": "Edition 54",
-          "shows": 1,
-          "price_min": 379,
-          "price_max": 379,
-          "next_date": "29 Nov Sun",
-          "growth": 0
-        },
-        {
-          "name": "Watsons.pub Chennai.",
-          "shows": 1,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "29 Nov Sun",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 1
+      "unlisted_shows": 25
     },
     "Pune": {
       "total_shows": 11,
@@ -666,6 +666,11 @@
       "unlisted_shows": 4
     },
     "Mysuru": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
+    },
+    "Bir Khas": {
       "total_shows": 1,
       "venues": [],
       "unlisted_shows": 1
