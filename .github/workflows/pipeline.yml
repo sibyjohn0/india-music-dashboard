@@ -57,11 +57,36 @@ jobs:
           # xvfb gives headed Chromium a virtual display (thumpN blocks headless).
           xvfb-run -a python scripts/pipeline.py $FLAGS
 
+      - name: Process new "Submit Your Music" form submissions
+        id: submissions_digest
+        env:
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          python scripts/fetch_submissions.py
+          python scripts/process_submissions.py
+
+      - name: Send submissions digest
+        if: steps.submissions_digest.outputs.has_activity == 'true'
+        uses: dawidd6/action-send-mail@v2
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.GMAIL_USERNAME }}
+          password: ${{ secrets.GMAIL_APP_PASSWORD }}
+          to: sibyjohn0@gmail.com
+          from: ${{ secrets.GMAIL_USERNAME }}
+          subject: ${{ steps.submissions_digest.outputs.subject }}
+          body: ${{ steps.submissions_digest.outputs.body }}
+
       - name: Commit all data files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ news/ live/ venues/ radar.html playlists/ reviewers/
+          git add data/ news/ live/ venues/ radar.html playlists/ reviewers/ artists/
           git diff --cached --quiet || git commit -m "data: daily pipeline $(date -u '+%Y-%m-%d')"
           for i in 1 2 3 4 5; do
             git push && exit 0

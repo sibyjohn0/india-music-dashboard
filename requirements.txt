@@ -9,3 +9,5 @@ Pillow>=10.0         # generate_radar.py, generate_venues.py, generate_gigs_soci
 numpy>=1.24          # generate_radar.py, render_reel.py — frame arrays for image/reel compositing
 imageio>=2.31        # render_reel.py — reel/video encoding
 imageio-ffmpeg>=0.4  # bundled ffmpeg backend for imageio (system ffmpeg not installed on runners)
+google-auth>=2.23           # fetch_submissions.py — service-account read of the submit-form sheet
+google-api-python-client>=2.100  # fetch_submissions.py — Sheets API client
