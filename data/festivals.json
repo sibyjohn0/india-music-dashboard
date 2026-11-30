@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-29T08:42:27.663867+00:00",
+  "generated_at": "2026-11-30T09:53:39.917002+00:00",
   "counts": {
-    "festivals": 25,
-    "tours": 13,
+    "festivals": 27,
+    "tours": 16,
     "marquee": 14,
-    "international": 6,
-    "indian": 32,
-    "new_this_run": 7
+    "international": 7,
+    "indian": 36,
+    "new_this_run": 14
   },
   "festivals": [
     {
@@ -73,6 +73,37 @@
       "origin": "international"
     },
     {
+      "title": "Lollapalooza India",
+      "type": "festival",
+      "key": "lollapalooza india",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [
+        {
+          "date": "2027-01-23",
+          "date_obj": "2027-01-23",
+          "city": "Mumbai",
+          "venue": "Mahalaxmi Race Course",
+          "time": "",
+          "price": "from ₹4,499",
+          "url": "https://in.bookmyshow.com/events/lollapalooza-india-2027/ET00513740",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2027-01-23",
+      "marquee": true,
+      "official_url": "https://www.lollapaloozaindia.com/",
+      "ig": "lollapaloozaind",
+      "season": "Jan – Mar",
+      "tags": [
+        "international",
+        "multi-genre"
+      ],
+      "home_city": "Mumbai",
+      "origin": "international"
+    },
+    {
       "title": "Control ALT Delete",
       "type": "festival",
       "key": "control alt delete",
@@ -115,27 +146,6 @@
       ],
       "home_city": "Kisama, Nagaland",
       "origin": "indian"
-    },
-    {
-      "title": "Lollapalooza India",
-      "type": "festival",
-      "key": "lollapalooza india",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [],
-      "soonest": null,
-      "marquee": true,
-      "status": "dates TBA",
-      "official_url": "https://www.lollapaloozaindia.com/",
-      "ig": "lollapaloozaind",
-      "season": "Jan – Mar",
-      "tags": [
-        "international",
-        "multi-genre"
-      ],
-      "home_city": "Mumbai",
-      "origin": "international"
     },
     {
       "title": "Magnetic Fields Festival",
@@ -326,25 +336,23 @@
       "origin": "indian"
     },
     {
-      "title": "Olly Fest After Hours",
+      "title": "Waterfront Indie Film Festival (WIFF) 2026",
       "type": "festival",
-      "key": "olly fest after hours",
-      "cities": [
-        "Mumbai"
-      ],
+      "key": "waterfront indie film festival wiff",
+      "cities": [],
       "dates": [
         {
-          "date": "2026-11-29",
-          "date_obj": "2026-11-29",
-          "city": "Mumbai",
-          "venue": "East Indian Hall",
+          "date": "2026-11-30",
+          "date_obj": "2026-11-30",
+          "city": "",
+          "venue": "Versova",
           "time": "",
-          "price": "from ₹1,000",
-          "url": "https://in.bookmyshow.com/events/olly-fest-after-hours/ET00522993",
-          "source": "bookmyshow"
+          "price": "",
+          "url": "",
+          "source": "thumpn"
         }
       ],
-      "soonest": "2026-11-29",
+      "soonest": "2026-11-30",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -353,52 +361,25 @@
       "origin": "indian"
     },
     {
-      "title": "Devgandharva Mahotsav 2026",
+      "title": "India Music Collective -Tafreeh Festival",
       "type": "festival",
-      "key": "devgandharva mahotsav",
+      "key": "india music collective",
       "cities": [
-        "Kalyan"
+        "Delhi"
       ],
       "dates": [
         {
-          "date": "2026-12-11",
-          "date_obj": "2026-12-11",
-          "city": "Kalyan",
-          "venue": "Acharya Pralhad Keshav Atre RangMandir",
+          "date": "2026-12-06",
+          "date_obj": "2026-12-06",
+          "city": "Delhi",
+          "venue": "Project Otenga",
           "time": "",
-          "price": "from ₹800",
-          "url": "https://in.bookmyshow.com/events/devgandharva-mahotsav-2026/et951jb72g",
+          "price": "from ₹500",
+          "url": "https://in.bookmyshow.com/events/india-music-collective-tafreeh-festival/etxr4yx8o2",
           "source": "bookmyshow"
         }
       ],
-      "soonest": "2026-12-11",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "Falcon Festival 2026",
-      "type": "festival",
-      "key": "falcon festival",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-11",
-          "date_obj": "2026-12-11",
-          "city": "Mumbai",
-          "venue": "Umrangso Golf Course",
-          "time": "",
-          "price": "from ₹1,500",
-          "url": "https://in.bookmyshow.com/events/falcon-festival/eth7z66t76",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2026-12-11",
+      "soonest": "2026-12-06",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -426,6 +407,33 @@
         }
       ],
       "soonest": "2026-12-11",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Marga Music Festival 2026",
+      "type": "festival",
+      "key": "marga music festival",
+      "cities": [
+        "Kolkata"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-12",
+          "date_obj": "2026-12-12",
+          "city": "Kolkata",
+          "venue": "Behala Sarat Sadan",
+          "time": "",
+          "price": "from ₹100",
+          "url": "https://in.bookmyshow.com/events/marga-music-festival-2026/ET00521821",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2026-12-12",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -569,9 +577,36 @@
       "origin": "indian"
     },
     {
-      "title": "Johnny&Co Music Festival Ft.Charlie Puth & Ellie G",
+      "title": "OCHA Music Festival, Volume IV",
       "type": "festival",
-      "key": "johnny co music festival ft charlie puth ellie g",
+      "key": "ocha music festival volume iv",
+      "cities": [
+        "Kochi"
+      ],
+      "dates": [
+        {
+          "date": "2027-01-23",
+          "date_obj": "2027-01-23",
+          "city": "Kochi",
+          "venue": "",
+          "time": "04:00 PM",
+          "price": "₹799–₹2,499",
+          "url": "https://www.skillboxes.com/events/ocha-music-festival-volume-iv-sbvmavii",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2027-01-23",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Johnnie&Co Music Festival Ft.Charlie Puth & Ellie",
+      "type": "festival",
+      "key": "johnnie co music festival ft charlie puth ellie",
       "cities": [
         "Mumbai"
       ],
@@ -588,6 +623,33 @@
         }
       ],
       "soonest": "2027-02-13",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "international"
+    },
+    {
+      "title": "Sunburn Arena Ft. Martin Garrix",
+      "type": "festival",
+      "key": "sunburn arena ft martin garrix",
+      "cities": [
+        "Gurugram"
+      ],
+      "dates": [
+        {
+          "date": "2027-03-20",
+          "date_obj": "2027-03-20",
+          "city": "Gurugram",
+          "venue": "Leisure Valley Ground",
+          "time": "",
+          "price": "from ₹1,750",
+          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-martin-garrix-delhi/et603o994q",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2027-03-20",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -624,71 +686,6 @@
     }
   ],
   "tours": [
-    {
-      "title": "BENNY DAYAL Live in BENGALURU",
-      "type": "tour",
-      "key": "benny dayal live in",
-      "cities": [
-        "Bengaluru"
-      ],
-      "dates": [
-        {
-          "date": "2026-11-29",
-          "date_obj": "2026-11-29",
-          "city": "Bengaluru",
-          "venue": "",
-          "time": "07:00 PM",
-          "price": "₹499–₹3,999",
-          "url": "https://www.skillboxes.com/events/benny-dayal-live-in-bengaluru-sbcrcuwi",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-11-29",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "The MILF Tour",
-      "type": "tour",
-      "key": "the milf tour",
-      "cities": [
-        "Ahmedabad",
-        "Dehradun"
-      ],
-      "dates": [
-        {
-          "date": "2026-11-29",
-          "date_obj": "2026-11-29",
-          "city": "Dehradun",
-          "venue": "DEHARADUN",
-          "time": "08:00 PM",
-          "price": "from ₹349",
-          "url": "https://www.skillboxes.com/events/the-milf-tour-deharadun-sbqijikk",
-          "source": "skillboxes"
-        },
-        {
-          "date": "2026-12-25",
-          "date_obj": "2026-12-25",
-          "city": "Ahmedabad",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "from ₹349",
-          "url": "https://www.skillboxes.com/events/the-milf-tour-ahmedabad-sbqxrplz",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-11-29",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
     {
       "title": "Rainburn: Adrift in India Tour",
       "type": "tour",
@@ -728,25 +725,47 @@
       "origin": "indian"
     },
     {
-      "title": "Spitty: Hello World Tour (Mumbai)",
+      "title": "Diljit Dosanjh - RuPay Aura India Tour, Lucknow",
       "type": "tour",
-      "key": "spitty hello world tour",
+      "key": "diljit dosanjh",
       "cities": [
-        "Mumbai"
+        "Kolkata",
+        "Lucknow",
+        "New Chandigarh"
       ],
       "dates": [
         {
-          "date": "2026-12-06",
-          "date_obj": "2026-12-06",
-          "city": "Mumbai",
-          "venue": "Khar Social",
+          "date": "2026-12-05",
+          "date_obj": "2026-12-05",
+          "city": "Lucknow",
+          "venue": "19th National Jamboree Ground",
           "time": "",
-          "price": "from ₹299",
-          "url": "https://in.bookmyshow.com/events/spitty-hello-world-tour-mumbai/ET00524247",
+          "price": "from ₹3,499",
+          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-lucknow/et69avfrrm",
+          "source": "bookmyshow"
+        },
+        {
+          "date": "2026-12-12",
+          "date_obj": "2026-12-12",
+          "city": "New Chandigarh",
+          "venue": "International Cricket Stadium",
+          "time": "",
+          "price": "from ₹999",
+          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-chandigarh/et78u3755k",
+          "source": "bookmyshow"
+        },
+        {
+          "date": "2026-12-19",
+          "date_obj": "2026-12-19",
+          "city": "Kolkata",
+          "venue": "Vivekananda Yuba Bharati Krirangan",
+          "time": "",
+          "price": "from ₹499",
+          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-kolkata/et47y8p05r",
           "source": "bookmyshow"
         }
       ],
-      "soonest": "2026-12-06",
+      "soonest": "2026-12-05",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -891,6 +910,98 @@
       "origin": "indian"
     },
     {
+      "title": "Aditya Rikhari's Meri Paro India Tour",
+      "type": "tour",
+      "key": "aditya rikhari s meri paro india tour",
+      "cities": [
+        "Delhi",
+        "Kolkata"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-24",
+          "date_obj": "2026-12-24",
+          "city": "Kolkata",
+          "venue": "PC Chandra Garden",
+          "time": "",
+          "price": "from ₹999",
+          "url": "https://in.bookmyshow.com/events/aditya-rikhari-s-meri-paro-india-tour-kolkata/et3p28prw7",
+          "source": "bookmyshow"
+        },
+        {
+          "date": "2026-12-25",
+          "date_obj": "2026-12-25",
+          "city": "Delhi",
+          "venue": "Cricket Ground, Jawaharlal Nehru Stadium",
+          "time": "",
+          "price": "from ₹999",
+          "url": "https://in.bookmyshow.com/events/aditya-rikhari-s-meri-paro-india-tour-delhi/et0n1eg33e",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2026-12-24",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "The MILF Tour",
+      "type": "tour",
+      "key": "the milf tour",
+      "cities": [
+        "Ahmedabad"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-25",
+          "date_obj": "2026-12-25",
+          "city": "Ahmedabad",
+          "venue": "",
+          "time": "08:00 PM",
+          "price": "from ₹349",
+          "url": "https://www.skillboxes.com/events/the-milf-tour-ahmedabad-sbqxrplz",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-25",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "BLOND:ISH India Tour",
+      "type": "tour",
+      "key": "blond ish india tour",
+      "cities": [
+        "Delhi (NCR)"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-26",
+          "date_obj": "2026-12-26",
+          "city": "Delhi (NCR)",
+          "venue": "Venue To Be Announced",
+          "time": "",
+          "price": "from ₹2,000",
+          "url": "https://in.bookmyshow.com/events/blond-ish-india-tour-delhi-ncr/ET00524979",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2026-12-26",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "FlyHigh Band - Live In Concert",
       "type": "tour",
       "key": "flyhigh band",
@@ -910,6 +1021,33 @@
         }
       ],
       "soonest": "2026-12-26",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Kumar Sanu Live In Concert",
+      "type": "tour",
+      "key": "kumar sanu live in concert",
+      "cities": [
+        "Delhi"
+      ],
+      "dates": [
+        {
+          "date": "2027-01-16",
+          "date_obj": "2027-01-16",
+          "city": "Delhi",
+          "venue": "Yashobhoomi Convention Center",
+          "time": "",
+          "price": "from ₹1,999",
+          "url": "https://in.bookmyshow.com/events/kumar-sanu-live-in-concert/ET00500437",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2027-01-16",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -956,25 +1094,52 @@
       "origin": "international"
     },
     {
-      "title": "AR Rahman The Wonderment Tour Live",
+      "title": "Gotilo India Tour ft. Aditya Gadhvi",
       "type": "tour",
-      "key": "ar rahman the wonderment tour live",
+      "key": "gotilo india tour ft aditya gadhvi",
       "cities": [
-        "Ahmedabad"
+        "Delhi"
       ],
       "dates": [
         {
-          "date": "2027-03-27",
-          "date_obj": "2027-03-27",
-          "city": "Ahmedabad",
-          "venue": "Gift City",
+          "date": "2027-01-30",
+          "date_obj": "2027-01-30",
+          "city": "Delhi",
+          "venue": "Yashobhoomi Convention Center",
           "time": "",
-          "price": "from ₹999",
-          "url": "https://in.bookmyshow.com/events/ar-rahman-the-wonderment-tour-live-ahmedabad/ET00515069",
+          "price": "from ₹1,000",
+          "url": "https://in.bookmyshow.com/events/gotilo-india-tour-ft-aditya-gadhvi-delhi/eti8y1824x",
           "source": "bookmyshow"
         }
       ],
-      "soonest": "2027-03-27",
+      "soonest": "2027-01-30",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Madhubanti Bagchi  india Tour - This Is Who We Are",
+      "type": "tour",
+      "key": "madhubanti bagchi india tour",
+      "cities": [
+        "Kolkata"
+      ],
+      "dates": [
+        {
+          "date": "2027-01-30",
+          "date_obj": "2027-01-30",
+          "city": "Kolkata",
+          "venue": "Netaji In-Door Stadium",
+          "time": "",
+          "price": "from ₹499",
+          "url": "https://in.bookmyshow.com/events/madhubanti-bagchi-india-tour-this-is-who-we-are/ET00515965",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2027-01-30",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -987,21 +1152,21 @@
       "type": "tour",
       "key": "lakhwinder wadali india tour",
       "cities": [
-        "Mumbai"
+        "Kolkata"
       ],
       "dates": [
         {
-          "date": "2027-04-17",
-          "date_obj": "2027-04-17",
-          "city": "Mumbai",
-          "venue": "Shanmukhananda Hall",
+          "date": "2027-03-27",
+          "date_obj": "2027-03-27",
+          "city": "Kolkata",
+          "venue": "Venue To Be Announced",
           "time": "",
           "price": "from ₹499",
-          "url": "https://in.bookmyshow.com/events/lakhwinder-wadali-india-tour-mumbai/ET00514015",
+          "url": "https://in.bookmyshow.com/events/lakhwinder-wadali-india-tour-kolkata/ET00514014",
           "source": "bookmyshow"
         }
       ],
-      "soonest": "2027-04-17",
+      "soonest": "2027-03-27",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -1010,25 +1175,36 @@
       "origin": "indian"
     },
     {
-      "title": "Abhijeet Bhattacharya live in concert - 2027",
+      "title": "Rekha Bhardwaj Live in Kolkata",
       "type": "tour",
-      "key": "abhijeet bhattacharya live in concert",
+      "key": "rekha bhardwaj live in",
       "cities": [
-        "Mumbai"
+        "Delhi",
+        "Kolkata"
       ],
       "dates": [
         {
-          "date": "2027-06-19",
-          "date_obj": "2027-06-19",
-          "city": "Mumbai",
-          "venue": "Shanmukhananda Hall",
+          "date": "2027-03-27",
+          "date_obj": "2027-03-27",
+          "city": "Kolkata",
+          "venue": "Biswa Bangla Convention Centre",
           "time": "",
           "price": "from ₹999",
-          "url": "https://in.bookmyshow.com/events/abhijeet-bhattacharya-live-in-concert-2027/et724r7bkg",
+          "url": "https://in.bookmyshow.com/events/rekha-bhardwaj-live-in-kolkata/ET00521453",
+          "source": "bookmyshow"
+        },
+        {
+          "date": "2027-05-22",
+          "date_obj": "2027-05-22",
+          "city": "Delhi",
+          "venue": "Plenary Hall Bharat Mandapam",
+          "time": "",
+          "price": "from ₹1,599",
+          "url": "https://in.bookmyshow.com/events/rekha-bhardwaj-live-in-delhi/et1p29xz60",
           "source": "bookmyshow"
         }
       ],
-      "soonest": "2027-06-19",
+      "soonest": "2027-03-27",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -1037,25 +1213,25 @@
       "origin": "indian"
     },
     {
-      "title": "Last Minute India on Tour",
+      "title": "Sajna Ve Sajna - Gurdas Maan Tour, Delhi",
       "type": "tour",
-      "key": "last minute india on tour",
+      "key": "sajna ve sajna",
       "cities": [
-        "Bengaluru"
+        "Delhi"
       ],
       "dates": [
         {
-          "date": "TBA",
-          "date_obj": null,
-          "city": "Bengaluru",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "from ₹499",
-          "url": "https://www.skillboxes.com/events/last-minute-india-on-tour-bangalore-sbfrsfmv",
-          "source": "skillboxes"
+          "date": "2027-04-10",
+          "date_obj": "2027-04-10",
+          "city": "Delhi",
+          "venue": "Talkatora Stadium",
+          "time": "",
+          "price": "from ₹999",
+          "url": "https://in.bookmyshow.com/events/sajna-ve-sajna-gurdas-maan-tour-delhi/etqe8b7a07",
+          "source": "bookmyshow"
         }
       ],
-      "soonest": null,
+      "soonest": "2027-04-10",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -1065,43 +1241,56 @@
     }
   ],
   "new_this_run": [
-    "Olly Fest After Hours",
-    "Spitty: Hello World Tour (Mumbai)",
-    "Devgandharva Mahotsav 2026",
-    "Falcon Festival 2026",
-    "Johnny&Co Music Festival Ft.Charlie Puth & Ellie G",
-    "Lakhwinder Wadali India Tour",
-    "Abhijeet Bhattacharya live in concert - 2027"
+    "Waterfront Indie Film Festival (WIFF) 2026",
+    "OCHA Music Festival, Volume IV",
+    "Diljit Dosanjh - RuPay Aura India Tour, Lucknow",
+    "India Music Collective -Tafreeh Festival",
+    "Marga Music Festival 2026",
+    "Aditya Rikhari's Meri Paro India Tour",
+    "BLOND:ISH India Tour",
+    "Kumar Sanu Live In Concert",
+    "Gotilo India Tour ft. Aditya Gadhvi",
+    "Madhubanti Bagchi  india Tour - This Is Who We Are",
+    "Johnnie&Co Music Festival Ft.Charlie Puth & Ellie",
+    "Sunburn Arena Ft. Martin Garrix",
+    "Rekha Bhardwaj Live in Kolkata",
+    "Sajna Ve Sajna - Gurdas Maan Tour, Delhi"
   ],
   "_all_keys": [
+    "waterfront indie film festival wiff",
     "rainburn adrift in india tour",
     "renault hifaf festival pass",
     "khalid live in",
     "art connect fest",
     "jeremy zucker live in",
     "gaia 3 day festival pass",
+    "ocha music festival volume iv",
     "the milf tour",
     "heya festival",
     "structure music festival",
     "flyhigh band",
     "the festival of lights",
-    "benny dayal live in",
     "parvati shangri",
     "last minute india on tour",
-    "olly fest after hours",
-    "spitty hello world tour",
-    "devgandharva mahotsav",
-    "falcon festival",
+    "diljit dosanjh",
+    "india music collective",
+    "marga music festival",
     "sunburn arena ft dj snake",
-    "johnny co music festival ft charlie puth ellie g",
-    "ar rahman the wonderment tour live",
+    "aditya rikhari s meri paro india tour",
+    "blond ish india tour",
+    "kumar sanu live in concert",
+    "lollapalooza india",
+    "gotilo india tour ft aditya gadhvi",
+    "madhubanti bagchi india tour",
+    "johnnie co music festival ft charlie puth ellie",
+    "sunburn arena ft martin garrix",
     "lakhwinder wadali india tour",
-    "abhijeet bhattacharya live in concert",
+    "rekha bhardwaj live in",
+    "sajna ve sajna",
     "echoes of earth",
     "papon live in concert",
     "gorillaz the mountain tour",
     "nh7 weekender",
-    "lollapalooza india",
     "magnetic fields festival",
     "ziro festival of music",
     "mahindra blues festival",
