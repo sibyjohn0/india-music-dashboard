@@ -577,10 +577,10 @@ const DSS_CITY_ALIAS = {
   "navi mumbai":"Mumbai","andheri":"Mumbai","bandra":"Mumbai","thane":"Mumbai",
   "lb nagar":"Hyderabad","madhapur":"Hyderabad",
 };
-const DSS_TOP6 = ["Bengaluru","Mumbai","Delhi","Hyderabad","Pune","Chennai"];
+const DSS_TOP6 = ["Bengaluru","Mumbai","Delhi","Hyderabad","Pune","Goa"];
 const DSS_COLORS = {
   "Bengaluru":"#a78bfa","Mumbai":"#60a5fa","Delhi":"#34d399",
-  "Hyderabad":"#fbbf24","Pune":"#fb923c","Chennai":"#f87171",
+  "Hyderabad":"#fbbf24","Pune":"#fb923c","Goa":"#f87171",
 };
 const dssNorm = c => DSS_CITY_ALIAS[(c||"").toLowerCase()] || c;
 
@@ -607,7 +607,7 @@ function renderDiscoverShowsStrip(data) {
     if (!cityData[c]) cityData[c] = { count: 0, venues: {} };
     cityData[c].count++;
     const vn = (e.venue || "").trim();
-    if (vn && !/^(venue\s*tbc|tba|to be announced)$/i.test(vn)) {
+    if (vn && !/^(venue\s*tbc|tba|to be announced|venue to be (confirmed|announced))$/i.test(vn)) {
       cityData[c].venues[vn] = (cityData[c].venues[vn] || 0) + 1;
     }
   }
