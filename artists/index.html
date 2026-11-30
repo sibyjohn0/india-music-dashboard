@@ -57,7 +57,13 @@ footer{display:flex;flex-direction:column;gap:12px;padding:26px 32px;border-top:
 .artist-card.is-hidden{display:none}
 .artist-chart{margin:28px 0 10px}
 .city-card{scroll-margin-top:62px;border:2px solid #241B2E;border-radius:12px;background:#fff;box-shadow:4px 4px 0 #241B2E;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:10px}
-.artist-flat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:4px 0 10px}
+.artist-flat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:4px 0 10px;align-items:start}
+.spotlight-section{margin:20px 0 28px}
+.spotlight-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#FF4D8D}
+.spotlight-sub{font-size:13px;color:#574C63;margin:4px 0 14px}
+.spotlight-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;align-items:start}
+.spotlight-card{scroll-margin-top:62px;border:2px solid #241B2E;border-radius:12px;background:#fff;box-shadow:4px 4px 0 #FF4D8D;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:10px}
+
 @media(max-width:600px){.artist-flat-grid{grid-template-columns:1fr}}
 .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
 .city-tag{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#241B2E;background:#E3F1FF;border:1.5px solid #241B2E;border-radius:999px;padding:3px 9px;vertical-align:middle}
@@ -65,6 +71,13 @@ footer{display:flex;flex-direction:column;gap:12px;padding:26px 32px;border-top:
 .chart-name{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:16px;color:#241B2E;margin:0}
 .chart-note{font-size:14px;color:#574C63;margin:0}
 .chart-player iframe{width:100%;border:0;border-radius:12px;display:block}
+.chart-preview{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#241B2E;cursor:pointer}
+.chart-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.tile-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.tile-initial{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(90px,45%,160px);line-height:1;color:#fff;opacity:.3}
+.play-trigger{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:999px;border:2px solid #241B2E;background:#FF4D8D;color:#241B2E;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 #241B2E;transition:transform .12s}
+.chart-preview:hover .play-trigger{transform:scale(1.08)}
+.chart-preview iframe{width:100%;border:0;border-radius:12px;display:block;aspect-ratio:auto}
 html{scroll-behavior:smooth}
 </style>
   <style id="mnav-css">.mnav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;background:rgba(19,19,26,.72);border:1px solid var(--border);border-radius:11px;cursor:pointer;padding:0 11px}
@@ -109,13 +122,56 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
       <div class="filter-row"><span class="filter-label">City</span><div class="filter-pills"><button type="button" class="filter-pill is-active" data-city="">All</button><button type="button" class="filter-pill" data-city="across-india">Across India <span class="pill-count">44</span></button><button type="button" class="filter-pill" data-city="diaspora">Diaspora <span class="pill-count">2</span></button><button type="button" class="filter-pill" data-city="mumbai">Mumbai <span class="pill-count">5</span></button><button type="button" class="filter-pill" data-city="assam">Assam <span class="pill-count">3</span></button><button type="button" class="filter-pill" data-city="tripura">Tripura <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-city="bengaluru">Bengaluru <span class="pill-count">3</span></button><button type="button" class="filter-pill" data-city="maharashtra">Maharashtra <span class="pill-count">4</span></button><button type="button" class="filter-pill" data-city="kolkata">Kolkata <span class="pill-count">2</span></button><button type="button" class="filter-pill" data-city="rajasthan">Rajasthan <span class="pill-count">2</span></button><button type="button" class="filter-pill" data-city="chandigarh">Chandigarh <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-city="gurgaon">Gurgaon <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-city="himachal">Himachal <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-city="kerala">Kerala <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-city="madhya-pradesh">Madhya Pradesh <span class="pill-count">1</span></button></div></div>
       <div class="filter-row"><span class="filter-label">Genre</span><div class="filter-pills"><button type="button" class="filter-pill is-active" data-genre="">All</button><button type="button" class="filter-pill" data-genre="indie-pop">Indie-pop <span class="pill-count">20</span></button><button type="button" class="filter-pill" data-genre="hip-hop">Hip-hop <span class="pill-count">9</span></button><button type="button" class="filter-pill" data-genre="pop">Pop <span class="pill-count">4</span></button><button type="button" class="filter-pill" data-genre="classical-fusion">Classical/Fusion <span class="pill-count">5</span></button><button type="button" class="filter-pill" data-genre="electronic">Electronic <span class="pill-count">4</span></button><button type="button" class="filter-pill" data-genre="indie">Indie <span class="pill-count">2</span></button><button type="button" class="filter-pill" data-genre="r-b-soul">R&B / Soul <span class="pill-count">2</span></button><button type="button" class="filter-pill" data-genre="alt-rock">Alt rock <span class="pill-count">5</span></button><button type="button" class="filter-pill" data-genre="drum-bass">Drum & Bass <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="electropop">Electropop <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="folk">Folk <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="hindi-fusion">Hindi Fusion <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="indie-rock">Indie rock <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="pop-rock">Pop/Rock <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="psychedelic-rock">Psychedelic rock <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="rap">Rap <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="metal">Metal <span class="pill-count">1</span></button></div></div>
     </div>
-    <div class="artist-chart">
+      <div class="spotlight-section">
+    <div class="spotlight-eyebrow">Recently featured</div>
+    <p class="spotlight-sub">New artists we've added, updated as submissions come in.</p>
+    <div class="spotlight-grid">
+<article class="spotlight-card" id="spotlight-aniruddh-ahire" data-city="maharashtra" data-genre="indie-pop">
+            <h3 class="chart-name">Aniruddh Ahire</h3>
+            <div class="tag-row"><span class="city-tag">Maharashtra</span><span class="artist-tag">Indie-pop</span></div>
+            <p class="chart-note">Independent artist from Nashik. Debut single, "Teri Adayein."</p>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/6rcN0k8kQufvFLZg2cGzFN?utm_source=generator" data-title="Aniruddh Ahire on Spotify"><div class="tile-placeholder" style="background:#fb923c"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
+            <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/6rcN0k8kQufvFLZg2cGzFN" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/@aniruddhahire143" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/aniruddhahire_/" target="_blank" rel="noopener">Instagram</a></div>
+          </article>
+<article class="spotlight-card" id="spotlight-joy-goldar" data-city="diaspora" data-genre="metal">
+            <h3 class="chart-name">Joy Goldar</h3>
+            <div class="tag-row"><span class="city-tag">Delhi diaspora · Sweden</span><span class="artist-tag">Metal</span></div>
+            <p class="chart-note">Delhi-origin musician based in Sweden, blending synthwave and metal.</p>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/3HQ2WXnIWu56BMcTmG4zcI?utm_source=generator" data-title="Joy Goldar on Spotify"><div class="tile-placeholder" style="background:#a78bfa"><span class="tile-initial">J</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
+            <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/3HQ2WXnIWu56BMcTmG4zcI" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/@joy211191" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/joy211191/" target="_blank" rel="noopener">Instagram</a></div>
+          </article>
+<article class="spotlight-card" id="spotlight-aj-kurano" data-city="across-india" data-genre="indie-pop">
+            <h3 class="chart-name">AJ Kurano</h3>
+            <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
+            <p class="chart-note">Independent Hindi indie-pop artist.</p>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/1cmeVR0N5EIjWfW2QT1Yn8?utm_source=generator" data-title="AJ Kurano on Spotify"><div class="tile-placeholder" style="background:#34d399"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
+            <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/1cmeVR0N5EIjWfW2QT1Yn8" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://youtube.com/@ajkurano" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/ajkurano.pvt" target="_blank" rel="noopener">Instagram</a></div>
+          </article>
+<article class="spotlight-card" id="spotlight-another-bedroom-project" data-city="tripura" data-genre="alt-rock">
+            <h3 class="chart-name">Another Bedroom Project</h3>
+            <div class="tag-row"><span class="city-tag">Tripura</span><span class="artist-tag">Alt rock</span></div>
+            <p class="chart-note">Four-piece Hindi indie rock band from Agartala, guitar-driven songs with introspective lyrics. Latest singles, "Musafir" and "Firaaq."</p>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/7dBRSh7IxGtRgPFfo13U6b?utm_source=generator" data-title="Another Bedroom Project on Spotify"><div class="tile-placeholder" style="background:#fb923c"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
+            <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/7dBRSh7IxGtRgPFfo13U6b" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://www.youtube.com/watch?v=txY9x249jg8" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/anotherbedroomproject/" target="_blank" rel="noopener">Instagram</a></div>
+          </article>
+    </div>
+  </div>
+
+<div class="artist-chart">
       <div class="artist-flat-grid">
         <article class="city-card" id="aniruddh-ahire" data-city="maharashtra" data-genre="indie-pop">
             <h3 class="chart-name">Aniruddh Ahire</h3>
             <div class="tag-row"><span class="city-tag">Maharashtra</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Independent artist from Nashik. Debut single, "Teri Adayein."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/6rcN0k8kQufvFLZg2cGzFN?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Aniruddh Ahire on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/6rcN0k8kQufvFLZg2cGzFN?utm_source=generator" data-title="Aniruddh Ahire on Spotify"><div class="tile-placeholder" style="background:#fb923c"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/6rcN0k8kQufvFLZg2cGzFN" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@aniruddhahire143" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/aniruddhahire_/" target="_blank" rel="noopener">Instagram</a></div>
@@ -124,7 +180,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Joy Goldar</h3>
             <div class="tag-row"><span class="city-tag">Delhi diaspora · Sweden</span><span class="artist-tag">Metal</span></div>
             <p class="chart-note">Delhi-origin musician based in Sweden, blending synthwave and metal.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/3HQ2WXnIWu56BMcTmG4zcI?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Joy Goldar on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/3HQ2WXnIWu56BMcTmG4zcI?utm_source=generator" data-title="Joy Goldar on Spotify"><div class="tile-placeholder" style="background:#a78bfa"><span class="tile-initial">J</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/3HQ2WXnIWu56BMcTmG4zcI" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@joy211191" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/joy211191/" target="_blank" rel="noopener">Instagram</a></div>
@@ -133,7 +189,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">AJ Kurano</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Independent Hindi indie-pop artist.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/1cmeVR0N5EIjWfW2QT1Yn8?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="AJ Kurano on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/1cmeVR0N5EIjWfW2QT1Yn8?utm_source=generator" data-title="AJ Kurano on Spotify"><div class="tile-placeholder" style="background:#34d399"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/1cmeVR0N5EIjWfW2QT1Yn8" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@ajkurano" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/ajkurano.pvt" target="_blank" rel="noopener">Instagram</a></div>
@@ -142,7 +198,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Another Bedroom Project</h3>
             <div class="tag-row"><span class="city-tag">Tripura</span><span class="artist-tag">Alt rock</span></div>
             <p class="chart-note">Four-piece Hindi indie rock band from Agartala, guitar-driven songs with introspective lyrics. Latest singles, "Musafir" and "Firaaq."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/7dBRSh7IxGtRgPFfo13U6b?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Another Bedroom Project on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/7dBRSh7IxGtRgPFfo13U6b?utm_source=generator" data-title="Another Bedroom Project on Spotify"><div class="tile-placeholder" style="background:#fb923c"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/7dBRSh7IxGtRgPFfo13U6b" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/watch?v=txY9x249jg8" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/anotherbedroomproject/" target="_blank" rel="noopener">Instagram</a></div>
@@ -151,7 +207,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Maya</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Independent pop artist blending catchy melodies with dreamy, playful romance in Hindi and English. Latest single, "Itr Si."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/2Uclpp03Km8G15FZLa97VQ?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Maya on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/2Uclpp03Km8G15FZLa97VQ?utm_source=generator" data-title="Maya on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028a77d00be69b905b1ba13675" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/2Uclpp03Km8G15FZLa97VQ" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@itsMaya.06" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -159,7 +215,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">The Sukoon Lab</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Classical/Fusion</span></div>
             <p class="chart-note">Urdu poetry and Hindi melodies through soulful ghazals and indie fusion, preserving the original poetry in a sound for today's listeners.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/7iVKJNBCpjJNBDYlTeuj5M?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="The Sukoon Lab on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/7iVKJNBCpjJNBDYlTeuj5M?utm_source=generator" data-title="The Sukoon Lab on Spotify"><div class="tile-placeholder" style="background:#60a5fa"><span class="tile-initial">T</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/7iVKJNBCpjJNBDYlTeuj5M" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@thesukoonlab" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/the.sukoon.lab/" target="_blank" rel="noopener">Instagram</a></div>
@@ -168,7 +224,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">SXNDHU</h3>
             <div class="tag-row"><span class="city-tag">Punjabi diaspora · Canada</span><span class="artist-tag">Hip-hop</span></div>
             <p class="chart-note">Punjabi hip-hop artist based in Surrey, BC. Latest single, "Immortal," alongside "Respect Code."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/7Mi8RpF66gGb90bb3B1kbb?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="SXNDHU on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/7Mi8RpF66gGb90bb3B1kbb?utm_source=generator" data-title="SXNDHU on Spotify"><div class="tile-placeholder" style="background:#34d399"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/7Mi8RpF66gGb90bb3B1kbb" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@sxndhuuuuu" target="_blank" rel="noopener">YouTube</a>
           <a href="https://instagram.com/sxndhu.604" target="_blank" rel="noopener">Instagram</a></div>
@@ -177,7 +233,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">AlterV</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Alt rock</span></div>
             <p class="chart-note">Alternative/indie rock project, 15 years in the making from first picking up a guitar as a Nirvana fan to a debut release; also a game developer.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/3mObqdfnAj2DMglbD0K5GW?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="AlterV on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/3mObqdfnAj2DMglbD0K5GW?utm_source=generator" data-title="AlterV on Spotify"><div class="tile-placeholder" style="background:#fbbf24"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/3mObqdfnAj2DMglbD0K5GW" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@AlterVmusic" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/altervmusic/" target="_blank" rel="noopener">Instagram</a></div>
@@ -186,7 +242,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">RangaBoom</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Electronic</span></div>
             <p class="chart-note">Carnatic violin fused with peak-time techno; track "Carnatechno," self-released, made with AI tools (disclosed) on a paid Suno plan.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/3vsY0WTIZFK8LvcWB8fHub?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="RangaBoom on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/3vsY0WTIZFK8LvcWB8fHub?utm_source=generator" data-title="RangaBoom on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024b84acef20fc6726ccd9a03a" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/3vsY0WTIZFK8LvcWB8fHub" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@Ranga_Boom" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/ranga.boom" target="_blank" rel="noopener">Instagram</a></div>
@@ -195,7 +251,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Himanshu Kohli</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Hip-hop</span></div>
             <p class="chart-note">Punjabi hip-hop track about a rebellious, independent new-age woman who refuses to be tamed; single "Bawaal Tuu Jugni."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/17HD2nWhLWdCuAwhI66pZY?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Himanshu Kohli on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/17HD2nWhLWdCuAwhI66pZY?utm_source=generator" data-title="Himanshu Kohli on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023972e2e8fcc31836e7c7413e" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/17HD2nWhLWdCuAwhI66pZY" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@himanshukohli" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/himanshukohli" target="_blank" rel="noopener">Instagram</a></div>
@@ -204,7 +260,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Dambeatz</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Hip-hop</span></div>
             <p class="chart-note">Producer and sound artist with collaborations spanning the USA, UK, Spain, South Africa and India.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/2QFjDEq0KUgwDcSRChXakE?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Dambeatz on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/2QFjDEq0KUgwDcSRChXakE?utm_source=generator" data-title="Dambeatz on Spotify"><div class="tile-placeholder" style="background:#34d399"><span class="tile-initial">D</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/2QFjDEq0KUgwDcSRChXakE" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@dambeatz.official" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/dam.beatz" target="_blank" rel="noopener">Instagram</a></div>
@@ -213,7 +269,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">It's R∆MBO</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Debut single, "Chand Pe Chalogi," a Hindi track by It's R∆MBO.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/album/27PPFmqQM6v2EOdFdRNijf?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="It's R∆MBO on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/album/27PPFmqQM6v2EOdFdRNijf?utm_source=generator" data-title="It's R∆MBO on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e4f4b6dd5b8468d2570e4ba4" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/album/27PPFmqQM6v2EOdFdRNijf" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@rambo-xk5yw" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -221,7 +277,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Anuraj Dadhich</h3>
             <div class="tag-row"><span class="city-tag">Mumbai</span><span class="artist-tag">Alt rock</span></div>
             <p class="chart-note">Composer and producer who scores short films and theatre, working between music and visuals. Latest single, "This Is the End."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/5QVkjGKhA6kxQqe81xRFzW?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Anuraj Dadhich on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/5QVkjGKhA6kxQqe81xRFzW?utm_source=generator" data-title="Anuraj Dadhich on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e025a2636bb1c187f1b7e3a9ecf" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/2NWBvrgp8yh8ikWdeCPiBd" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@anurajdadhich7079" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/anurajdadhich" target="_blank" rel="noopener">Instagram</a></div>
@@ -230,7 +286,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Samriddh pratap singh</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Debut single, "Dur Khadi Sharmana," a Hindi track composed, written and sung by Samriddh pratap singh.</p>
-            <div class="chart-player"><iframe src="https://www.youtube.com/embed/vH3ljiTrRdE" width="100%" height="315" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Samriddh pratap singh on YouTube"></iframe></div>
+            <div class="chart-preview" data-embed="https://www.youtube.com/embed/vH3ljiTrRdE" data-title="Samriddh pratap singh on YouTube"><img src="https://img.youtube.com/vi/vH3ljiTrRdE/hqdefault.jpg" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a href="https://youtube.com/@samriddhpratapsingh8270" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/samr.iddhpratap" target="_blank" rel="noopener">Instagram</a></div>
           </article>
@@ -238,7 +294,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Preet Bhanushali</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Independent Hindi music producer, composer, lyricist and vocalist. Latest single, "Jogiyaa."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/3As0Cr80wvhusEs1QTzdTX?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Preet Bhanushali on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/3As0Cr80wvhusEs1QTzdTX?utm_source=generator" data-title="Preet Bhanushali on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02bf77ab68dd4f552eefae9235" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/3As0Cr80wvhusEs1QTzdTX" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@aayurecords" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/say__musicc" target="_blank" rel="noopener">Instagram</a></div>
@@ -247,7 +303,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Sourish Singh</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Independent Hindi artist, turning poetry into song.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/6PvfZyE7VL9PlEqb2SeQkw?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Sourish Singh on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/6PvfZyE7VL9PlEqb2SeQkw?utm_source=generator" data-title="Sourish Singh on Spotify"><div class="tile-placeholder" style="background:#f87171"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/6PvfZyE7VL9PlEqb2SeQkw" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@sourishxsingh" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -255,7 +311,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">SamVro</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">R&B / Soul</span></div>
             <p class="chart-note">Independent Hindi music producer and artist blending lofi, trap and experimental sound.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/0AbaEgtXvMg7OrjC5vVRvg?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="SamVro on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/0AbaEgtXvMg7OrjC5vVRvg?utm_source=generator" data-title="SamVro on Spotify"><div class="tile-placeholder" style="background:#fb923c"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/0AbaEgtXvMg7OrjC5vVRvg" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@samvro" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/sangami_13" target="_blank" rel="noopener">Instagram</a></div>
@@ -264,7 +320,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Mangesh Ghatpande</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">R&B / Soul</span></div>
             <p class="chart-note">Independent Hindi artist. Latest single, "Baarishon Ki Boondon Mein," an original romantic ballad.</p>
-            <div class="chart-player"><iframe src="https://www.youtube.com/embed/fKKnTp6gkJc" width="100%" height="315" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Mangesh Ghatpande on YouTube"></iframe></div>
+            <div class="chart-preview" data-embed="https://www.youtube.com/embed/fKKnTp6gkJc" data-title="Mangesh Ghatpande on YouTube"><img src="https://img.youtube.com/vi/fKKnTp6gkJc/hqdefault.jpg" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a href="https://youtu.be/fKKnTp6gkJc" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/mangesh_rg" target="_blank" rel="noopener">Instagram</a></div>
           </article>
@@ -273,7 +329,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Across India</span></div>
             
             <p class="chart-note">Independent Hindi artist. Latest single, "Tu Dariya Hai Jiska, Koi Ant Nahi."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/1mCFQNxf0w3wcOYYnr2EqV?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="SUKOONBYAJIT on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/1mCFQNxf0w3wcOYYnr2EqV?utm_source=generator" data-title="SUKOONBYAJIT on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0274429f1fd4715bc0619ff499" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/1mCFQNxf0w3wcOYYnr2EqV" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@SUKOONBYAJIT" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -281,7 +337,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Shubham Bharti</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Classical/Fusion</span></div>
             <p class="chart-note">Independent singer-songwriter and producer blending Indian classical melodies with electro-pop. Latest single, "RAAR".</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/6Eg7ybH9CngAoprNXJCi4s?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Shubham Bharti on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/6Eg7ybH9CngAoprNXJCi4s?utm_source=generator" data-title="Shubham Bharti on Spotify"><div class="tile-placeholder" style="background:#FF4D8D"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/6Eg7ybH9CngAoprNXJCi4s" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@shubhambhartiofficial" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/shubhambhartimusic" target="_blank" rel="noopener">Instagram</a></div>
@@ -291,7 +347,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Across India</span></div>
             
             <p class="chart-note">Independent Haryanvi and Hindi artist. Emotional tracks about memory and what stays after someone leaves, including "Aadat" and "Without You".</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/4iaiOcFO8zvp5w6cRLJMxa?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Himansh Bhardwaj on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/4iaiOcFO8zvp5w6cRLJMxa?utm_source=generator" data-title="Himansh Bhardwaj on Spotify"><div class="tile-placeholder" style="background:#FF4D8D"><span class="tile-initial">H</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/4iaiOcFO8zvp5w6cRLJMxa" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@its_himanshbhardwaj" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/himanshere" target="_blank" rel="noopener">Instagram</a></div>
@@ -301,7 +357,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Across India</span></div>
             
             <p class="chart-note">Punjabi artist. Latest single "2 Kudiyan".</p>
-            <div class="chart-player"><iframe src="https://www.youtube.com/embed/TfMPYnZvYRs" width="100%" height="315" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Razdeep on YouTube"></iframe></div>
+            <div class="chart-preview" data-embed="https://www.youtube.com/embed/TfMPYnZvYRs" data-title="Razdeep on YouTube"><img src="https://img.youtube.com/vi/TfMPYnZvYRs/hqdefault.jpg" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a href="https://youtu.be/TfMPYnZvYRs" target="_blank" rel="noopener">YouTube</a></div>
           </article>
         <article class="city-card" id="samaksh" data-city="across-india" data-genre="">
@@ -309,7 +365,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Across India</span></div>
             
             <p class="chart-note">Singer-songwriter, composer and lyricist.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/1JvSsV27Zvlivwd0j6AtGn?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Samaksh on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/1JvSsV27Zvlivwd0j6AtGn?utm_source=generator" data-title="Samaksh on Spotify"><div class="tile-placeholder" style="background:#f87171"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/1JvSsV27Zvlivwd0j6AtGn" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@samakshmusic" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/samaksh.music/" target="_blank" rel="noopener">Instagram</a></div>
@@ -319,7 +375,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Across India</span></div>
             
             <p class="chart-note">A three-member project that refuses a single genre, making whatever feels right to all three.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/6Vh8yE4JXTK487PT6Caabc?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Teen Nakaab on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/6Vh8yE4JXTK487PT6Caabc?utm_source=generator" data-title="Teen Nakaab on Spotify"><div class="tile-placeholder" style="background:#7C3AED"><span class="tile-initial">T</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/6Vh8yE4JXTK487PT6Caabc" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@TeenNakaab" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/teennakaab" target="_blank" rel="noopener">Instagram</a></div>
@@ -329,7 +385,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Across India</span></div>
             
             <p class="chart-note">Independent artist chasing the room-full-of-people-singing-your-song feeling.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/2LvFosNHivqziTEeANRf1a?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Aaryan More on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/2LvFosNHivqziTEeANRf1a?utm_source=generator" data-title="Aaryan More on Spotify"><div class="tile-placeholder" style="background:#f87171"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/2LvFosNHivqziTEeANRf1a" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtu.be/Iq8Oin5yQ6k" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/musicwithaaryan" target="_blank" rel="noopener">Instagram</a></div>
@@ -338,7 +394,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">KĀYA SOUND</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Electronic</span></div>
             <p class="chart-note">Independent Indian electronic crossover: Hindi romantic longing recast as melodic deep-house. Latest single, "Rang," with Nripanka and P.A.R.I.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/1qm9gZk35ueliEdG2vWskm?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="KĀYA SOUND on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/1qm9gZk35ueliEdG2vWskm?utm_source=generator" data-title="KĀYA SOUND on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021c8db79577e409854d4ab1bf" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/1qm9gZk35ueliEdG2vWskm" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.instagram.com/kayasoundofficial" target="_blank" rel="noopener">Instagram</a></div>
           </article>
@@ -346,14 +402,14 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Dhundh</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie</span></div>
             <p class="chart-note">Hindi indie. Debut single "Woh Raat", quiet emotion over noise.</p>
-            <div class="chart-player"><iframe src="https://www.youtube.com/embed/B7SnmC6r60g" width="100%" height="315" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Dhundh on YouTube"></iframe></div>
+            <div class="chart-preview" data-embed="https://www.youtube.com/embed/B7SnmC6r60g" data-title="Dhundh on YouTube"><img src="https://img.youtube.com/vi/B7SnmC6r60g/hqdefault.jpg" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a href="https://youtu.be/B7SnmC6r60g" target="_blank" rel="noopener">YouTube</a></div>
           </article>
         <article class="city-card" id="jaybird" data-city="across-india" data-genre="indie-pop">
             <h3 class="chart-name">Jaybird</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Singer-songwriter and producer. "Rehne Do," an indie-pop single about the ache of separating from someone you love, released under Eros Now Music.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/3EI4jsR5lm6RPh8tOdzTd5?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Jaybird on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/3EI4jsR5lm6RPh8tOdzTd5?utm_source=generator" data-title="Jaybird on Spotify"><div class="tile-placeholder" style="background:#7C3AED"><span class="tile-initial">J</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/3EI4jsR5lm6RPh8tOdzTd5" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.instagram.com/music_jaybird" target="_blank" rel="noopener">Instagram</a></div>
           </article>
@@ -361,7 +417,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Siddharth Landge</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Marathi indie-pop. Composer, producer, arranger, mixing and mastering engineer, all in one.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/3UemuMthSXsGSJ4U5LVXFc?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Siddharth Landge on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/3UemuMthSXsGSJ4U5LVXFc?utm_source=generator" data-title="Siddharth Landge on Spotify"><div class="tile-placeholder" style="background:#a78bfa"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/3UemuMthSXsGSJ4U5LVXFc" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@siddharthlandge1999" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -369,7 +425,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">HXRD</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Punjabi indie-pop.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/5riln9Tad3Ff8tmFeIMzgx?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="HXRD on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/5riln9Tad3Ff8tmFeIMzgx?utm_source=generator" data-title="HXRD on Spotify"><div class="tile-placeholder" style="background:#fb923c"><span class="tile-initial">H</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/5riln9Tad3Ff8tmFeIMzgx" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UC89lEdZkJjk8TT1ffhpruzQ" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -377,7 +433,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">LUCCI 7</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Hindi indie-pop.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/3nE0Y7q6DCVec6ETQs8N5v?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="LUCCI 7 on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/3nE0Y7q6DCVec6ETQs8N5v?utm_source=generator" data-title="LUCCI 7 on Spotify"><div class="tile-placeholder" style="background:#f87171"><span class="tile-initial">L</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/3nE0Y7q6DCVec6ETQs8N5v" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtu.be/tOYOVDdbOX8" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/lucc_i7" target="_blank" rel="noopener">Instagram</a></div>
@@ -386,7 +442,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Abhi Sharma</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Independent singer-songwriter-producer moving between acoustic, indie-pop and Punjabi, honest and personal.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/22Dcra2KK8MZfDBdVGSKwa?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Abhi Sharma on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/22Dcra2KK8MZfDBdVGSKwa?utm_source=generator" data-title="Abhi Sharma on Spotify"><div class="tile-placeholder" style="background:#FF4D8D"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/22Dcra2KK8MZfDBdVGSKwa" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@abhish_music_" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/abhish_music_" target="_blank" rel="noopener">Instagram</a></div>
@@ -395,7 +451,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Aadil Kamil</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Punjabi indie-pop with an easy, melodic feel, latest single &#x27;Kahiye&#x27;.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/2rGATdmJkQUOrhVw7gkKS3?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Aadil Kamil on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/2rGATdmJkQUOrhVw7gkKS3?utm_source=generator" data-title="Aadil Kamil on Spotify"><div class="tile-placeholder" style="background:#7C3AED"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/2rGATdmJkQUOrhVw7gkKS3" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@aadilkamillive" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/aadilkamillive" target="_blank" rel="noopener">Instagram</a></div>
@@ -404,7 +460,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Guru Shahi</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Punjabi indie-pop singer, years of vocal training behind recent releases &#x27;Back Then&#x27; and &#x27;Kasoor&#x27;.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/1esMNf1fL0YmKxWMzxchjN?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Guru Shahi on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/1esMNf1fL0YmKxWMzxchjN?utm_source=generator" data-title="Guru Shahi on Spotify"><div class="tile-placeholder" style="background:#f87171"><span class="tile-initial">G</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/1esMNf1fL0YmKxWMzxchjN" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@gurushahi" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/gurushahi_" target="_blank" rel="noopener">Instagram</a></div>
@@ -413,7 +469,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Xander Dote</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Pop</span></div>
             <p class="chart-note">Hindi pop singer-songwriter working on his debut concept album, "Queency." First single, "Tum Bin Kahi," is about loving someone who's already taken.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/572UKY3PLoFhHlFpFv6ccA?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Xander Dote on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/572UKY3PLoFhHlFpFv6ccA?utm_source=generator" data-title="Xander Dote on Spotify"><div class="tile-placeholder" style="background:#34d399"><span class="tile-initial">X</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/572UKY3PLoFhHlFpFv6ccA" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@xander_dote" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/xander.dote" target="_blank" rel="noopener">Instagram</a></div>
@@ -422,7 +478,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Paras Alive</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Pop</span></div>
             <p class="chart-note">Hindi and Punjabi pop built on relatable stories and melody; latest single &#x27;Love Accepted&#x27;.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/228gfKcuSqjP82gQEAuDYe?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Paras Alive on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/228gfKcuSqjP82gQEAuDYe?utm_source=generator" data-title="Paras Alive on Spotify"><div class="tile-placeholder" style="background:#fbbf24"><span class="tile-initial">P</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/228gfKcuSqjP82gQEAuDYe" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@parasaliveofficials" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/parasalive" target="_blank" rel="noopener">Instagram</a></div>
@@ -431,7 +487,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">The Saudaagars</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Hip-hop</span></div>
             <p class="chart-note">Hindi hip-hop.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/3jL2kCZF1RH6OqXjqsvABl?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="The Saudaagars on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/3jL2kCZF1RH6OqXjqsvABl?utm_source=generator" data-title="The Saudaagars on Spotify"><div class="tile-placeholder" style="background:#f87171"><span class="tile-initial">T</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/3jL2kCZF1RH6OqXjqsvABl" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@thesaudaagars" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/thesaudaagars" target="_blank" rel="noopener">Instagram</a></div>
@@ -440,7 +496,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">EKM</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Hip-hop</span></div>
             <p class="chart-note">Hindi hip-hop, but not the usual kind, an underground artist who treats music as experiment.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/1ctUL9pN6BEtSfMYB3Ugqv?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="EKM on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/1ctUL9pN6BEtSfMYB3Ugqv?utm_source=generator" data-title="EKM on Spotify"><div class="tile-placeholder" style="background:#f87171"><span class="tile-initial">E</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/1ctUL9pN6BEtSfMYB3Ugqv" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@ekm4lyfe" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/ekm4lyfe/" target="_blank" rel="noopener">Instagram</a></div>
@@ -449,7 +505,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Shivan</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Hip-hop</span></div>
             <p class="chart-note">Independent hip-hop artist and producer, building a sound aimed at a global audience.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/2PZkeHjSBfzMpWJdLNNbnL?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Shivan on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/2PZkeHjSBfzMpWJdLNNbnL?utm_source=generator" data-title="Shivan on Spotify"><div class="tile-placeholder" style="background:#60a5fa"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/2PZkeHjSBfzMpWJdLNNbnL" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@shivanworldwide" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/shivanworldwide/" target="_blank" rel="noopener">Instagram</a>
@@ -459,7 +515,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">samruddha</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Hindi indie-pop. Personal songs about breakups, moving on, and overthinking in love, built for the evening drive home.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/1M4VeVHpf6iOlqtiWqx56W?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="samruddha on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/1M4VeVHpf6iOlqtiWqx56W?utm_source=generator" data-title="samruddha on Spotify"><div class="tile-placeholder" style="background:#7C3AED"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/1M4VeVHpf6iOlqtiWqx56W" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UClyBCg0q9nV3I_SgfRit02A" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -467,7 +523,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">SHA&Iuml;R</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Hindi Fusion</span></div>
             <p class="chart-note">Netherlands-based, rooted in Suriname and Indian heritage. Hindi vocals over R&amp;B, Afrobeat and alt-Bollywood production, from his debut album UDAY.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/31OC7rAX26mqjDOBZhb7yj?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="SHA&Iuml;R on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/31OC7rAX26mqjDOBZhb7yj?utm_source=generator" data-title="SHA&Iuml;R on Spotify"><div class="tile-placeholder" style="background:#34d399"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/31OC7rAX26mqjDOBZhb7yj" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UCkqoQedbsCSpnwrwZJ0b2-w" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -475,7 +531,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">HEXIV</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Electronic</span></div>
             <p class="chart-note">A fast-paced, cinematic Telugu banger with Bollywood-inspired production. "Dharma Kakatiya" is the latest from a run of releases going back to 2023.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/46afQ1I539el2kV1Aarp8y?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="HEXIV on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/46afQ1I539el2kV1Aarp8y?utm_source=generator" data-title="HEXIV on Spotify"><div class="tile-placeholder" style="background:#34d399"><span class="tile-initial">H</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/46afQ1I539el2kV1Aarp8y" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UCxdiUz5org6ugHmogILnt0w" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -483,7 +539,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">AjnabiKalakaar Studios</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Hindi songs about the things we find hard to say. In their first release, "Thodi Der Aur," someone keeps ordering chai so a conversation can last a little longer.</p>
-            <div class="chart-player"><iframe src="https://www.youtube.com/embed/eJdVV5Q4_1Q" width="100%" height="315" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="AjnabiKalakaar Studios on YouTube"></iframe></div>
+            <div class="chart-preview" data-embed="https://www.youtube.com/embed/eJdVV5Q4_1Q" data-title="AjnabiKalakaar Studios on YouTube"><img src="https://img.youtube.com/vi/eJdVV5Q4_1Q/hqdefault.jpg" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a href="https://youtu.be/eJdVV5Q4_1Q" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/ajnabikalakaar/" target="_blank" rel="noopener">Instagram</a></div>
           </article>
@@ -491,7 +547,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Kanoo Sahajwala</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Classical/Fusion</span></div>
             <p class="chart-note">Music producer, lyricist and composer bridging Hindustani foundations with modern sound. "Sach Tere Andar," his first classical and spiritual composition, is about pausing and looking within.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/4mVWZiHgvAawH7iyl4TPcm?utm_source=generator" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Kanoo Sahajwala on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/4mVWZiHgvAawH7iyl4TPcm?utm_source=generator" data-title="Kanoo Sahajwala on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0210cf91f54db6134673281364" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/4mVWZiHgvAawH7iyl4TPcm" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UCuCU7D0FhnscTRvTLFrsSmw" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -499,7 +555,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Misfit Unknowns &amp; Naina Flux</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie</span></div>
             <p class="chart-note">Hindi indie duo. "Chasing Neon Dreams (Edit)," written and composed by Vipul Sharma, one of seven releases across the last year.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/0QPImvRmSNya3NPNpWpboy?utm_source=generator" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Misfit Unknowns &amp; Naina Flux on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/0QPImvRmSNya3NPNpWpboy?utm_source=generator" data-title="Misfit Unknowns &amp; Naina Flux on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0250a7c0e1256cd7026828945d" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/0QPImvRmSNya3NPNpWpboy" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/watch?v=BOajW-mG5dM" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -507,7 +563,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Jay Kadthala</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Hindi, Telugu and English originals, crafted heartfelt. "Shaayad Ruk Gayi Tho" is the latest of 20 releases built since August, including the 13-track album "Naina."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/album/2BK3MbvUGwmQp0AIuaVbu5?utm_source=generator" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Jay Kadthala on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/album/2BK3MbvUGwmQp0AIuaVbu5?utm_source=generator" data-title="Jay Kadthala on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c81768da662bebc3052c1d42" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/album/2BK3MbvUGwmQp0AIuaVbu5" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UCSzk3LIB4nMC6HSaU1n6yEA" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -515,14 +571,14 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Komunidad</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Classical/Fusion</span></div>
             <p class="chart-note">Ian Kano's project blending Hindi, Punjabi and international fusion with AI-assisted production, emotional storytelling across cultures and languages.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/4C20BTcEg5EWLktpwbttaL?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Komunidad on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/4C20BTcEg5EWLktpwbttaL?utm_source=generator" data-title="Komunidad on Spotify"><div class="tile-placeholder" style="background:#60a5fa"><span class="tile-initial">K</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/4C20BTcEg5EWLktpwbttaL" target="_blank" rel="noopener">Spotify</a></div>
           </article>
         <article class="city-card" id="lehar-e-swar" data-city="across-india" data-genre="indie-pop">
             <h3 class="chart-name">Lehar-e-Swar</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Modern Hindi indie pop for late nights and long drives. "Pari," poetic lyrics over soft melodies, AI-generated vocals on human-written words.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/0gFTCJlwlsQYwatEik8rT6?utm_source=generator" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Lehar-e-Swar on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/0gFTCJlwlsQYwatEik8rT6?utm_source=generator" data-title="Lehar-e-Swar on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02f70ffc5996328bb468daa172" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/0gFTCJlwlsQYwatEik8rT6" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@Lehar-e-swar" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/lehareswar" target="_blank" rel="noopener">Instagram</a></div>
@@ -532,7 +588,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Mumbai</span></div>
             
             <p class="chart-note">Singer-songwriter, composer and producer from Chhattisgarh, now building his sound in Mumbai.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/30K2cUDbmhwdD2ODIfU8Fu?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Avnish Patar on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/30K2cUDbmhwdD2ODIfU8Fu?utm_source=generator" data-title="Avnish Patar on Spotify"><div class="tile-placeholder" style="background:#a78bfa"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/30K2cUDbmhwdD2ODIfU8Fu" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@AvnishPatar" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/avnish.patar/" target="_blank" rel="noopener">Instagram</a></div>
@@ -542,7 +598,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Mumbai</span></div>
             
             <p class="chart-note">The independent project of Rumana Molla, out of Mumbai.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/0fkc94kySFjfOiEnFj603r?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Rum and An on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/0fkc94kySFjfOiEnFj603r?utm_source=generator" data-title="Rum and An on Spotify"><div class="tile-placeholder" style="background:#f87171"><span class="tile-initial">R</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/0fkc94kySFjfOiEnFj603r" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@RumandAn" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/rumanamolla/" target="_blank" rel="noopener">Instagram</a></div>
@@ -551,7 +607,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Sinista</h3>
             <div class="tag-row"><span class="city-tag">Mumbai</span><span class="artist-tag">Drum & Bass</span></div>
             <p class="chart-note">Mumbai producer, part of the Dreamteam collective. Moves between trap and drum &amp; bass; his latest is the Hindi-vocal DnB single "Bas Ek Bar."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/4suFQSXYu4PMY6SInhKBPy?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Sinista on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/4suFQSXYu4PMY6SInhKBPy?utm_source=generator" data-title="Sinista on Spotify"><div class="tile-placeholder" style="background:#a78bfa"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/4suFQSXYu4PMY6SInhKBPy" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtu.be/qPxSC1mQ9Yw" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/sinista.wav/" target="_blank" rel="noopener">Instagram</a></div>
@@ -560,7 +616,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Vedant Dukare</h3>
             <div class="tag-row"><span class="city-tag">Mumbai</span><span class="artist-tag">Pop</span></div>
             <p class="chart-note">Mumbai singer-songwriter and producer, self-built since 2022. Songwriting-first, blending Hindi emotion with pop instinct. Recent single "Ikshana Kadhe" picked up 20K streams in days.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/3AiESBGeVa51WteWpiXOfD?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Vedant Dukare on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/3AiESBGeVa51WteWpiXOfD?utm_source=generator" data-title="Vedant Dukare on Spotify"><div class="tile-placeholder" style="background:#fbbf24"><span class="tile-initial">V</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/3AiESBGeVa51WteWpiXOfD" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UC82ZH0l9PhAikXqUVqSIhaw" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/vedantdukkare/" target="_blank" rel="noopener">Instagram</a>
@@ -571,7 +627,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Assam</span></div>
             
             <p class="chart-note">Songwriter-first, bedroom-produced, between Assam and Mumbai, one song at a time.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/1nQhCnEV901bZCYPytBlre?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Nidhish Gupta on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/1nQhCnEV901bZCYPytBlre?utm_source=generator" data-title="Nidhish Gupta on Spotify"><div class="tile-placeholder" style="background:#fb923c"><span class="tile-initial">N</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/1nQhCnEV901bZCYPytBlre" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@NidhishGupta" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/nidhishgupta_" target="_blank" rel="noopener">Instagram</a></div>
@@ -580,7 +636,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">RON</h3>
             <div class="tag-row"><span class="city-tag">Assam</span><span class="artist-tag">Alt rock</span></div>
             <p class="chart-note">Assam artist blending alternative rock and electronic with Hindi-English vocals and a dark, energetic sound.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/5m92AwV9uoMADNxNHP8ybP?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="RON on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/5m92AwV9uoMADNxNHP8ybP?utm_source=generator" data-title="RON on Spotify"><div class="tile-placeholder" style="background:#60a5fa"><span class="tile-initial">R</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/5m92AwV9uoMADNxNHP8ybP" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@RonOnDrugs" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/ron.saik_" target="_blank" rel="noopener">Instagram</a></div>
@@ -589,7 +645,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">love you, please die</h3>
             <div class="tag-row"><span class="city-tag">Assam</span><span class="artist-tag">Electropop</span></div>
             <p class="chart-note">Guwahati, Assam-born, gothic electropop project from Priyanuj Mazumdar. Debut single "my baby's a murderer" is a sardonic, seductive take on the macabre.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/3OhBVIhQF4SZXDNodIHHgk?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="love you, please die on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/3OhBVIhQF4SZXDNodIHHgk?utm_source=generator" data-title="love you, please die on Spotify"><div class="tile-placeholder" style="background:#60a5fa"><span class="tile-initial">L</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/3OhBVIhQF4SZXDNodIHHgk" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UCL3-p0_lGVFeXPv4msMkxzA" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -597,7 +653,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">As We Observe Lifeforms</h3>
             <div class="tag-row"><span class="city-tag">Bengaluru</span><span class="artist-tag">Electronic</span></div>
             <p class="chart-note">Bengaluru singer-songwriter-producer, a rock background fused with hypnotic electronic grooves. Latest single, "Something Else About Me."</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/6YBKSFKm9L5JK5EzliRlmd?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="As We Observe Lifeforms on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/6YBKSFKm9L5JK5EzliRlmd?utm_source=generator" data-title="As We Observe Lifeforms on Spotify"><div class="tile-placeholder" style="background:#7C3AED"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/6YBKSFKm9L5JK5EzliRlmd" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@AsWeObserveLifeforms" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/asweobservelifeforms" target="_blank" rel="noopener">Instagram</a></div>
@@ -606,7 +662,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">THE LUCIDWAKE</h3>
             <div class="tag-row"><span class="city-tag">Bengaluru</span><span class="artist-tag">Psychedelic rock</span></div>
             <p class="chart-note">Four-piece psychedelic rock act out of Bangalore: towering vocals, intricate riffs and theatrical intensity.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/1dlRoG39rKRyPce7VvT50R?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="THE LUCIDWAKE on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/1dlRoG39rKRyPce7VvT50R?utm_source=generator" data-title="THE LUCIDWAKE on Spotify"><div class="tile-placeholder" style="background:#fbbf24"><span class="tile-initial">T</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/1dlRoG39rKRyPce7VvT50R" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@thelucidwake" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/thelucidwake" target="_blank" rel="noopener">Instagram</a></div>
@@ -615,7 +671,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Ishan Mahansaria</h3>
             <div class="tag-row"><span class="city-tag">Bengaluru</span><span class="artist-tag">Pop</span></div>
             <p class="chart-note">Bengaluru singer-songwriter; debut album &#x27;Arzu&#x27;, with &#x27;Mohabbat, maybe&#x27; moving toward contemporary pop.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/0SjiIe68KBxUjxtTYrXZhN?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Ishan Mahansaria on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/0SjiIe68KBxUjxtTYrXZhN?utm_source=generator" data-title="Ishan Mahansaria on Spotify"><div class="tile-placeholder" style="background:#a78bfa"><span class="tile-initial">I</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/0SjiIe68KBxUjxtTYrXZhN" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@ishanmahansaria" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/ishanmahansaria" target="_blank" rel="noopener">Instagram</a></div>
@@ -625,7 +681,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Maharashtra</span></div>
             
             <p class="chart-note">Maharashtra singer-songwriter across Marathi, Hindi, Bhojpuri and Telugu, romantic to devotional.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/4nJT5rtfq2jIi1Zj0LTrX6?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Vaibhav Santosh Naik on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/4nJT5rtfq2jIi1Zj0LTrX6?utm_source=generator" data-title="Vaibhav Santosh Naik on Spotify"><div class="tile-placeholder" style="background:#a78bfa"><span class="tile-initial">V</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/4nJT5rtfq2jIi1Zj0LTrX6" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@vaibhavsantoshnaik" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/realvaibhavsantoshnaik/" target="_blank" rel="noopener">Instagram</a></div>
@@ -634,7 +690,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">DC Records</h3>
             <div class="tag-row"><span class="city-tag">Maharashtra</span><span class="artist-tag">Hip-hop</span></div>
             <p class="chart-note">Maharashtra hip-hop collective (Dheet Clan). Track "Angatla Keeda" by Adi 5 One ft. X3 Abhi.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/4GIMTHDyVR7wgpuHOKnsNA?utm_source=generator" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="DC Records on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/4GIMTHDyVR7wgpuHOKnsNA?utm_source=generator" data-title="DC Records on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02f90643f7bcfd7737a8605d67" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/4GIMTHDyVR7wgpuHOKnsNA" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@dcrecords09" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/dheet_clan" target="_blank" rel="noopener">Instagram</a></div>
@@ -643,7 +699,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">JD aka Chaitanya D</h3>
             <div class="tag-row"><span class="city-tag">Maharashtra</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Pune-based independent artist. "Savalii Si Raat" is a love-happy-sad song about missing someone and the distance that grows between two people.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/60tL0S7jikcmhmdJhgZTbV?utm_source=generator" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="JD aka Chaitanya D on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/60tL0S7jikcmhmdJhgZTbV?utm_source=generator" data-title="JD aka Chaitanya D on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0231507cceebce7b333393345e" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/60tL0S7jikcmhmdJhgZTbV" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UCpdflgcxlOORcwQzpzNzahQ" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/jdmusicandco" target="_blank" rel="noopener">Instagram</a></div>
@@ -652,7 +708,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">B Brijesh</h3>
             <div class="tag-row"><span class="city-tag">Rajasthan</span><span class="artist-tag">Folk</span></div>
             <p class="chart-note">Hindi folk storytelling rooted in Rajasthan, as Folks of Rajasthan.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/5zR3U7r96jli9nzyF2YnT2?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="B Brijesh on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/5zR3U7r96jli9nzyF2YnT2?utm_source=generator" data-title="B Brijesh on Spotify"><div class="tile-placeholder" style="background:#fbbf24"><span class="tile-initial">B</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/5zR3U7r96jli9nzyF2YnT2" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@FolksofRajasthan" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/folksofrajasthan" target="_blank" rel="noopener">Instagram</a></div>
@@ -661,7 +717,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">KABILAA</h3>
             <div class="tag-row"><span class="city-tag">Rajasthan</span><span class="artist-tag">Hip-hop</span></div>
             <p class="chart-note">Rajasthan songwriter blending Marwadi folk with modern hip-hop and R&amp;B; track &#x27;Chhori Sanwali&#x27;.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/track/6kBIG1Y2QqDqGuHJ1M3MkQ?utm_source=generator" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="KABILAA on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/track/6kBIG1Y2QqDqGuHJ1M3MkQ?utm_source=generator" data-title="KABILAA on Spotify"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a2782b16c62fd28d15599899" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/track/6kBIG1Y2QqDqGuHJ1M3MkQ" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@KABILAAmusic" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/kabilaa.anvr" target="_blank" rel="noopener">Instagram</a></div>
@@ -671,7 +727,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Chandigarh</span></div>
             
             <p class="chart-note">Chandigarh singer-songwriter (and Punjab civil servant); three originals out, &#x27;Sapera&#x27; on the way.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/5Gw9y5dj3MWeigUQLZmjUH?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Vyom Bharadvaj on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/5Gw9y5dj3MWeigUQLZmjUH?utm_source=generator" data-title="Vyom Bharadvaj on Spotify"><div class="tile-placeholder" style="background:#a78bfa"><span class="tile-initial">V</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/5Gw9y5dj3MWeigUQLZmjUH" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@vyombharadvaj" target="_blank" rel="noopener">YouTube</a></div>
           </article>
@@ -679,7 +735,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">RaavN</h3>
             <div class="tag-row"><span class="city-tag">Gurgaon</span><span class="artist-tag">Rap</span></div>
             <p class="chart-note">Gurgaon rapper crossing genres and experimenting with his sound.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/79mlM1ClrfsLRZN2h4phGN?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="RaavN on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/79mlM1ClrfsLRZN2h4phGN?utm_source=generator" data-title="RaavN on Spotify"><div class="tile-placeholder" style="background:#fbbf24"><span class="tile-initial">R</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/79mlM1ClrfsLRZN2h4phGN" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@realraavn" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/raavn.mp3" target="_blank" rel="noopener">Instagram</a></div>
@@ -688,7 +744,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Siyum</h3>
             <div class="tag-row"><span class="city-tag">Himachal</span><span class="artist-tag">Indie rock</span></div>
             <p class="chart-note">The one-man project of multi-instrumentalist Shivam Nayar, out of Himachal: experimental indie rock, prog and shoegaze in Hindi and Chambyali.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/5zDKlfPXznZkCWq3rwYIz9?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Siyum on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/5zDKlfPXznZkCWq3rwYIz9?utm_source=generator" data-title="Siyum on Spotify"><div class="tile-placeholder" style="background:#fb923c"><span class="tile-initial">S</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/5zDKlfPXznZkCWq3rwYIz9" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@Siyummusic" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/siyum.music/" target="_blank" rel="noopener">Instagram</a></div>
@@ -698,7 +754,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Kerala</span></div>
             
             <p class="chart-note">Kerala singer-songwriter, guitarist and producer; Malayalam indie with a Tamil hook on &#x27;Veruthe Nanayum&#x27;.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/2CtjIbvx2v569vDKBEeDUn?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Arjun T N on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/2CtjIbvx2v569vDKBEeDUn?utm_source=generator" data-title="Arjun T N on Spotify"><div class="tile-placeholder" style="background:#60a5fa"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/2CtjIbvx2v569vDKBEeDUn" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@ArjunMusic26" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/ar_ju_n_tn/" target="_blank" rel="noopener">Instagram</a></div>
@@ -708,7 +764,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="tag-row"><span class="city-tag">Kolkata</span></div>
             
             <p class="chart-note">Kolkata singer-songwriter, producer and composer, always experimenting, always chasing the next feeling.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/0sCtgCf0bBiXcQiEvD5AJS?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="ARGHO on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/0sCtgCf0bBiXcQiEvD5AJS?utm_source=generator" data-title="ARGHO on Spotify"><div class="tile-placeholder" style="background:#FF4D8D"><span class="tile-initial">A</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/0sCtgCf0bBiXcQiEvD5AJS" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@itsmeargho" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/itsmeargho" target="_blank" rel="noopener">Instagram</a></div>
@@ -717,7 +773,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Zack Muxic</h3>
             <div class="tag-row"><span class="city-tag">Kolkata</span><span class="artist-tag">Hip-hop</span></div>
             <p class="chart-note">Kolkata-based, cinematic Hindi-English melodic rap. "Rehnuma," his latest, is emotional, atmospheric storytelling, part of a catalogue going back to 2024.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/6Kfo2ebX3kHm9fzLBIwHcA?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Zack Muxic on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/6Kfo2ebX3kHm9fzLBIwHcA?utm_source=generator" data-title="Zack Muxic on Spotify"><div class="tile-placeholder" style="background:#a78bfa"><span class="tile-initial">Z</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/6Kfo2ebX3kHm9fzLBIwHcA" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/channel/UCVi8XqsuEwfVgR6iRj5yMug" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/withzackmuxic" target="_blank" rel="noopener">Instagram</a></div>
@@ -726,7 +782,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <h3 class="chart-name">Parth Bhatt</h3>
             <div class="tag-row"><span class="city-tag">Madhya Pradesh</span><span class="artist-tag">Pop/Rock</span></div>
             <p class="chart-note">Madhya Pradesh singer-songwriter and producer, blending the poetic soul of Urdu with contemporary pop and rock.</p>
-            <div class="chart-player"><iframe src="https://open.spotify.com/embed/artist/7GmJhVIDRsNUG41dpCf64x?utm_source=generator" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Parth Bhatt on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/7GmJhVIDRsNUG41dpCf64x?utm_source=generator" data-title="Parth Bhatt on Spotify"><div class="tile-placeholder" style="background:#34d399"><span class="tile-initial">P</span></div><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/7GmJhVIDRsNUG41dpCf64x" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@parth_seeker" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/parth_seeker" target="_blank" rel="noopener">Instagram</a></div>
@@ -752,6 +808,16 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
     <div class="footer-links"><a href="/">Home</a><a href="/programme/">Programme</a><a href="/about/">About</a><a href="/radar.html">Radar</a><a href="/reviewers/">Reviewers</a><a href="/industry/">Industry</a><a href="/resources/">Resources</a><a href="/answers/">Answers</a><a href="/featured/">Badge</a><a href="https://instagram.com/indiemusicindia.co" target="_blank" rel="noopener">Instagram</a></div>
   </footer>
   <script>
+  document.addEventListener('click', function(e){
+    var trigger = e.target.closest('.play-trigger');
+    if (!trigger) return;
+    var preview = trigger.closest('.chart-preview');
+    if (!preview) return;
+    var src = preview.getAttribute('data-embed');
+    var title = preview.getAttribute('data-title') || '';
+    var isYouTube = src.indexOf('youtube.com') !== -1;
+    preview.outerHTML = '<div class="chart-player"><iframe src="' + src + '" width="100%" height="' + (isYouTube ? '315' : '152') + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" ' + (isYouTube ? 'allowfullscreen ' : '') + 'title="' + title + '"></iframe></div>';
+  });
   (function(){
     var input = document.getElementById('artistSearch');
     var count = document.getElementById('artistCount');

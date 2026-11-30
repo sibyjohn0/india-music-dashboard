@@ -30,6 +30,7 @@ import smtplib
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from base64 import b64encode
 from email.mime.text import MIMEText
@@ -208,9 +209,55 @@ def insert_card(html, card_html):
     return html[:idx] + card_html + html[idx:]
 
 
+SPOTLIGHT_SIZE = 4
+
+
+def update_spotlight(html, new_spotlight_cards_newest_last):
+    """Keep the 'Recently featured' strip at SPOTLIGHT_SIZE, newest first, by
+    prepending this run's new cards and trimming the oldest off the end."""
+    if not new_spotlight_cards_newest_last:
+        return html
+    m = re.search(r'(<div class="spotlight-grid">\n)(.*?)(\n?    </div>\n  </div>)', html, re.S)
+    if not m:
+        return html
+    existing = re.findall(r'<article class="spotlight-card".*?</article>', m.group(2), re.S)
+    new_first = list(reversed(new_spotlight_cards_newest_last))
+    combined = (new_first + existing)[:SPOTLIGHT_SIZE]
+    new_inner = "\n".join(combined)
+    return html[: m.start()] + m.group(1) + new_inner + m.group(3) + html[m.end():]
+
+
+TILE_PALETTE = ["#FF4D8D", "#7C3AED", "#fbbf24", "#34d399", "#60a5fa", "#f87171", "#a78bfa", "#fb923c"]
+
+
+def tile_color(name):
+    import hashlib
+    h = int(hashlib.md5((name or "").encode()).hexdigest(), 16)
+    return TILE_PALETTE[h % len(TILE_PALETTE)]
+
+
+def youtube_video_id(url):
+    m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([A-Za-z0-9_-]+)", url or "")
+    return m.group(1) if m else None
+
+
+def oembed_thumbnail(kind, sid):
+    url = f"https://open.spotify.com/{kind}/{sid}"
+    enc = urllib.parse.quote(url, safe="")
+    req = urllib.request.Request(
+        f"https://open.spotify.com/oembed?url={enc}", headers={"User-Agent": "Mozilla/5.0"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return json.loads(r.read()).get("thumbnail_url")
+    except Exception:
+        return None
+
+
 def build_card(sub, slug, city_slug, city_label, genre_slug, genre_label):
     kind, sid = spotify_ref(sub.get("spotify"))
     embed_src = f"https://open.spotify.com/embed/{kind}/{sid}?utm_source=generator"
+    name = sub.get("name")
     tags = f'<span class="city-tag">{esc(city_label)}</span>'
     if genre_label:
         tags += f'<span class="artist-tag">{esc(genre_label)}</span>'
@@ -220,11 +267,30 @@ def build_card(sub, slug, city_slug, city_label, genre_slug, genre_label):
     if sub.get("instagram"):
         links.append(f'<a href="{esc(sub["instagram"])}" target="_blank" rel="noopener">Instagram</a>')
     links_html = "\n          ".join(links)
+
+    # Same image-source priority as the one-off tile backfill on /artists/: a real
+    # YouTube video thumbnail if one is extractable (no auth), else Spotify oEmbed
+    # for track/album links (no auth; oEmbed 404s on bare artist URLs), else a
+    # stylized initial tile -- never a bare auth-requiring Spotify Web API image
+    # call here, to keep this script's dependencies identical to the backfill.
+    yt_id = youtube_video_id(sub.get("youtube"))
+    img_url = None
+    if yt_id:
+        img_url = f"https://img.youtube.com/vi/{yt_id}/hqdefault.jpg"
+    elif kind in ("track", "album"):
+        img_url = oembed_thumbnail(kind, sid)
+
+    if img_url:
+        preview_inner = f'<img src="{esc(img_url)}" alt="" loading="lazy">'
+    else:
+        initial = (re.sub(r"[^A-Za-z0-9]", "", name or "")[:1] or "?").upper()
+        preview_inner = f'<div class="tile-placeholder" style="background:{tile_color(name)}"><span class="tile-initial">{initial}</span></div>'
+
     return f'''        <article class="city-card" id="{slug}" data-city="{city_slug}" data-genre="{genre_slug}">
-            <h3 class="chart-name">{esc(sub.get("name"))}</h3>
+            <h3 class="chart-name">{esc(name)}</h3>
             <div class="tag-row">{tags}</div>
             <p class="chart-note">{esc(trimmed_bio(sub.get("bio")))}</p>
-            <div class="chart-player"><iframe src="{embed_src}" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="{esc(sub.get("name"))} on Spotify"></iframe></div>
+            <div class="chart-preview" data-embed="{esc(embed_src)}" data-title="{esc(name)} on Spotify">{preview_inner}<button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links">{links_html}</div>
           </article>
 '''
@@ -275,6 +341,7 @@ def main():
     featured_lines, skipped_lines = [], []
     city_deltas, city_labels = {}, {}
     genre_deltas, genre_labels = {}, {}
+    new_spotlight_cards = []
 
     for sub in new_rows:
         name = (sub.get("name") or "").strip()
@@ -296,7 +363,12 @@ def main():
         genre_slug, genre_label = pick_genre(sub.get("genre"))
         slug = slugify(name)
 
-        new_cards_html += build_card(sub, slug, city_slug, city_label, genre_slug, genre_label)
+        card_html = build_card(sub, slug, city_slug, city_label, genre_slug, genre_label)
+        new_cards_html += card_html
+        new_spotlight_cards.append(
+            card_html.replace(f'id="{slug}"', f'id="spotlight-{slug}"', 1)
+            .replace('class="city-card"', 'class="spotlight-card"', 1)
+        )
         featured_count += 1
         new_list_items.append({
             "@type": "ListItem", "position": featured_count,
@@ -336,6 +408,7 @@ def main():
         )
         html = apply_pill_updates(html, "city", '<div class="filter-row"><span class="filter-label">City</span>', city_deltas, city_labels)
         html = apply_pill_updates(html, "genre", '<div class="filter-row"><span class="filter-label">Genre</span>', genre_deltas, genre_labels)
+        html = update_spotlight(html, new_spotlight_cards)
         ARTISTS_HTML.write_text(html, encoding="utf-8")
 
     PROCESSED.write_text(json.dumps(sorted(processed_set), indent=2))
