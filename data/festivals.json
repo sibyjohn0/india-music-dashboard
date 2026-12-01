@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-30T09:53:39.917002+00:00",
+  "generated_at": "2026-12-01T17:28:00.437093+00:00",
   "counts": {
     "festivals": 27,
-    "tours": 16,
+    "tours": 17,
     "marquee": 14,
-    "international": 7,
+    "international": 8,
     "indian": 36,
-    "new_this_run": 14
+    "new_this_run": 11
   },
   "festivals": [
     {
@@ -336,31 +336,6 @@
       "origin": "indian"
     },
     {
-      "title": "Waterfront Indie Film Festival (WIFF) 2026",
-      "type": "festival",
-      "key": "waterfront indie film festival wiff",
-      "cities": [],
-      "dates": [
-        {
-          "date": "2026-11-30",
-          "date_obj": "2026-11-30",
-          "city": "",
-          "venue": "Versova",
-          "time": "",
-          "price": "",
-          "url": "",
-          "source": "thumpn"
-        }
-      ],
-      "soonest": "2026-11-30",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
       "title": "India Music Collective -Tafreeh Festival",
       "type": "festival",
       "key": "india music collective",
@@ -658,6 +633,33 @@
       "origin": "international"
     },
     {
+      "title": "Holi Utsav 2027 - A Cultural Holi Experience in Delhi",
+      "type": "festival",
+      "key": "holi utsav",
+      "cities": [
+        "Delhi NCR"
+      ],
+      "dates": [
+        {
+          "date": "2027-03-22",
+          "date_obj": "2027-03-22",
+          "city": "Delhi NCR",
+          "venue": "",
+          "time": "10:00 AM",
+          "price": "from ₹2,999",
+          "url": "https://www.skillboxes.com/events/holi-utsav-2027-a-cultural-holi-experience-in-delhi-sbdhodsd",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2027-03-22",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "The Festival of Lights – A Diwali Celebration",
       "type": "festival",
       "key": "the festival of lights",
@@ -692,7 +694,8 @@
       "key": "rainburn adrift in india tour",
       "cities": [
         "Chennai",
-        "Goa"
+        "Goa",
+        "Guwahati"
       ],
       "dates": [
         {
@@ -713,6 +716,16 @@
           "time": "08:00 PM",
           "price": "from ₹499",
           "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-goa-sbgunogk",
+          "source": "skillboxes"
+        },
+        {
+          "date": "2027-11-28",
+          "date_obj": "2027-11-28",
+          "city": "Guwahati",
+          "venue": "Guwahati",
+          "time": "08:00 PM",
+          "price": "",
+          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-guwahati-sbgqdtrc",
           "source": "skillboxes"
         }
       ],
@@ -910,6 +923,33 @@
       "origin": "indian"
     },
     {
+      "title": "AFRO YOKI TOUR",
+      "type": "tour",
+      "key": "afro yoki tour",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-22",
+          "date_obj": "2026-12-22",
+          "city": "Mumbai",
+          "venue": "",
+          "time": "08:00 PM",
+          "price": "from ₹799",
+          "url": "https://www.skillboxes.com/events/afro-yoki-tour-mumbai-sbehuxfz",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-22",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "international"
+    },
+    {
       "title": "Aditya Rikhari's Meri Paro India Tour",
       "type": "tour",
       "key": "aditya rikhari s meri paro india tour",
@@ -952,7 +992,8 @@
       "type": "tour",
       "key": "the milf tour",
       "cities": [
-        "Ahmedabad"
+        "Ahmedabad",
+        "Dehradun"
       ],
       "dates": [
         {
@@ -963,6 +1004,16 @@
           "time": "08:00 PM",
           "price": "from ₹349",
           "url": "https://www.skillboxes.com/events/the-milf-tour-ahmedabad-sbqxrplz",
+          "source": "skillboxes"
+        },
+        {
+          "date": "2027-11-29",
+          "date_obj": "2027-11-29",
+          "city": "Dehradun",
+          "venue": "DEHARADUN",
+          "time": "08:00 PM",
+          "price": "from ₹349",
+          "url": "https://www.skillboxes.com/events/the-milf-tour-deharadun-sbqijikk",
           "source": "skillboxes"
         }
       ],
@@ -1241,35 +1292,42 @@
     }
   ],
   "new_this_run": [
-    "Waterfront Indie Film Festival (WIFF) 2026",
-    "OCHA Music Festival, Volume IV",
-    "Diljit Dosanjh - RuPay Aura India Tour, Lucknow",
-    "India Music Collective -Tafreeh Festival",
-    "Marga Music Festival 2026",
-    "Aditya Rikhari's Meri Paro India Tour",
-    "BLOND:ISH India Tour",
-    "Kumar Sanu Live In Concert",
-    "Gotilo India Tour ft. Aditya Gadhvi",
-    "Madhubanti Bagchi  india Tour - This Is Who We Are",
-    "Johnnie&Co Music Festival Ft.Charlie Puth & Ellie",
-    "Sunburn Arena Ft. Martin Garrix",
-    "Rekha Bhardwaj Live in Kolkata",
-    "Sajna Ve Sajna - Gurdas Maan Tour, Delhi"
+    "Holi Utsav 2027 - A Cultural Holi Experience in Delhi",
+    "The Silent Show // Aerocity Canvas @ Utsav Gallery",
+    "Niharika Tiwari",
+    "AFRO YOKI TOUR",
+    "'Shuffleverse \" Boutique Music Festival",
+    "MIxtape presents The Gundaraaj Tour",
+    "Heya ! Pre Festival Experience",
+    "U&ME FESTIVAL X DYNAMO",
+    "HENTAI CAMERAMAN LIVE IN GOA",
+    "Karan Kanchan's Kitty Party India Tour",
+    "BENNY DAYAL Live in BENGALURU"
   ],
   "_all_keys": [
-    "waterfront indie film festival wiff",
     "rainburn adrift in india tour",
     "renault hifaf festival pass",
     "khalid live in",
     "art connect fest",
     "jeremy zucker live in",
     "gaia 3 day festival pass",
+    "holi utsav",
+    "the silent show aerocity canvas utsav gallery",
+    "niharika tiwari",
+    "afro yoki tour",
+    "shuffleverse boutique music festival",
     "ocha music festival volume iv",
     "the milf tour",
     "heya festival",
     "structure music festival",
     "flyhigh band",
+    "mixtape presents the gundaraaj tour",
     "the festival of lights",
+    "heya pre festival experience",
+    "u me festival x dynamo",
+    "hentai cameraman live in",
+    "karan kanchan s kitty party india tour",
+    "benny dayal live in",
     "parvati shangri",
     "last minute india on tour",
     "diljit dosanjh",
