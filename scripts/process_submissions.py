@@ -30,7 +30,6 @@ import smtplib
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from base64 import b64encode
 from email.mime.text import MIMEText
@@ -241,15 +240,18 @@ def youtube_video_id(url):
     return m.group(1) if m else None
 
 
-def oembed_thumbnail(kind, sid):
+def spotify_og_image(kind, sid):
+    """Scrape the public Spotify page's og:image meta tag -- no auth needed, and
+    unlike oEmbed (track/album only), this works for bare artist URLs too, which
+    is most submissions. Confirmed during testing: gives a real artist/cover
+    photo, not a generic fallback."""
     url = f"https://open.spotify.com/{kind}/{sid}"
-    enc = urllib.parse.quote(url, safe="")
-    req = urllib.request.Request(
-        f"https://open.spotify.com/oembed?url={enc}", headers={"User-Agent": "Mozilla/5.0"}
-    )
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
-            return json.loads(r.read()).get("thumbnail_url")
+            body = r.read().decode("utf-8", errors="ignore")
+        m = re.search(r'<meta property="og:image" content="([^"]+)"', body)
+        return m.group(1) if m else None
     except Exception:
         return None
 
@@ -268,17 +270,15 @@ def build_card(sub, slug, city_slug, city_label, genre_slug, genre_label):
         links.append(f'<a href="{esc(sub["instagram"])}" target="_blank" rel="noopener">Instagram</a>')
     links_html = "\n          ".join(links)
 
-    # Same image-source priority as the one-off tile backfill on /artists/: a real
-    # YouTube video thumbnail if one is extractable (no auth), else Spotify oEmbed
-    # for track/album links (no auth; oEmbed 404s on bare artist URLs), else a
-    # stylized initial tile -- never a bare auth-requiring Spotify Web API image
-    # call here, to keep this script's dependencies identical to the backfill.
-    yt_id = youtube_video_id(sub.get("youtube"))
-    img_url = None
-    if yt_id:
-        img_url = f"https://img.youtube.com/vi/{yt_id}/hqdefault.jpg"
-    elif kind in ("track", "album"):
-        img_url = oembed_thumbnail(kind, sid)
+    # Spotify's public og:image works for artist/track/album alike with no auth
+    # (unlike oEmbed, which 404s on bare artist URLs) -- so it's the primary
+    # source now, covering every submission that has any Spotify link at all.
+    # YouTube thumbnail is just a fallback for the rare case that scrape fails.
+    img_url = spotify_og_image(kind, sid)
+    if not img_url:
+        yt_id = youtube_video_id(sub.get("youtube"))
+        if yt_id:
+            img_url = f"https://img.youtube.com/vi/{yt_id}/hqdefault.jpg"
 
     if img_url:
         preview_inner = f'<img src="{esc(img_url)}" alt="" loading="lazy">'
