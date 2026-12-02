@@ -1309,13 +1309,13 @@
   },
   "2026-12": {
     "month": "2026-12",
-    "snapshots": 1,
-    "last_snapshot_at": "2026-12-01T17:13:04.893367+00:00",
+    "snapshots": 2,
+    "last_snapshot_at": "2026-12-02T22:35:47.186023+00:00",
     "total_videos": 225,
-    "total_artists": 145,
-    "new_artists_seen": 72,
+    "total_artists": 176,
+    "new_artists_seen": 113,
     "median_score": 67,
-    "median_views": 3142,
+    "median_views": 3679,
     "top_artists": [
       {
         "name": "Sanathan Shree Krishnan",
@@ -1390,34 +1390,34 @@
     ],
     "fastest_growing": [
       {
+        "name": "Krish Rao",
+        "views_gained": 363404,
+        "genre": "Hip Hop / Rap",
+        "language": "English"
+      },
+      {
+        "name": "JSR NETWORKS",
+        "views_gained": 330744,
+        "genre": "Hip Hop / Rap",
+        "language": "Telugu"
+      },
+      {
         "name": "Snehasish Vocals",
-        "views_gained": 118552,
+        "views_gained": 145362,
         "genre": "Folk / Acoustic",
         "language": "Bengali"
       },
       {
+        "name": "My Editz By Avinash Bhau",
+        "views_gained": 77041,
+        "genre": "Folk / Acoustic",
+        "language": "Marathi"
+      },
+      {
         "name": "Manchu Dada Music ",
-        "views_gained": 67341,
+        "views_gained": 67479,
         "genre": "Hip Hop / Rap",
         "language": "Bengali"
-      },
-      {
-        "name": "Shamil koppam",
-        "views_gained": 24300,
-        "genre": "R&B / Soul",
-        "language": "Malayalam"
-      },
-      {
-        "name": "Shamil koppam",
-        "views_gained": 22852,
-        "genre": "R&B / Soul",
-        "language": "Malayalam"
-      },
-      {
-        "name": "Folk N Funky",
-        "views_gained": 6204,
-        "genre": "Indie",
-        "language": "Punjabi"
       }
     ],
     "genre_breakdown": [
@@ -1427,35 +1427,35 @@
       ],
       [
         "Folk / Acoustic",
-        43
+        41
       ],
       [
         "Hip Hop / Rap",
-        42
+        41
       ],
       [
         "R&B / Soul",
         27
       ],
       [
+        "Classical/Fusion",
+        18
+      ],
+      [
         "Electronic",
         18
       ],
       [
-        "Classical/Fusion",
-        16
-      ],
-      [
         "Lo-Fi",
-        15
-      ],
-      [
-        "Rock / Alt",
-        4
+        14
       ],
       [
         "Jazz / Blues",
-        4
+        7
+      ],
+      [
+        "Rock / Alt",
+        3
       ],
       [
         "Indie Pop",
@@ -1501,13 +1501,13 @@
       ]
     ],
     "city_shows": {
-      "Delhi": 70,
+      "Delhi": 72,
       "Kolkata": 36,
       "Lucknow": 1,
       "New Chandigarh": 1,
       "Bangalore": 77,
-      "Mumbai": 31,
-      "Goa": 30,
+      "Mumbai": 34,
+      "Goa": 31,
       "India": 1,
       "Chennai": 4,
       "Pune": 12,
@@ -1532,6 +1532,6 @@
       "Kasol": 2
     },
     "top_city": "Bangalore",
-    "total_shows": 305
+    "total_shows": 311
   }
 }
