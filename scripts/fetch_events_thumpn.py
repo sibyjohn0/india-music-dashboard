@@ -2,99 +2,66 @@
 """
 fetch_events_thumpn.py — Pull live events from thumpN (thumpn.com).
 
-thumpN is a new (2026, beta) AI-native discovery/ticketing platform. It has no
-public listings API; its homepage widget endpoint
-(/api/config/web/home/widgets?category=<cat>) returns a small curated set of
-event cards behind a Cloudflare JS challenge. So we drive a real browser with
-Playwright to clear Cloudflare, then fetch the widget JSON from inside the page
-and extract the event cards.
+thumpN is a new (2026, beta) AI-native discovery/ticketing platform. Its
+homepage widget API (/api/config/web/home/widgets) looked promising but turns
+out to serve fixed demo/sample cards that are never refreshed -- confirmed by
+checking the rendered homepage, which never shows any of those titles at all.
+The real, live data lives behind the SSR'd tour/event detail pages instead:
 
-Card fields available: title, venue ("Venue Name: City"), dateLabel ("4 Jul"),
-primaryLabel (ticketing partner). No ticket URL / price is exposed, and the feed
-is geo-defaulted, so this is a light SUPPLEMENT to the main ticketing feeds, not
-a comprehensive source. Output matches the other events-*.json files so
-build_festivals.py and build_venues.py pick it up automatically.
+  /api/tours            -> list of tours, each with event_ids[]
+  /api/events/<id>       -> full event record: venue (name/city/address/
+                            lat-lng), l1_category, status ("live" or "fin"),
+                            and shows[] (only populated for live/upcoming
+                            events) with start_time/end_time in UTC.
+
+Both are robots.txt-allowlisted (meant to be crawled/indexed) and return real,
+current Indian indie/mainstream gig listings -- e.g. Easy Wanderlings, Arijit
+Singh India Tour -- with genuinely clean structured city/venue/date fields,
+no text-parsing needed.
+
+All of /api/* sits behind a Cloudflare JS challenge, so we still drive a real
+browser with Playwright to clear it, then fetch the API from inside the page.
 
 Output: data/events-thumpn.json
 GitHub Actions note: requires `playwright install chromium` (already in workflow).
 """
-import json, os, re, sys
-from datetime import datetime, timezone, date, timedelta
+import json, sys
+from datetime import datetime, timezone, date
 from pathlib import Path
 
 REPO = Path(__file__).parent.parent
 OUT = REPO / "data" / "events-thumpn.json"
 TODAY = date.today()
-
-CATEGORIES = ["music", "festivals", "nightlife"]
 BASE = "https://thumpn.com/"
-API = "/api/config/web/home/widgets?category="
 
-MONTHS = {m[:3].lower(): i for i, m in enumerate(
-    ["", "January", "February", "March", "April", "May", "June", "July",
-     "August", "September", "October", "November", "December"]) if m}
+# Any real tour/event detail page works as the Cloudflare-clearing entry point;
+# the API calls below are then made from inside that page's origin.
+ENTRY_PAGE = "https://thumpn.com/events"
 
-# In-page JS: fetch each category's widgets and flatten the event cards.
-EXTRACT_JS = """
-async (cats) => {
-  const out = [];
-  for (const c of cats) {
-    try {
-      const j = await fetch('/api/config/web/home/widgets?category=' + c,
-                            {headers:{'Accept':'application/json'}}).then(r => r.json());
-      (function scan(o){
-        if (!o || typeof o !== 'object') return;
-        if (o.title && o.venue !== undefined && !o.children) {
-          out.push({title:o.title, venue:o.venue||'', date:o.dateLabel||'',
-                    partner:o.primaryLabel||'', category:c});
-        }
-        Object.values(o).forEach(scan);
-      })(j);
-    } catch (e) {}
+FETCH_JS = """
+async (path) => {
+  try {
+    const r = await fetch(path, {headers: {'Accept': 'application/json'}});
+    if (!r.ok) return {__status__: r.status};
+    return await r.json();
+  } catch (e) {
+    return {__error__: String(e)};
   }
-  // de-dup by title+venue
-  return [...new Map(out.map(e => [e.title + '|' + e.venue, e])).values()];
 }
 """
 
-
-def parse_date(label):
-    """'4 Jul' -> ISO, inferring the year as the next plausible occurrence."""
-    if not label:
-        return None
-    m = re.match(r"(\d{1,2})\s+([A-Za-z]{3})", label.strip())
-    if not m:
-        return None
-    day = int(m.group(1)); mon = MONTHS.get(m.group(2).lower())
-    if not mon:
-        return None
+def to_ist(iso_utc):
+    """'2027-01-09T12:30:00Z' -> (date_str '2027-01-09', time_str '18:00')."""
+    if not iso_utc:
+        return None, ""
     try:
-        d = date(TODAY.year, mon, day)
+        s = iso_utc.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(s)
     except ValueError:
-        return None
-    # Rolled well into the past (>~6.5 months) -> it's next year's edition.
-    if (TODAY - d).days > 200:
-        try:
-            d = date(TODAY.year + 1, mon, day)
-        except ValueError:
-            return None
-    return d.isoformat()
-
-
-def split_venue_city(venue):
-    """'BudBee Restobar 104: Bengaluru' -> ('BudBee Restobar 104', 'Bengaluru')."""
-    if ":" in venue:
-        left, right = venue.rsplit(":", 1)
-        return left.strip(), right.strip()
-    return venue.strip(), ""
-
-
-def partner_of(label):
-    low = (label or "").lower()
-    for p in ("district", "bookmyshow", "skillbox", "paytm", "insider", "zomato"):
-        if p in low:
-            return p
-    return "thumpn"
+        return None, ""
+    from datetime import timedelta
+    ist = dt.astimezone(timezone(timedelta(hours=5, minutes=30)))
+    return ist.date().isoformat(), ist.strftime("%H:%M")
 
 
 def load_last():
@@ -108,7 +75,6 @@ def load_last():
 
 def scrape():
     from playwright.sync_api import sync_playwright
-    events = []
     with sync_playwright() as pw:
         # Headed (not headless): thumpN's Cloudflare blocks the API XHR in headless
         # mode. In CI this runs under xvfb (see pipeline.yml) so a display exists.
@@ -119,7 +85,7 @@ def scrape():
             viewport={"width": 1280, "height": 900}, locale="en-US")
         page = ctx.new_page()
         try:
-            page.goto(BASE, wait_until="domcontentloaded", timeout=45_000)
+            page.goto(ENTRY_PAGE, wait_until="domcontentloaded", timeout=45_000)
         except Exception as e:
             print(f"  goto failed: {e}", file=sys.stderr)
             browser.close(); return None
@@ -133,29 +99,48 @@ def scrape():
             print("  Cloudflare challenge did not clear (headless likely blocked).", file=sys.stderr)
             browser.close(); return None
         page.wait_for_timeout(1500)
-        try:
-            raw = page.evaluate(EXTRACT_JS, CATEGORIES)
-        except Exception as e:
-            print(f"  evaluate failed: {e}", file=sys.stderr)
-            browser.close(); return None
-        browser.close()
 
-    for e in raw or []:
-        venue, city = split_venue_city(e.get("venue", ""))
-        events.append({
-            "name": e.get("title", "").strip(),
-            "venue": venue,
-            "city": city,
-            "date": parse_date(e.get("date", "")),
-            "time": "",
-            "price_min": None,
-            "price_max": None,
-            "url": "",  # thumpN cards expose no direct ticket URL
-            "source": "thumpn",
-            "ticket_partner": partner_of(e.get("partner", "")),
-            "category": e.get("category", ""),
-        })
-    return events
+        try:
+            tours = page.evaluate(FETCH_JS, "/api/tours?limit=100")
+        except Exception as e:
+            print(f"  /api/tours fetch failed: {e}", file=sys.stderr)
+            browser.close(); return None
+
+        event_ids = []
+        for t in (tours or {}).get("items", []):
+            event_ids.extend(t.get("event_ids", []))
+        event_ids = list(dict.fromkeys(event_ids))  # de-dup, keep order
+
+        events = []
+        for eid in event_ids:
+            try:
+                rec = page.evaluate(FETCH_JS, f"/api/events/{eid}")
+            except Exception:
+                continue
+            if not rec or "event" not in rec:
+                continue
+            ev = rec["event"]
+            venue = ev.get("venue") or {}
+            for show in rec.get("shows", []):
+                d, t_ = to_ist(show.get("start_time"))
+                if not d:
+                    continue
+                events.append({
+                    "name": ev.get("name", "").strip(),
+                    "venue": venue.get("name", ""),
+                    "city": venue.get("city", ""),
+                    "date": d,
+                    "time": t_,
+                    "price_min": None,
+                    "price_max": None,
+                    "url": f"https://thumpn.com/event/{ev['external_id'].split('-', 1)[-1]}/{ev.get('slug', '')}"
+                           if ev.get("external_id") else "",
+                    "source": "thumpn",
+                    "ticket_partner": "thumpn",
+                    "category": ev.get("l1_category", ""),
+                })
+        browser.close()
+        return events
 
 
 def main():
@@ -178,10 +163,19 @@ def main():
         print("  Wrote empty placeholder.")
         return
 
-    # keep only dated future events + undated (drop clearly-past)
-    kept = [e for e in events if not e["date"] or e["date"] >= TODAY.isoformat()]
+    # keep only dated future events (drop clearly-past tour legs, dedupe)
+    seen = set()
+    kept = []
+    for e in events:
+        key = (e["name"], e["venue"], e["date"])
+        if key in seen or e["date"] < TODAY.isoformat():
+            continue
+        seen.add(key)
+        kept.append(e)
+    kept.sort(key=lambda e: e["date"])
+
     out = {"events": kept, "fetched_at": fetched_at, "total": len(kept),
-           "source": "thumpN", "note": "Curated feed; no ticket URL/price exposed."}
+           "source": "thumpN", "note": "Live tour/event API (not the stale homepage widget feed); no ticket price exposed."}
     json.dump(out, open(OUT, "w"), indent=2, ensure_ascii=False)
     print(f"OK: events-thumpn.json — {len(kept)} events ({len(events)} raw) at {fetched_at}")
     for e in kept[:8]:

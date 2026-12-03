@@ -10,6 +10,7 @@ const EVENTS_URL_DT   = "data/events-district.json";
 const EVENTS_URL_BMS  = "data/events-bookmyshow.json";
 const EVENTS_URL_SBX  = "data/events-skillboxes.json";
 const EVENTS_URL_FB   = "data/live-events.json";
+const EVENTS_URL_TN   = "data/events-thumpn.json";
 const REVIEWERS_URL       = "data/reviewers.json";
 const VENUE_INSIGHTS_URL  = "data/venue-insights.json";
 const STATUS_URL          = "data/pipeline-status.json";
@@ -47,7 +48,7 @@ async function init() {
   let data, insightsData = null, socialData = null;
   try {
     const NC = {};
-    const [ytRes, lfmRes, trackerRes, insightsRes, socialRes, spotifyRes, eventsRes, eventsSkRes, eventsDtRes, eventsBmsRes, eventsSbxRes, eventsFbRes, venueInsightsRes, statusRes] = await Promise.allSettled([
+    const [ytRes, lfmRes, trackerRes, insightsRes, socialRes, spotifyRes, eventsRes, eventsSkRes, eventsDtRes, eventsBmsRes, eventsSbxRes, eventsFbRes, eventsTnRes, venueInsightsRes, statusRes] = await Promise.allSettled([
       fetch(DATA_URL, NC).then(r=>r.json()),
       fetch(LFM_URL,  NC).then(r=>r.json()).catch(()=>null),
       fetch(TRACKER_URL, NC).then(r=>r.json()).catch(()=>null),
@@ -60,6 +61,7 @@ async function init() {
       fetch(EVENTS_URL_BMS, NC).then(r=>r.json()).catch(()=>null),
       fetch(EVENTS_URL_SBX, NC).then(r=>r.json()).catch(()=>null),
       fetch(EVENTS_URL_FB, NC).then(r=>r.json()).catch(()=>null),
+      fetch(EVENTS_URL_TN, NC).then(r=>r.json()).catch(()=>null),
       fetch(VENUE_INSIGHTS_URL, NC).then(r=>r.json()).catch(()=>null),
       fetch(STATUS_URL, NC).then(r=>r.json()).catch(()=>null),
     ]);
@@ -83,6 +85,7 @@ async function init() {
       { label: "Skillboxes", res: eventsSbxRes },
       { label: "District",   res: eventsDtRes },
       { label: "Paytm",      res: eventsRes },
+      { label: "thumpN",     res: eventsTnRes },
     ].map(s => ({
       label: s.label,
       count: (s.res.status === "fulfilled" && s.res.value) ? _extractEvents(s.res.value).length : 0,
@@ -95,6 +98,7 @@ async function init() {
       { label: "BookMyShow", res: eventsBmsRes },
       { label: "Skillboxes", res: eventsSbxRes },
       { label: "Insider",    res: eventsFbRes },
+      { label: "thumpN",     res: eventsTnRes },
     ].filter(s => s.res.status === "fulfilled" && s.res.value)
      .flatMap(s => _extractEvents(s.res.value).map(e => ({ ...e, _source: s.label })));
     const _seen = new Set();
