@@ -35,6 +35,11 @@ from base64 import b64encode
 from email.mime.text import MIMEText
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render_feature_card
+import render_feature_endcard
+from make_feature_reel import make_reel
+
 SPOTIFY_CLIENT_ID = os.environ.get("SPOTIFY_CLIENT_ID", "")
 SPOTIFY_CLIENT_SECRET = os.environ.get("SPOTIFY_CLIENT_SECRET", "")
 _spotify_token, _spotify_token_expiry = None, 0
@@ -43,6 +48,11 @@ REPO = Path(__file__).resolve().parent.parent
 SUBMISSIONS = REPO / "data" / "submissions.json"
 PROCESSED = REPO / "data" / "submissions-processed.json"
 ARTISTS_HTML = REPO / "artists" / "index.html"
+# NOT under social/ -- that whole directory is gitignored ("Social posts are
+# our IP -- nothing under social/ is committed or published"), which would
+# make every reel link in a feature email 404 for the recipient. This path
+# gets committed and deployed by GitHub Pages like any other site asset.
+REELS_DIR = REPO / "features" / "auto"
 
 GMAIL_USER = os.environ.get("GMAIL_USERNAME")
 GMAIL_PASS = os.environ.get("GMAIL_APP_PASSWORD")
@@ -286,7 +296,7 @@ def build_card(sub, slug, city_slug, city_label, genre_slug, genre_label):
         initial = (re.sub(r"[^A-Za-z0-9]", "", name or "")[:1] or "?").upper()
         preview_inner = f'<div class="tile-placeholder" style="background:{tile_color(name)}"><span class="tile-initial">{initial}</span></div>'
 
-    return f'''        <article class="city-card" id="{slug}" data-city="{city_slug}" data-genre="{genre_slug}">
+    card_html = f'''        <article class="city-card" id="{slug}" data-city="{city_slug}" data-genre="{genre_slug}">
             <h3 class="chart-name">{esc(name)}</h3>
             <div class="tag-row">{tags}</div>
             <p class="chart-note">{esc(trimmed_bio(sub.get("bio")))}</p>
@@ -294,22 +304,59 @@ def build_card(sub, slug, city_slug, city_label, genre_slug, genre_label):
             <div class="artist-links">{links_html}</div>
           </article>
 '''
+    return card_html, img_url
 
 
-def send_feature_email(to_addr, name, highlight):
+def build_reel(slug, name, bio_line, cover_url):
+    """Generate the feature card + end card + silent reel for a newly featured
+    artist, committed into the repo at features/auto/<slug>/ (NOT social/ --
+    see the REELS_DIR comment above) and served directly from
+    indiemusicindia.com -- no Drive/attachment credentials needed in CI, unlike
+    the manual version (see memory: 2026-12-01 build notes on why inline email
+    attachment and Drive upload were both ruled out here)."""
+    out_dir = REELS_DIR / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cover_path = out_dir / "cover.jpg"
+    try:
+        req = urllib.request.Request(cover_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            cover_path.write_bytes(r.read())
+    except Exception as e:
+        print(f"  reel skipped for {name}: couldn't download cover ({e})")
+        return None
+
+    try:
+        feature_png = out_dir / "feature_card.png"
+        end_png = out_dir / "end_card.png"
+        reel_mp4 = out_dir / "reel.mp4"
+        render_feature_card.render(str(cover_path), name, bio_line, str(feature_png))
+        render_feature_endcard.render(str(end_png))
+        make_reel(str(feature_png), str(end_png), str(reel_mp4))
+    except Exception as e:
+        print(f"  reel generation failed for {name}: {e}")
+        return None
+
+    return f"https://indiemusicindia.com/features/auto/{slug}/reel.mp4"
+
+
+def send_feature_email(to_addr, name, highlight, reel_url=None):
     if not GMAIL_USER or not GMAIL_PASS:
         print(f"  (would email {to_addr} but GMAIL creds not set, skipping send)")
         return
+    reel_block = (
+        f"\nWe also put together a short feature reel for you, ready to post if you'd like: {reel_url}\n"
+        "\nWant your own version of this, made differently? Just let us know.\n"
+        if reel_url else ""
+    )
     body = f"""Hi,
 
 {highlight}
 
 You've been featured here: https://indiemusicindia.com/artists/
 Get your badge here as well: https://indiemusicindia.com/featured/
-We can also do an IG collab on the feature. You can send it to https://www.instagram.com/indiemusicindia.co/
-Follow us on Instagram too: https://www.instagram.com/indiemusicindia.co/
+Follow us on IG and collab with us at https://www.instagram.com/indiemusicindia.co/
 If you ever want more than a feature, here's what we do and what it costs: https://indiemusicindia.com/tiers/
-
+{reel_block}
 Siby"""
     msg = MIMEText(body)
     msg["Subject"] = "You're featured on Indie Music India"
@@ -363,7 +410,7 @@ def main():
         genre_slug, genre_label = pick_genre(sub.get("genre"))
         slug = slugify(name)
 
-        card_html = build_card(sub, slug, city_slug, city_label, genre_slug, genre_label)
+        card_html, cover_img_url = build_card(sub, slug, city_slug, city_label, genre_slug, genre_label)
         new_cards_html += card_html
         new_spotlight_cards.append(
             card_html.replace(f'id="{slug}"', f'id="spotlight-{slug}"', 1)
@@ -392,9 +439,11 @@ def main():
         ai_flag = " (disclosed AI-assisted production)" if "ai" in bio_low and ("suno" in bio_low or "ai-generated" in bio_low or "ai tools" in bio_low) else ""
         featured_lines.append(f"- {name}{geo_flag}{ai_flag}")
 
+        reel_url = build_reel(slug, name, trimmed_bio(sub.get("bio")), cover_img_url) if cover_img_url else None
+
         email = (sub.get("email") or "").strip()
         if email and "@" in email:
-            send_feature_email(email, name, trimmed_bio(sub.get("bio")))
+            send_feature_email(email, name, trimmed_bio(sub.get("bio")), reel_url)
 
         processed_set.add(sub["timestamp"])
 
