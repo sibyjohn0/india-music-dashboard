@@ -293,8 +293,8 @@ def build():
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"https://indiemusicindia.com/"}},{{"@type":"ListItem","position":2,"name":"Venues","item":"https://indiemusicindia.com/venues/"}},{{"@type":"ListItem","position":3,"name":"{esc(c["name"])}","item":"https://indiemusicindia.com/venues/{esc(slug)}/"}}]}}</script>'''
         count_line = (f"{c['show_count']} shows across {c['venue_count']} venues, updated daily."
                       if c["show_count"] else "Updated daily as new dates are announced.")
-        page = head(f"Live Music Venues in {c['name']}: Gigs, Concerts & Tickets",
-                    f"Live music venues in {c['name']}: the rooms hosting gigs and concerts, who's playing, and where to get tickets. {count_line}",
+        page = head(f"{c['name']} Live Music Venues: Gigs, Concerts & Tickets",
+                    f"{c['name']} live music venues: the rooms hosting gigs and concerts, who's playing, and where to get tickets. {count_line}",
                     f"https://indiemusicindia.com/venues/{slug}/", city_ld)
         # All six metros now have a scene guide to link back to.
         scene_link = (f' New here? Read the <a href="/guides/independent-music-scene-{slug}/" '
@@ -303,8 +303,8 @@ def build():
         page += f'''
 <div class="page">
   <div class="crumb"><a href="/">Home</a> / <a href="/venues/">Venues</a> / {esc(c["name"])}</div>
-  <div class="eyebrow">Live music venues · {esc(c["name"])}</div>
-  <h1>Live Music Venues in {esc(c["name"])}</h1>
+  <div class="eyebrow">{esc(c["name"])} live venues · gigs &amp; concerts</div>
+  <h1>{esc(c["name"])} Live Music Venues</h1>
   <p class="lead">{FLAVOR.get(slug, "The rooms hosting live music in " + esc(c["name"]) + ".")} Every upcoming concert in {esc(c["name"])} right now, ranked by what's on, not a stale list from last month. Tap a show for tickets, or see the full <a href="/live/" style="color:var(--pink-text);font-weight:700">festivals &amp; tours calendar</a>.{scene_link}</p>
   <div class="stat">{c["venue_count"]} venues · {c["show_count"]} upcoming shows · updated {updated}</div>
 

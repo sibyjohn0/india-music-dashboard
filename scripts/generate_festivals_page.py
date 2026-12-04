@@ -248,7 +248,7 @@ nav.js-primnav a{{font-size:22px!important;font-weight:700!important;padding:14p
 <div class="page">
   <div class="crumb"><a href="/">Home</a> / Live</div>
   <div class="eyebrow">Festivals &amp; tours</div>
-  <h1>Concerts, festivals and tours across India</h1>
+  <h1>Concerts, festivals and tours in India, {datetime.date.today().year}</h1>
   <p class="lead">Every upcoming concert, festival and tour worth knowing about, in one place: dates, cities, venues and ticket links, from India's marquee festivals to the international acts touring here. Deduped from the ticketing platforms and updated daily.</p>
   <div class="stat">{c.get("festivals",0)} festivals · {c.get("tours",0)} tours · {c.get("international",0)} international acts · updated {updated}</div>
 
