@@ -223,17 +223,30 @@ SPOTLIGHT_SIZE = 4
 
 def update_spotlight(html, new_spotlight_cards_newest_last):
     """Keep the 'Recently featured' strip at SPOTLIGHT_SIZE, newest first, by
-    prepending this run's new cards and trimming the oldest off the end."""
+    prepending this run's new cards and bumping the oldest ones out.
+
+    A card lives in the spotlight-grid ONLY while it's one of the newest
+    SPOTLIGHT_SIZE artists -- it is never also pasted into the main grid at
+    the same time (that duplication, fixed 2026-12-04, is what made /artists/
+    show the same artist twice). Bumped cards are returned so the caller can
+    insert them into the permanent grid, losing the spotlight styling.
+    """
     if not new_spotlight_cards_newest_last:
-        return html
+        return html, []
     m = re.search(r'(<div class="spotlight-grid">\n)(.*?)(\n?    </div>\n  </div>)', html, re.S)
     if not m:
-        return html
-    existing = re.findall(r'<article class="spotlight-card".*?</article>', m.group(2), re.S)
+        return html, []
+    existing = re.findall(r'<article class="[^"]*spotlight-card[^"]*".*?</article>', m.group(2), re.S)
     new_first = list(reversed(new_spotlight_cards_newest_last))
-    combined = (new_first + existing)[:SPOTLIGHT_SIZE]
-    new_inner = "\n".join(combined)
-    return html[: m.start()] + m.group(1) + new_inner + m.group(3) + html[m.end():]
+    combined = new_first + existing
+    kept, bumped = combined[:SPOTLIGHT_SIZE], combined[SPOTLIGHT_SIZE:]
+    new_inner = "\n".join(kept)
+    new_html = html[: m.start()] + m.group(1) + new_inner + m.group(3) + html[m.end():]
+    bumped_plain = [
+        re.sub(r'class="[^"]*city-card[^"]*"', 'class="city-card"', c, count=1)
+        for c in bumped
+    ]
+    return new_html, bumped_plain
 
 
 TILE_PALETTE = ["#FF4D8D", "#7C3AED", "#fbbf24", "#34d399", "#60a5fa", "#f87171", "#a78bfa", "#fb923c"]
@@ -383,7 +396,6 @@ def main():
 
     html, count, items, spotify_ids, names = load_featured()
     featured_count = count
-    new_cards_html = ""
     new_list_items = []
     featured_lines, skipped_lines = [], []
     city_deltas, city_labels = {}, {}
@@ -411,11 +423,12 @@ def main():
         slug = slugify(name)
 
         card_html, cover_img_url = build_card(sub, slug, city_slug, city_label, genre_slug, genre_label)
-        new_cards_html += card_html
-        new_spotlight_cards.append(
-            card_html.replace(f'id="{slug}"', f'id="spotlight-{slug}"', 1)
-            .replace('class="city-card"', 'class="spotlight-card"', 1)
-        )
+        # A new artist's card lives ONLY in the spotlight strip at first (never
+        # duplicated into the main grid too) -- it graduates into the permanent
+        # grid later, when update_spotlight() bumps it out of the SPOTLIGHT_SIZE
+        # window. See the 2026-12-04 fix: this used to paste a full second copy
+        # into both places, which read as literal duplicate cards on the page.
+        new_spotlight_cards.append(card_html.replace('class="city-card"', 'class="city-card spotlight-card"', 1))
         featured_count += 1
         new_list_items.append({
             "@type": "ListItem", "position": featured_count,
@@ -447,8 +460,10 @@ def main():
 
         processed_set.add(sub["timestamp"])
 
-    if new_cards_html:
-        html = insert_card(html, new_cards_html)
+    if new_spotlight_cards:
+        html, bumped_cards = update_spotlight(html, new_spotlight_cards)
+        if bumped_cards:
+            html = insert_card(html, "".join(bumped_cards))
         items_json = json.dumps(items + new_list_items, ensure_ascii=False)
         html = re.sub(
             r'("ItemList","name":"Featured independent Indian artists","numberOfItems":)\d+(,"itemListElement":)\[.*?\](\}</script>)',
@@ -457,7 +472,6 @@ def main():
         )
         html = apply_pill_updates(html, "city", '<div class="filter-row"><span class="filter-label">City</span>', city_deltas, city_labels)
         html = apply_pill_updates(html, "genre", '<div class="filter-row"><span class="filter-label">Genre</span>', genre_deltas, genre_labels)
-        html = update_spotlight(html, new_spotlight_cards)
         ARTISTS_HTML.write_text(html, encoding="utf-8")
 
     PROCESSED.write_text(json.dumps(sorted(processed_set), indent=2))
