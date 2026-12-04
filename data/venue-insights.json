@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-02T22:36:47.736269+00:00",
-  "snapshot_date": "2026-12-02",
+  "generated_at": "2026-12-04T01:56:36.145253+00:00",
+  "snapshot_date": "2026-12-04",
   "cities": {
     "Delhi": {
-      "total_shows": 72,
+      "total_shows": 78,
       "venues": [
         {
           "name": "Studio XO",
-          "shows": 7,
+          "shows": 6,
           "price_min": 499,
           "price_max": 499,
-          "next_date": "2026-12-03",
-          "growth": 0
+          "next_date": "2026-12-05",
+          "growth": -1
         },
         {
           "name": "Ambassador New Delhi, IHCL SeleQtions",
@@ -30,6 +30,14 @@
           "growth": 0
         },
         {
+          "name": "Talkatora Stadium",
+          "shows": 2,
+          "price_min": 999,
+          "price_max": 999,
+          "next_date": "2026-12-18",
+          "growth": 1
+        },
+        {
           "name": "PER SE ROOFTOP",
           "shows": 2,
           "price_min": 799,
@@ -38,12 +46,12 @@
           "growth": 0
         },
         {
-          "name": "The Terrace",
-          "shows": 1,
-          "price_min": 399,
-          "price_max": 399,
-          "next_date": "2026-12-03",
-          "growth": 0
+          "name": "Surtal Amphitheatre",
+          "shows": 2,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-05",
+          "growth": null
         },
         {
           "name": "Kamani Auditorium",
@@ -158,14 +166,6 @@
           "growth": 0
         },
         {
-          "name": "Talkatora Stadium",
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "2027-04-10",
-          "growth": 0
-        },
-        {
           "name": "Plenary Hall Bharat Mandapam",
           "shows": 1,
           "price_min": 1599,
@@ -276,12 +276,44 @@
           "price_max": 999,
           "next_date": "30 Dec Wed",
           "growth": 0
+        },
+        {
+          "name": "Niv Art Centre",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-04",
+          "growth": null
+        },
+        {
+          "name": "International Trade Expo Centre Limited",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-12",
+          "growth": null
+        },
+        {
+          "name": "Cyber Hub parking",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-31",
+          "growth": null
+        },
+        {
+          "name": "Jawaharlal Nehru Stadium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-27",
+          "growth": null
         }
       ],
-      "unlisted_shows": 29
+      "unlisted_shows": 30
     },
     "Kolkata": {
-      "total_shows": 36,
+      "total_shows": 38,
       "venues": [
         {
           "name": "Venue To Be Announced",
@@ -474,12 +506,20 @@
           "price_max": 499,
           "next_date": "29 Nov Sun",
           "growth": 0
+        },
+        {
+          "name": "Dhono Dhanyo Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-27",
+          "growth": null
         }
       ],
-      "unlisted_shows": 7
+      "unlisted_shows": 8
     },
     "Lucknow": {
-      "total_shows": 1,
+      "total_shows": 2,
       "venues": [
         {
           "name": "19th National Jamboree Ground",
@@ -488,6 +528,14 @@
           "price_max": 3499,
           "next_date": "2026-12-05",
           "growth": 0
+        },
+        {
+          "name": "Indira Gandhi Pratishthan (Jupiter Hall)",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-13",
+          "growth": null
         }
       ],
       "unlisted_shows": 0
@@ -507,15 +555,15 @@
       "unlisted_shows": 0
     },
     "Bangalore": {
-      "total_shows": 77,
+      "total_shows": 85,
       "venues": [
         {
           "name": "HOD CLUB",
-          "shows": 8,
+          "shows": 13,
           "price_min": null,
           "price_max": null,
-          "next_date": "21 Nov Sat",
-          "growth": 0
+          "next_date": "21 Dec Mon",
+          "growth": 5
         },
         {
           "name": "HAMILTON",
@@ -628,20 +676,28 @@
           "price_max": 300,
           "next_date": "29 Nov Sun",
           "growth": 0
+        },
+        {
+          "name": "Bhartiya Mall Of",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-09",
+          "growth": null
         }
       ],
-      "unlisted_shows": 54
+      "unlisted_shows": 56
     },
     "Mumbai": {
-      "total_shows": 34,
+      "total_shows": 38,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
-          "shows": 2,
+          "shows": 3,
           "price_min": 4499,
           "price_max": 4499,
           "next_date": "2027-01-23",
-          "growth": 0
+          "growth": 1
         },
         {
           "name": "High Note",
@@ -698,12 +754,36 @@
           "price_max": 1000,
           "next_date": "29 Nov Sun",
           "growth": 0
+        },
+        {
+          "name": "The Fine Arts Society, Chembur",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-04",
+          "growth": null
+        },
+        {
+          "name": "Lake Shore Mall, Thane",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-17",
+          "growth": null
+        },
+        {
+          "name": "Mukesh Mills",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-19",
+          "growth": null
         }
       ],
       "unlisted_shows": 24
     },
     "Goa": {
-      "total_shows": 31,
+      "total_shows": 33,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -722,7 +802,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 29
+      "unlisted_shows": 31
     },
     "India": {
       "total_shows": 1,
@@ -769,7 +849,7 @@
       "unlisted_shows": 1
     },
     "Pune": {
-      "total_shows": 12,
+      "total_shows": 14,
       "venues": [
         {
           "name": "antisocial",
@@ -778,12 +858,28 @@
           "price_max": 799,
           "next_date": "2026-12-12",
           "growth": 0
+        },
+        {
+          "name": "Vitthal Tupe Patil Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-05",
+          "growth": null
+        },
+        {
+          "name": "Ballr -",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-25",
+          "growth": null
         }
       ],
       "unlisted_shows": 11
     },
     "Hyderabad": {
-      "total_shows": 9,
+      "total_shows": 11,
       "venues": [
         {
           "name": "Ayaan & Tushara",
@@ -792,6 +888,22 @@
           "price_max": 499,
           "next_date": "29 Nov Sun",
           "growth": 0
+        },
+        {
+          "name": "Odeum By Prism",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-19",
+          "growth": null
+        },
+        {
+          "name": "Gachibowli Outdoor Stadium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-05-15",
+          "growth": null
         }
       ],
       "unlisted_shows": 8
@@ -807,8 +919,25 @@
       "unlisted_shows": 1
     },
     "Jaipur": {
-      "total_shows": 4,
-      "venues": [],
+      "total_shows": 6,
+      "venues": [
+        {
+          "name": "Deep Smriti Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-31",
+          "growth": null
+        },
+        {
+          "name": "JECC by Accor",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-07",
+          "growth": null
+        }
+      ],
       "unlisted_shows": 4
     },
     "Mandawa": {
@@ -883,7 +1012,7 @@
       "unlisted_shows": 1
     },
     "Ahmedabad": {
-      "total_shows": 1,
+      "total_shows": 3,
       "venues": [
         {
           "name": "AHMEDABAD",
@@ -892,6 +1021,22 @@
           "price_max": 349,
           "next_date": "25 Dec Fri",
           "growth": 0
+        },
+        {
+          "name": "Narendra Modi Stadium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-09",
+          "growth": null
+        },
+        {
+          "name": "AUDA Auditorium, Shela",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-14",
+          "growth": null
         }
       ],
       "unlisted_shows": 0
@@ -901,13 +1046,27 @@
       "venues": [],
       "unlisted_shows": 1
     },
+    "Varanasi": {
+      "total_shows": 3,
+      "venues": [
+        {
+          "name": "DLW (BLW) Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-14",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 2
+    },
     "Delag": {
       "total_shows": 1,
       "venues": [],
       "unlisted_shows": 1
     },
     "Guwahati": {
-      "total_shows": 1,
+      "total_shows": 2,
       "venues": [
         {
           "name": "Guwahati",
@@ -916,6 +1075,14 @@
           "price_max": null,
           "next_date": "28 Nov Sat",
           "growth": 0
+        },
+        {
+          "name": "Jyoti Bishnu Prekhyagriha",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-10",
+          "growth": null
         }
       ],
       "unlisted_shows": 0
@@ -948,15 +1115,230 @@
       ],
       "unlisted_shows": 0
     },
-    "Varanasi": {
-      "total_shows": 1,
-      "venues": [],
-      "unlisted_shows": 1
-    },
     "Kasol": {
       "total_shows": 2,
       "venues": [],
       "unlisted_shows": 2
+    },
+    "Panchkula": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Indradhanush Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-13",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Tharahunise": {
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "Airtel Arena",
+          "shows": 2,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-18",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Ranchi": {
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "Romeo Lane Ranchi",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-19",
+          "growth": null
+        },
+        {
+          "name": "Venue To Be Announced",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-09",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Siliguri": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "LOD SILIGURI",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-25",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Bardez": {
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "Vagator",
+          "shows": 2,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-29",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Indore": {
+      "total_shows": 3,
+      "venues": [
+        {
+          "name": "Phoenix Pride Of India",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-16",
+          "growth": null
+        },
+        {
+          "name": "Lata Mangeshkar Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-27",
+          "growth": null
+        },
+        {
+          "name": "C21 ESTATE",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-05-01",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Jabalpur": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Manas Bhawan",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-05",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Nagpur": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Vasantrao Deshpande Hall",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-06",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Raipur": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Pandit Deendayal Upadhyay Auditorium, Raipur",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-07",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Surat": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Atal Bihari Vajpayee Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-12",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Vadodara": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Pandit Deendayal Upadhyay Auditorium, Vadodara",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-13",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Bhubaneswar": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Rail Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-21",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Madanayakanahalli": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "NICE Grounds",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-13",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Bhopal": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Ravindra Bhawan Bhopal",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-28",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
     }
   }
 }
