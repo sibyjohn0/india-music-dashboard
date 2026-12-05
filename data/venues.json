@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-04T02:12:02.291815+00:00",
+  "generated_at": "2026-12-05T09:10:25.495867+00:00",
   "cities": {
     "mumbai": {
       "name": "Mumbai",
-      "venue_count": 10,
-      "show_count": 13,
+      "venue_count": 9,
+      "show_count": 12,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -58,22 +58,6 @@
           ],
           "shows": 2,
           "next_date": "2026-12-12"
-        },
-        {
-          "name": "The Fine Arts Society, Chembur",
-          "city": "Mumbai",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Osho Jain Experience | Mere Ghar Chalo - Mumbai",
-              "date": "2026-12-04",
-              "url": "https://thumpn.com/event/6PVCND/osho-jain-experience-mere-ghar-chalo-mumbai",
-              "price": "",
-              "source": "thumpn"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-04"
         },
         {
           "name": "Lake Shore Mall, Thane",
@@ -191,8 +175,8 @@
     },
     "delhi": {
       "name": "Delhi",
-      "venue_count": 36,
-      "show_count": 45,
+      "venue_count": 33,
+      "show_count": 42,
       "venues": [
         {
           "name": "Studio XO",
@@ -338,52 +322,20 @@
           "next_date": null
         },
         {
-          "name": "Paul John Luxury Blended Water",
+          "name": "Surtal Amphitheatre",
           "city": "Delhi",
           "area": "",
           "gigs": [
             {
-              "name": "Paul John Luxury Blended Water Presents Kaarigari",
-              "date": "2026-12-04",
-              "url": "https://www.skillboxes.com/events/paul-john-s-whisky-x-kommune-kaarigari-sbyygwal",
-              "price": "₹2,999–₹4,999",
-              "source": "skillboxes"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-04"
-        },
-        {
-          "name": "Kamani Auditorium",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Wintertide - An Evening of Choral Music",
-              "date": "2026-12-04",
-              "url": "https://in.bookmyshow.com/events/wintertide-an-evening-of-choral-music/etxe942j82",
-              "price": "from ₹500",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-04"
-        },
-        {
-          "name": "Niv Art Centre",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Delhi Arts and Health Festival | Niv Art Center",
-              "date": "2026-12-04",
-              "url": "https://thumpn.com/event/YUG8X3/delhi-arts-and-health-festival-niv-art-center-delhi",
+              "name": "Delhi Arts and Health Festival | Surtal Amphitheater",
+              "date": "2026-12-05",
+              "url": "https://thumpn.com/event/F8CRX3/delhi-arts-and-health-festival-surtal-amphitheater-delhi",
               "price": "",
               "source": "thumpn"
             }
           ],
           "shows": 1,
-          "next_date": "2026-12-04"
+          "next_date": "2026-12-05"
         },
         {
           "name": "Omaxe Chowk",
@@ -412,22 +364,6 @@
               "url": "https://in.bookmyshow.com/events/delhi-open-mic-by-shayararia/et60jwyqz0",
               "price": "from ₹300",
               "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-05"
-        },
-        {
-          "name": "Surtal Amphitheatre",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Delhi Arts and Health Festival | Surtal Amphitheater",
-              "date": "2026-12-05",
-              "url": "https://thumpn.com/event/F8CRX3/delhi-arts-and-health-festival-surtal-amphitheater-delhi",
-              "price": "",
-              "source": "thumpn"
             }
           ],
           "shows": 1,
@@ -466,22 +402,6 @@
           "next_date": "2026-12-10"
         },
         {
-          "name": "The Quorum",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Noor-e-Riwayat featuring Mame Khan",
-              "date": "2026-12-12",
-              "url": "https://in.bookmyshow.com/events/noor-e-riwayat-featuring-mame-khan/etr301rv86",
-              "price": "from ₹11,950",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-12"
-        },
-        {
           "name": "International Trade Expo Centre Limited",
           "city": "Delhi",
           "area": "",
@@ -492,6 +412,22 @@
               "url": "https://thumpn.com/event/6QA2W3/casa-bacardi-on-tour-noida",
               "price": "",
               "source": "thumpn"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-12"
+        },
+        {
+          "name": "The Quorum",
+          "city": "Delhi",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Noor-e-Riwayat featuring Mame Khan",
+              "date": "2026-12-12",
+              "url": "https://in.bookmyshow.com/events/noor-e-riwayat-featuring-mame-khan/etr301rv86",
+              "price": "from ₹11,950",
+              "source": "bookmyshow"
             }
           ],
           "shows": 1,
@@ -1246,11 +1182,11 @@
     },
     "pune": {
       "name": "Pune",
-      "venue_count": 3,
-      "show_count": 3,
+      "venue_count": 4,
+      "show_count": 4,
       "venues": [
         {
-          "name": "Vitthal Tupe Patil Auditorium",
+          "name": "Bharatratna Pandit Bhimsen Joshi Kalamandir",
           "city": "Pune",
           "area": "",
           "gigs": [
@@ -1296,14 +1232,46 @@
           ],
           "shows": 1,
           "next_date": "2026-12-25"
+        },
+        {
+          "name": "Backspace Pune",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Mujhe Sona Hai by Saurabh Tripathi | Pune",
+              "date": "2026-12-30",
+              "url": "https://thumpn.com/event/CJJ32N/mujhe-sona-hai-by-saurabh-tripathi-pune-pune",
+              "price": "",
+              "source": "thumpn"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-30"
         }
       ]
     },
     "goa": {
       "name": "Goa",
-      "venue_count": 2,
-      "show_count": 2,
+      "venue_count": 3,
+      "show_count": 3,
       "venues": [
+        {
+          "name": "Sunrises",
+          "city": "Goa",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Satellite Beachside - 10th Anniversary Edition || Sunrises",
+              "date": "2027-01-02",
+              "url": "https://www.skillboxes.com/events/satellite-beachside-10th-anniversary-edition-copy-sbtsgwcq",
+              "price": "₹2,950–₹8,850",
+              "source": "skillboxes"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-02"
+        },
         {
           "name": "Thalassa Beach Boutique Resort",
           "city": "Goa",

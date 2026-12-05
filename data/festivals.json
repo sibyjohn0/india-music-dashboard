@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-04T02:12:02.235209+00:00",
+  "generated_at": "2026-12-05T09:10:25.418757+00:00",
   "counts": {
     "festivals": 27,
     "tours": 17,
     "marquee": 14,
     "international": 8,
     "indian": 36,
-    "new_this_run": 6
+    "new_this_run": 0
   },
   "festivals": [
     {
@@ -344,16 +344,6 @@
       ],
       "dates": [
         {
-          "date": "2026-12-04",
-          "date_obj": "2026-12-04",
-          "city": "New Delhi",
-          "venue": "Niv Art Centre",
-          "time": "10:00",
-          "price": "",
-          "url": "https://thumpn.com/event/YUG8X3/delhi-arts-and-health-festival-niv-art-center-delhi",
-          "source": "thumpn"
-        },
-        {
           "date": "2026-12-05",
           "date_obj": "2026-12-05",
           "city": "New Delhi",
@@ -374,7 +364,7 @@
           "source": "thumpn"
         }
       ],
-      "soonest": "2026-12-04",
+      "soonest": "2026-12-05",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -719,55 +709,6 @@
   ],
   "tours": [
     {
-      "title": "Rainburn: Adrift in India Tour",
-      "type": "tour",
-      "key": "rainburn adrift in india tour",
-      "cities": [
-        "Chennai",
-        "Goa",
-        "Guwahati"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-04",
-          "date_obj": "2026-12-04",
-          "city": "Chennai",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "₹499–₹699",
-          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-chennai-sbgsiqyt",
-          "source": "skillboxes"
-        },
-        {
-          "date": "2026-12-11",
-          "date_obj": "2026-12-11",
-          "city": "Goa",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "from ₹499",
-          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-goa-sbgunogk",
-          "source": "skillboxes"
-        },
-        {
-          "date": "2027-11-28",
-          "date_obj": "2027-11-28",
-          "city": "Guwahati",
-          "venue": "Guwahati",
-          "time": "08:00 PM",
-          "price": "",
-          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-guwahati-sbgqdtrc",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-04",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
       "title": "Diljit Dosanjh - RuPay Aura India Tour, Lucknow",
       "type": "tour",
       "key": "diljit dosanjh",
@@ -809,6 +750,44 @@
         }
       ],
       "soonest": "2026-12-05",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Rainburn: Adrift in India Tour",
+      "type": "tour",
+      "key": "rainburn adrift in india tour",
+      "cities": [
+        "Goa",
+        "Guwahati"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-11",
+          "date_obj": "2026-12-11",
+          "city": "Goa",
+          "venue": "",
+          "time": "08:00 PM",
+          "price": "from ₹499",
+          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-goa-sbgunogk",
+          "source": "skillboxes"
+        },
+        {
+          "date": "2027-11-28",
+          "date_obj": "2027-11-28",
+          "city": "Guwahati",
+          "venue": "Guwahati",
+          "time": "08:00 PM",
+          "price": "",
+          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-guwahati-sbgqdtrc",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-11",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -1461,15 +1440,14 @@
       "origin": "indian"
     }
   ],
-  "new_this_run": [
-    "Delhi Arts and Health Festival",
-    "Casa Bacardí On Tour",
-    "Faheem Abdullah: The Unbecoming India Tour",
-    "Home Festival - 2026",
-    "Arijit Singh India Tour",
-    "Peter Cat Recording Co."
-  ],
+  "new_this_run": [],
   "_all_keys": [
+    "arts and health festival",
+    "casa bacard on tour",
+    "faheem abdullah the unbecoming india tour",
+    "home festival",
+    "arijit singh india tour",
+    "peter cat recording co",
     "rainburn adrift in india tour",
     "renault hifaf festival pass",
     "khalid live in",
@@ -1513,12 +1491,6 @@
     "echoes of earth",
     "papon live in concert",
     "gorillaz the mountain tour",
-    "arts and health festival",
-    "casa bacard on tour",
-    "faheem abdullah the unbecoming india tour",
-    "home festival",
-    "arijit singh india tour",
-    "peter cat recording co",
     "nh7 weekender",
     "magnetic fields festival",
     "ziro festival of music",
