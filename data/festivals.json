@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T09:10:25.418757+00:00",
+  "generated_at": "2026-12-06T08:52:15.284903+00:00",
   "counts": {
     "festivals": 27,
     "tours": 17,
@@ -9,38 +9,6 @@
     "new_this_run": 0
   },
   "festivals": [
-    {
-      "title": "Echoes of Earth",
-      "type": "festival",
-      "key": "echoes of earth",
-      "cities": [
-        "Bengaluru"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-05",
-          "date_obj": "2026-12-05",
-          "city": "Bengaluru",
-          "venue": "Venue to be announced",
-          "time": "07:30",
-          "price": "from ₹6,999",
-          "url": "https://www.district.in/events/echoes-of-earth-2026",
-          "source": "district"
-        }
-      ],
-      "soonest": "2026-12-05",
-      "marquee": true,
-      "official_url": "https://www.echoesofearth.com/",
-      "ig": "echoesofearth",
-      "season": "December",
-      "tags": [
-        "indie",
-        "eco",
-        "electronic"
-      ],
-      "home_city": "Bengaluru",
-      "origin": "indian"
-    },
     {
       "title": "Sunburn Festival",
       "type": "festival",
@@ -123,6 +91,28 @@
         "grassroots"
       ],
       "home_city": "Mumbai",
+      "origin": "indian"
+    },
+    {
+      "title": "Echoes of Earth",
+      "type": "festival",
+      "key": "echoes of earth",
+      "cities": [
+        "Bengaluru"
+      ],
+      "dates": [],
+      "soonest": null,
+      "marquee": true,
+      "status": "dates TBA",
+      "official_url": "https://www.echoesofearth.com/",
+      "ig": "echoesofearth",
+      "season": "December",
+      "tags": [
+        "indie",
+        "eco",
+        "electronic"
+      ],
+      "home_city": "Bengaluru",
       "origin": "indian"
     },
     {
@@ -344,16 +334,6 @@
       ],
       "dates": [
         {
-          "date": "2026-12-05",
-          "date_obj": "2026-12-05",
-          "city": "New Delhi",
-          "venue": "Surtal Amphitheatre",
-          "time": "09:00",
-          "price": "",
-          "url": "https://thumpn.com/event/F8CRX3/delhi-arts-and-health-festival-surtal-amphitheater-delhi",
-          "source": "thumpn"
-        },
-        {
           "date": "2026-12-06",
           "date_obj": "2026-12-06",
           "city": "New Delhi",
@@ -364,7 +344,7 @@
           "source": "thumpn"
         }
       ],
-      "soonest": "2026-12-05",
+      "soonest": "2026-12-06",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -709,55 +689,6 @@
   ],
   "tours": [
     {
-      "title": "Diljit Dosanjh - RuPay Aura India Tour, Lucknow",
-      "type": "tour",
-      "key": "diljit dosanjh",
-      "cities": [
-        "Kolkata",
-        "Lucknow",
-        "New Chandigarh"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-05",
-          "date_obj": "2026-12-05",
-          "city": "Lucknow",
-          "venue": "19th National Jamboree Ground",
-          "time": "",
-          "price": "from ₹3,499",
-          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-lucknow/et69avfrrm",
-          "source": "bookmyshow"
-        },
-        {
-          "date": "2026-12-12",
-          "date_obj": "2026-12-12",
-          "city": "New Chandigarh",
-          "venue": "International Cricket Stadium",
-          "time": "",
-          "price": "from ₹999",
-          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-chandigarh/et78u3755k",
-          "source": "bookmyshow"
-        },
-        {
-          "date": "2026-12-19",
-          "date_obj": "2026-12-19",
-          "city": "Kolkata",
-          "venue": "Vivekananda Yuba Bharati Krirangan",
-          "time": "",
-          "price": "from ₹499",
-          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-kolkata/et47y8p05r",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2026-12-05",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
       "title": "Rainburn: Adrift in India Tour",
       "type": "tour",
       "key": "rainburn adrift in india tour",
@@ -834,6 +765,44 @@
           "price": "",
           "url": "https://thumpn.com/event/ZWR5SQ/casa-bacardi-on-tour-indore",
           "source": "thumpn"
+        }
+      ],
+      "soonest": "2026-12-12",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Diljit Dosanjh - RuPay Aura India Tour, Chandigarh",
+      "type": "tour",
+      "key": "diljit dosanjh",
+      "cities": [
+        "Kolkata",
+        "New Chandigarh"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-12",
+          "date_obj": "2026-12-12",
+          "city": "New Chandigarh",
+          "venue": "International Cricket Stadium",
+          "time": "",
+          "price": "from ₹999",
+          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-chandigarh/et78u3755k",
+          "source": "bookmyshow"
+        },
+        {
+          "date": "2026-12-19",
+          "date_obj": "2026-12-19",
+          "city": "Kolkata",
+          "venue": "Vivekananda Yuba Bharati Krirangan",
+          "time": "",
+          "price": "from ₹499",
+          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-kolkata/et47y8p05r",
+          "source": "bookmyshow"
         }
       ],
       "soonest": "2026-12-12",
@@ -1473,9 +1442,9 @@
     "benny dayal live in",
     "parvati shangri",
     "last minute india on tour",
-    "diljit dosanjh",
     "india music collective",
     "marga music festival",
+    "diljit dosanjh",
     "sunburn arena ft dj snake",
     "aditya rikhari s meri paro india tour",
     "blond ish india tour",
@@ -1488,10 +1457,10 @@
     "lakhwinder wadali india tour",
     "rekha bhardwaj live in",
     "sajna ve sajna",
-    "echoes of earth",
     "papon live in concert",
     "gorillaz the mountain tour",
     "nh7 weekender",
+    "echoes of earth",
     "magnetic fields festival",
     "ziro festival of music",
     "mahindra blues festival",

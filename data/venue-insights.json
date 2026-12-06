@@ -1,25 +1,17 @@
 {
-  "generated_at": "2026-12-05T08:57:25.870625+00:00",
-  "snapshot_date": "2026-12-05",
+  "generated_at": "2026-12-06T08:43:19.651990+00:00",
+  "snapshot_date": "2026-12-06",
   "cities": {
     "Delhi": {
-      "total_shows": 75,
+      "total_shows": 68,
       "venues": [
         {
           "name": "Studio XO",
-          "shows": 6,
+          "shows": 5,
           "price_min": 499,
           "price_max": 499,
-          "next_date": "2026-12-05",
-          "growth": 0
-        },
-        {
-          "name": "Ambassador New Delhi, IHCL SeleQtions",
-          "shows": 2,
-          "price_min": 1199,
-          "price_max": 1199,
-          "next_date": "2026-12-05",
-          "growth": 0
+          "next_date": "2026-12-06",
+          "growth": -1
         },
         {
           "name": "Yashobhoomi Convention Center",
@@ -43,38 +35,6 @@
           "price_min": 799,
           "price_max": 1499,
           "next_date": "27 Nov Fri",
-          "growth": 0
-        },
-        {
-          "name": "Surtal Amphitheatre",
-          "shows": 2,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-05",
-          "growth": 0
-        },
-        {
-          "name": "Omaxe Chowk",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "2026-12-05",
-          "growth": 0
-        },
-        {
-          "name": "goSTOPS",
-          "shows": 1,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "2026-12-05",
-          "growth": 0
-        },
-        {
-          "name": "The Soho Garden",
-          "shows": 1,
-          "price_min": 399,
-          "price_max": 399,
-          "next_date": "2026-12-05",
           "growth": 0
         },
         {
@@ -262,6 +222,14 @@
           "growth": 0
         },
         {
+          "name": "Surtal Amphitheatre",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-06",
+          "growth": -1
+        },
+        {
           "name": "International Trade Expo Centre Limited",
           "shows": 1,
           "price_min": null,
@@ -289,7 +257,7 @@
       "unlisted_shows": 30
     },
     "Kolkata": {
-      "total_shows": 36,
+      "total_shows": 32,
       "venues": [
         {
           "name": "Venue To Be Announced",
@@ -321,38 +289,6 @@
           "price_min": 499,
           "price_max": 799,
           "next_date": "2026-12-25",
-          "growth": 0
-        },
-        {
-          "name": "Biswa Bangla Mela Prangan",
-          "shows": 1,
-          "price_min": 1500,
-          "price_max": 1500,
-          "next_date": "2026-12-05",
-          "growth": 0
-        },
-        {
-          "name": "Mahajati Sadan",
-          "shows": 1,
-          "price_min": 199,
-          "price_max": 199,
-          "next_date": "2026-12-05",
-          "growth": 0
-        },
-        {
-          "name": "Indian Museum",
-          "shows": 1,
-          "price_min": 399,
-          "price_max": 399,
-          "next_date": "2026-12-05",
-          "growth": 0
-        },
-        {
-          "name": "Tantra, The Park Hotel",
-          "shows": 1,
-          "price_min": 3500,
-          "price_max": 3500,
-          "next_date": "2026-12-05",
           "growth": 0
         },
         {
@@ -486,28 +422,6 @@
       ],
       "unlisted_shows": 7
     },
-    "Lucknow": {
-      "total_shows": 2,
-      "venues": [
-        {
-          "name": "19th National Jamboree Ground",
-          "shows": 1,
-          "price_min": 3499,
-          "price_max": 3499,
-          "next_date": "2026-12-05",
-          "growth": 0
-        },
-        {
-          "name": "Indira Gandhi Pratishthan (Jupiter Hall)",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-03-13",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
     "New Chandigarh": {
       "total_shows": 1,
       "venues": [
@@ -523,7 +437,7 @@
       "unlisted_shows": 0
     },
     "Bangalore": {
-      "total_shows": 84,
+      "total_shows": 82,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -555,14 +469,6 @@
           "price_min": 799,
           "price_max": 799,
           "next_date": "2027-02-28",
-          "growth": 0
-        },
-        {
-          "name": "Venue to be announced",
-          "shows": 1,
-          "price_min": 6999,
-          "price_max": 6999,
-          "next_date": "2026-12-05",
           "growth": 0
         },
         {
@@ -651,7 +557,7 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "30 Dec Wed",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Bhartiya Mall Of",
@@ -662,10 +568,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 54
+      "unlisted_shows": 53
     },
     "Mumbai": {
-      "total_shows": 39,
+      "total_shows": 38,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -748,10 +654,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 26
+      "unlisted_shows": 25
     },
     "Goa": {
-      "total_shows": 33,
+      "total_shows": 35,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -762,6 +668,14 @@
           "growth": 0
         },
         {
+          "name": "Sunrises",
+          "shows": 1,
+          "price_min": 2950,
+          "price_max": 8850,
+          "next_date": "2027-01-02",
+          "growth": null
+        },
+        {
           "name": "PSY 30.0",
           "shows": 1,
           "price_min": 1000,
@@ -770,7 +684,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 31
+      "unlisted_shows": 32
     },
     "India": {
       "total_shows": 1,
@@ -798,20 +712,20 @@
           "growth": 0
         },
         {
-          "name": "Vitthal Tupe Patil Auditorium",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-05",
-          "growth": 0
-        },
-        {
           "name": "Ballr -",
           "shows": 1,
           "price_min": null,
           "price_max": null,
           "next_date": "2026-12-25",
           "growth": 0
+        },
+        {
+          "name": "Backspace",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-30",
+          "growth": null
         }
       ],
       "unlisted_shows": 11
@@ -980,7 +894,7 @@
       "unlisted_shows": 1
     },
     "Ahmedabad": {
-      "total_shows": 3,
+      "total_shows": 4,
       "venues": [
         {
           "name": "AHMEDABAD",
@@ -989,6 +903,14 @@
           "price_max": 349,
           "next_date": "25 Dec Fri",
           "growth": 0
+        },
+        {
+          "name": "Pavitra Paapi",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-13",
+          "growth": null
         },
         {
           "name": "Narendra Modi Stadium",
@@ -1275,6 +1197,20 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-02-21",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Lucknow": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Indira Gandhi Pratishthan (Jupiter Hall)",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-13",
           "growth": 0
         }
       ],
