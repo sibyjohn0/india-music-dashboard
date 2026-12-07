@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-06T08:52:15.354511+00:00",
+  "generated_at": "2026-12-07T09:53:24.971428+00:00",
   "cities": {
     "mumbai": {
       "name": "Mumbai",
-      "venue_count": 9,
-      "show_count": 12,
+      "venue_count": 10,
+      "show_count": 13,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -58,6 +58,22 @@
           ],
           "shows": 2,
           "next_date": "2026-12-12"
+        },
+        {
+          "name": "Aarambh Studio",
+          "city": "Mumbai",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Mujhe Sona Hai by Saurabh Tripathi | Mumbai",
+              "date": "2026-12-26",
+              "url": "https://thumpn.com/event/TPWZ9Q/mujhe-sona-hai-by-saurabh-tripathi-mumbai-mumbai",
+              "price": "",
+              "source": "thumpn"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-26"
         },
         {
           "name": "Lake Shore Mall, Thane",
@@ -175,21 +191,14 @@
     },
     "delhi": {
       "name": "Delhi",
-      "venue_count": 30,
-      "show_count": 37,
+      "venue_count": 29,
+      "show_count": 35,
       "venues": [
         {
           "name": "Studio XO",
           "city": "Delhi",
           "area": "",
           "gigs": [
-            {
-              "name": "Studio XO Presents Prateek Kapoor Live",
-              "date": "2026-12-06",
-              "url": "https://in.bookmyshow.com/events/prateek-kapoor-live-performance/ET00403578",
-              "price": "from ₹499",
-              "source": "bookmyshow"
-            },
             {
               "name": "Studio XO Presents Project Dnox Live",
               "date": "2026-12-17",
@@ -219,8 +228,8 @@
               "source": "bookmyshow"
             }
           ],
-          "shows": 5,
-          "next_date": "2026-12-06"
+          "shows": 4,
+          "next_date": "2026-12-17"
         },
         {
           "name": "Talkatora Stadium",
@@ -290,38 +299,6 @@
           ],
           "shows": 2,
           "next_date": null
-        },
-        {
-          "name": "Surtal Amphitheatre",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Delhi Arts and Health Festival | Surtal Amphitheater",
-              "date": "2026-12-06",
-              "url": "https://thumpn.com/event/F8CRX3/delhi-arts-and-health-festival-surtal-amphitheater-delhi",
-              "price": "",
-              "source": "thumpn"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-06"
-        },
-        {
-          "name": "Project Otenga",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "India Music Collective -Tafreeh Festival",
-              "date": "2026-12-06",
-              "url": "https://in.bookmyshow.com/events/india-music-collective-tafreeh-festival/etxr4yx8o2",
-              "price": "from ₹500",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-06"
         },
         {
           "name": "Little Theatre Group (LTG) Auditorium",
@@ -402,6 +379,22 @@
           ],
           "shows": 1,
           "next_date": "2026-12-19"
+        },
+        {
+          "name": "Room xo",
+          "city": "Delhi",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Room xo Presents Novak",
+              "date": "2026-12-25",
+              "url": "https://www.skillboxes.com/events/room-xo-presents-novak-sbxijjtt",
+              "price": "₹999–₹3,999",
+              "source": "skillboxes"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-25"
         },
         {
           "name": "Cricket Ground, Jawaharlal Nehru Stadium",
@@ -711,8 +704,8 @@
     },
     "bengaluru": {
       "name": "Bengaluru",
-      "venue_count": 16,
-      "show_count": 29,
+      "venue_count": 17,
+      "show_count": 35,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -776,6 +769,13 @@
               "source": "skillboxes"
             },
             {
+              "name": "Christmas | LLJOHN redefines holiday sound at HOD CLUB",
+              "date": null,
+              "url": "https://www.skillboxes.com/events/christmas-lljohn-redefines-holiday-sound-at-hod-club-sbyiqdhp",
+              "price": "",
+              "source": "skillboxes"
+            },
+            {
               "name": "Caught in the Web | DJ Melvin lives at HOD CLUB",
               "date": null,
               "url": "https://www.skillboxes.com/events/caught-in-the-web-dj-melvin-lives-at-hod-club-sbwhociu",
@@ -790,9 +790,23 @@
               "source": "skillboxes"
             },
             {
+              "name": "Last Sunday | James Mithal live at HOD CLUB",
+              "date": null,
+              "url": "https://www.skillboxes.com/events/last-sunday-james-mithal-live-at-hod-club-sbyglfzy",
+              "price": "",
+              "source": "skillboxes"
+            },
+            {
               "name": "Black Friday | Karthik Gopinath live at HOD CLUB",
               "date": null,
               "url": "https://www.skillboxes.com/events/black-friday-karthik-gopinath-live-at-hod-club-sbwjszql",
+              "price": "",
+              "source": "skillboxes"
+            },
+            {
+              "name": "Final Monday | Christin, Tom live at HOD CLUB",
+              "date": null,
+              "url": "https://www.skillboxes.com/events/final-monday-christin-tom-live-at-hod-club-sbymzxwx",
               "price": "",
               "source": "skillboxes"
             },
@@ -804,14 +818,28 @@
               "source": "skillboxes"
             },
             {
+              "name": "Mode Off | Barot plays live at HOD CLUB",
+              "date": null,
+              "url": "https://www.skillboxes.com/events/mode-off-barot-plays-live-at-hod-club-sbyrjsmf",
+              "price": "",
+              "source": "skillboxes"
+            },
+            {
               "name": "Ashes | Christin and Melvin live at HOD CLUB",
               "date": null,
               "url": "https://www.skillboxes.com/events/ashes-christin-and-melvin-live-at-hod-club-sbwocuft",
               "price": "",
               "source": "skillboxes"
+            },
+            {
+              "name": "Goodbye '26 | DJ Johney plays NYE at HOD CLUB",
+              "date": null,
+              "url": "https://www.skillboxes.com/events/goodbye-26-dj-johney-plays-nye-at-hod-club-sbytoptw",
+              "price": "",
+              "source": "skillboxes"
             }
           ],
-          "shows": 13,
+          "shows": 18,
           "next_date": null
         },
         {
@@ -1023,6 +1051,22 @@
               "date": null,
               "url": "https://www.skillboxes.com/events/imaginarium-the-dominion-featuring-mudrarakshas-sbxfbkrw",
               "price": "from ₹499",
+              "source": "skillboxes"
+            }
+          ],
+          "shows": 1,
+          "next_date": null
+        },
+        {
+          "name": "DJ Zia and DJ Melvin play HOD CLUB",
+          "city": "Bengaluru",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Last Dose | DJ Zia and DJ Melvin play HOD CLUB",
+              "date": null,
+              "url": "https://www.skillboxes.com/events/last-dose-dj-zia-and-dj-melvin-play-hod-club-sbypeveo",
+              "price": "",
               "source": "skillboxes"
             }
           ],

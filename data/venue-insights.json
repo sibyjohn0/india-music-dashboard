@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-06T08:43:19.651990+00:00",
-  "snapshot_date": "2026-12-06",
+  "generated_at": "2026-12-07T09:40:22.740407+00:00",
+  "snapshot_date": "2026-12-07",
   "cities": {
     "Delhi": {
-      "total_shows": 68,
+      "total_shows": 65,
       "venues": [
         {
           "name": "Studio XO",
-          "shows": 5,
+          "shows": 4,
           "price_min": 499,
           "price_max": 499,
-          "next_date": "2026-12-06",
+          "next_date": "2026-12-17",
           "growth": -1
         },
         {
@@ -35,14 +35,6 @@
           "price_min": 799,
           "price_max": 1499,
           "next_date": "27 Nov Fri",
-          "growth": 0
-        },
-        {
-          "name": "Project Otenga",
-          "shows": 1,
-          "price_min": 500,
-          "price_max": 500,
-          "next_date": "2026-12-06",
           "growth": 0
         },
         {
@@ -220,14 +212,6 @@
           "price_max": 999,
           "next_date": "30 Dec Wed",
           "growth": 0
-        },
-        {
-          "name": "Surtal Amphitheatre",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-06",
-          "growth": -1
         },
         {
           "name": "International Trade Expo Centre Limited",
@@ -437,7 +421,7 @@
       "unlisted_shows": 0
     },
     "Bangalore": {
-      "total_shows": 82,
+      "total_shows": 83,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -568,10 +552,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 53
+      "unlisted_shows": 54
     },
     "Mumbai": {
-      "total_shows": 38,
+      "total_shows": 39,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -654,7 +638,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 25
+      "unlisted_shows": 26
     },
     "Goa": {
       "total_shows": 35,
@@ -673,7 +657,7 @@
           "price_min": 2950,
           "price_max": 8850,
           "next_date": "2027-01-02",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "PSY 30.0",
@@ -699,36 +683,6 @@
         }
       ],
       "unlisted_shows": 0
-    },
-    "Pune": {
-      "total_shows": 14,
-      "venues": [
-        {
-          "name": "antisocial",
-          "shows": 1,
-          "price_min": 799,
-          "price_max": 799,
-          "next_date": "2026-12-12",
-          "growth": 0
-        },
-        {
-          "name": "Ballr -",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-25",
-          "growth": 0
-        },
-        {
-          "name": "Backspace",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-30",
-          "growth": null
-        }
-      ],
-      "unlisted_shows": 11
     },
     "Hyderabad": {
       "total_shows": 12,
@@ -769,6 +723,36 @@
       "total_shows": 1,
       "venues": [],
       "unlisted_shows": 1
+    },
+    "Pune": {
+      "total_shows": 13,
+      "venues": [
+        {
+          "name": "antisocial",
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 799,
+          "next_date": "2026-12-12",
+          "growth": 0
+        },
+        {
+          "name": "Ballr -",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-25",
+          "growth": 0
+        },
+        {
+          "name": "Backspace",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-30",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 10
     },
     "Jaipur": {
       "total_shows": 6,
@@ -910,7 +894,7 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2026-12-13",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Narendra Modi Stadium",
@@ -936,27 +920,8 @@
       "venues": [],
       "unlisted_shows": 1
     },
-    "Varanasi": {
-      "total_shows": 3,
-      "venues": [
-        {
-          "name": "DLW (BLW) Auditorium",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-03-14",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 2
-    },
-    "Delag": {
-      "total_shows": 1,
-      "venues": [],
-      "unlisted_shows": 1
-    },
     "Guwahati": {
-      "total_shows": 2,
+      "total_shows": 3,
       "venues": [
         {
           "name": "Guwahati",
@@ -975,7 +940,26 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 0
+      "unlisted_shows": 1
+    },
+    "Varanasi": {
+      "total_shows": 3,
+      "venues": [
+        {
+          "name": "DLW (BLW) Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-14",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 2
+    },
+    "Delag": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
     },
     "Meghalaya": {
       "total_shows": 1,
@@ -1009,6 +993,11 @@
       "total_shows": 2,
       "venues": [],
       "unlisted_shows": 2
+    },
+    "Udaipur": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
     },
     "Panchkula": {
       "total_shows": 1,
