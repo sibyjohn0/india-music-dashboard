@@ -3477,7 +3477,7 @@
   },
   {
     "week": "2026-W50",
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "cities": {
       "Delhi": {
         "Little Theatre Group (LTG) Auditorium": {
@@ -3563,6 +3563,12 @@
           "price_min": 250,
           "price_max": 200000,
           "next_date": "2026-12-12"
+        },
+        "Room xo": {
+          "shows": 1,
+          "price_min": 999,
+          "price_max": 3999,
+          "next_date": "2026-12-25"
         },
         "Cosy Box,": {
           "shows": 1,
@@ -3823,7 +3829,7 @@
           "next_date": "2026-12-10"
         },
         "HOD CLUB": {
-          "shows": 13,
+          "shows": 18,
           "price_min": null,
           "price_max": null,
           "next_date": "21 Dec Mon"
@@ -3881,6 +3887,12 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "28 Nov Sat"
+        },
+        "DJ Zia and DJ Melvin play HOD CLUB": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "29 Dec Tue"
         },
         "Watsons.pub Indiranagar, Bangalore.": {
           "shows": 1,
@@ -3956,6 +3968,12 @@
           "price_max": 1000,
           "next_date": "29 Nov Sun"
         },
+        "Aarambh Studio": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-26"
+        },
         "Lake Shore Mall, Thane": {
           "shows": 1,
           "price_min": null,
@@ -3977,7 +3995,7 @@
           "next_date": "2027-01-16"
         },
         "Venue TBC": {
-          "shows": 32,
+          "shows": 33,
           "price_min": 300,
           "price_max": 20000,
           "next_date": "2026-12-11"
@@ -4005,10 +4023,10 @@
       },
       "Hyderabad": {
         "Venue TBC": {
-          "shows": 9,
+          "shows": 8,
           "price_min": 49,
           "price_max": 4478,
-          "next_date": "2026-12-07"
+          "next_date": "2026-12-10"
         },
         "Ayaan & Tushara": {
           "shows": 1,
@@ -4053,7 +4071,7 @@
           "next_date": "2026-12-12"
         },
         "Venue TBC": {
-          "shows": 10,
+          "shows": 11,
           "price_min": 200,
           "price_max": 2000,
           "next_date": "21 Nov Sat"
@@ -4073,9 +4091,9 @@
       },
       "Jaipur": {
         "Venue TBC": {
-          "shows": 4,
+          "shows": 5,
           "price_min": 149,
-          "price_max": 1999,
+          "price_max": 10000,
           "next_date": "2026-12-13"
         },
         "Deep Smriti Auditorium": {
@@ -4323,6 +4341,20 @@
           "next_date": "2027-01-09"
         }
       },
+      "Vadodara": {
+        "THE EROS CAFE (akota)": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-20"
+        },
+        "Pandit Deendayal Upadhyay Auditorium, Vadodara": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-13"
+        }
+      },
       "Siliguri": {
         "LOD SILIGURI": {
           "shows": 1,
@@ -4389,14 +4421,6 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-02-12"
-        }
-      },
-      "Vadodara": {
-        "Pandit Deendayal Upadhyay Auditorium, Vadodara": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-02-13"
         }
       },
       "Bhubaneswar": {

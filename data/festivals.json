@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T09:53:24.904240+00:00",
+  "generated_at": "2026-12-08T12:06:04.407369+00:00",
   "counts": {
-    "festivals": 26,
-    "tours": 18,
+    "festivals": 25,
+    "tours": 19,
     "marquee": 14,
     "international": 8,
     "indian": 36,
-    "new_this_run": 0
+    "new_this_run": 2
   },
   "festivals": [
     {
@@ -631,33 +631,6 @@
       "season": "",
       "tags": [],
       "origin": "international"
-    },
-    {
-      "title": "Holi Utsav 2027 - A Cultural Holi Experience in Delhi",
-      "type": "festival",
-      "key": "holi utsav",
-      "cities": [
-        "Delhi NCR"
-      ],
-      "dates": [
-        {
-          "date": "2027-03-22",
-          "date_obj": "2027-03-22",
-          "city": "Delhi NCR",
-          "venue": "",
-          "time": "10:00 AM",
-          "price": "from ₹2,999",
-          "url": "https://www.skillboxes.com/events/holi-utsav-2027-a-cultural-holi-experience-in-delhi-sbdhodsd",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2027-03-22",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
     }
   ],
   "tours": [
@@ -738,6 +711,33 @@
           "price": "",
           "url": "https://thumpn.com/event/ZWR5SQ/casa-bacardi-on-tour-indore",
           "source": "thumpn"
+        }
+      ],
+      "soonest": "2026-12-12",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Danza Occulta India Presents: Héctor Oaks – India Tour (Bangalore)",
+      "type": "tour",
+      "key": "danza occulta india presents h ctor oaks",
+      "cities": [
+        "Bengaluru"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-12",
+          "date_obj": "2026-12-12",
+          "city": "Bengaluru",
+          "venue": "",
+          "time": "08:00 PM",
+          "price": "from ₹699",
+          "url": "https://www.skillboxes.com/events/hector-oaks-vinyl-set-bengaluru-sbzvqorh",
+          "source": "skillboxes"
         }
       ],
       "soonest": "2026-12-12",
@@ -840,7 +840,7 @@
           "city": "Delhi",
           "venue": "",
           "time": "06:00 PM",
-          "price": "₹2,399–₹200,000",
+          "price": "₹2,549–₹200,000",
           "url": "https://www.skillboxes.com/events/khalid-live-in-delhi-ncr-sbnorbid",
           "source": "skillboxes"
         },
@@ -850,7 +850,7 @@
           "city": "Bengaluru",
           "venue": "",
           "time": "06:00 PM",
-          "price": "₹2,399–₹200,000",
+          "price": "₹2,549–₹200,000",
           "url": "https://www.skillboxes.com/events/khalid-live-in-bengaluru-sbntavxl",
           "source": "skillboxes"
         },
@@ -860,7 +860,7 @@
           "city": "Mumbai",
           "venue": "",
           "time": "06:00 PM",
-          "price": "₹2,399–₹200,000",
+          "price": "₹2,549–₹200,000",
           "url": "https://www.skillboxes.com/events/khalid-live-in-mumbai-sbnvftfc",
           "source": "skillboxes"
         }
@@ -1128,6 +1128,33 @@
       "origin": "indian"
     },
     {
+      "title": "CHAAR DIWARI – LIVE IN LUCKNOW",
+      "type": "tour",
+      "key": "chaar diwari",
+      "cities": [
+        "Lucknow"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-27",
+          "date_obj": "2026-12-27",
+          "city": "Lucknow",
+          "venue": "",
+          "time": "06:00 PM",
+          "price": "₹799–₹5,000",
+          "url": "https://www.skillboxes.com/events/chaar-diwari-live-in-lucknow-sbbjkjxd",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-27",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "Arijit Singh India Tour",
       "type": "tour",
       "key": "arijit singh india tour",
@@ -1380,36 +1407,12 @@
       "season": "",
       "tags": [],
       "origin": "indian"
-    },
-    {
-      "title": "Madhubanti Bagchi  india Tour - This Is Who We Are",
-      "type": "tour",
-      "key": "madhubanti bagchi india tour",
-      "cities": [
-        "Kolkata"
-      ],
-      "dates": [
-        {
-          "date": "2027-01-30",
-          "date_obj": "2027-01-30",
-          "city": "Kolkata",
-          "venue": "Netaji In-Door Stadium",
-          "time": "",
-          "price": "from ₹499",
-          "url": "https://in.bookmyshow.com/events/madhubanti-bagchi-india-tour-this-is-who-we-are/ET00515965",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2027-01-30",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
     }
   ],
-  "new_this_run": [],
+  "new_this_run": [
+    "Danza Occulta India Presents: Héctor Oaks – India Tour (Bangalore)",
+    "CHAAR DIWARI – LIVE IN LUCKNOW"
+  ],
   "_all_keys": [
     "casa bacard on tour",
     "faheem abdullah the unbecoming india tour",
@@ -1418,9 +1421,11 @@
     "peter cat recording co",
     "rainburn adrift in india tour",
     "renault hifaf festival pass",
+    "danza occulta india presents h ctor oaks",
     "khalid live in",
     "art connect fest",
     "jeremy zucker live in",
+    "chaar diwari",
     "gaia 3 day festival pass",
     "holi utsav",
     "the silent show aerocity canvas utsav gallery",

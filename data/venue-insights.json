@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T09:40:22.740407+00:00",
-  "snapshot_date": "2026-12-07",
+  "generated_at": "2026-12-08T11:49:08.450230+00:00",
+  "snapshot_date": "2026-12-08",
   "cities": {
     "Delhi": {
-      "total_shows": 65,
+      "total_shows": 66,
       "venues": [
         {
           "name": "Studio XO",
@@ -11,7 +11,7 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "2026-12-17",
-          "growth": -1
+          "growth": 0
         },
         {
           "name": "Yashobhoomi Convention Center",
@@ -116,6 +116,14 @@
           "price_max": 1599,
           "next_date": "2027-05-22",
           "growth": 0
+        },
+        {
+          "name": "Room xo",
+          "shows": 1,
+          "price_min": 999,
+          "price_max": 3999,
+          "next_date": "2026-12-25",
+          "growth": null
         },
         {
           "name": "Cosy Box,",
@@ -421,15 +429,15 @@
       "unlisted_shows": 0
     },
     "Bangalore": {
-      "total_shows": 83,
+      "total_shows": 89,
       "venues": [
         {
           "name": "HOD CLUB",
-          "shows": 13,
+          "shows": 18,
           "price_min": null,
           "price_max": null,
           "next_date": "21 Dec Mon",
-          "growth": 0
+          "growth": 5
         },
         {
           "name": "HAMILTON",
@@ -528,6 +536,14 @@
           "growth": 0
         },
         {
+          "name": "DJ Zia and DJ Melvin play HOD CLUB",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "29 Dec Tue",
+          "growth": null
+        },
+        {
           "name": "Watsons.pub Indiranagar, Bangalore.",
           "shows": 1,
           "price_min": 300,
@@ -555,7 +571,7 @@
       "unlisted_shows": 54
     },
     "Mumbai": {
-      "total_shows": 39,
+      "total_shows": 40,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -622,6 +638,14 @@
           "growth": 0
         },
         {
+          "name": "Aarambh Studio",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-26",
+          "growth": null
+        },
+        {
           "name": "Lake Shore Mall, Thane",
           "shows": 1,
           "price_min": null,
@@ -641,7 +665,7 @@
       "unlisted_shows": 26
     },
     "Goa": {
-      "total_shows": 35,
+      "total_shows": 36,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -668,7 +692,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 32
+      "unlisted_shows": 33
     },
     "India": {
       "total_shows": 1,
@@ -685,7 +709,7 @@
       "unlisted_shows": 0
     },
     "Hyderabad": {
-      "total_shows": 12,
+      "total_shows": 11,
       "venues": [
         {
           "name": "Ayaan & Tushara",
@@ -712,7 +736,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 9
+      "unlisted_shows": 8
     },
     "Manali": {
       "total_shows": 1,
@@ -725,7 +749,7 @@
       "unlisted_shows": 1
     },
     "Pune": {
-      "total_shows": 13,
+      "total_shows": 14,
       "venues": [
         {
           "name": "antisocial",
@@ -752,10 +776,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 10
+      "unlisted_shows": 11
     },
     "Jaipur": {
-      "total_shows": 6,
+      "total_shows": 7,
       "venues": [
         {
           "name": "Deep Smriti Auditorium",
@@ -774,7 +798,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 4
+      "unlisted_shows": 5
     },
     "Mandawa": {
       "total_shows": 2,
@@ -1049,6 +1073,28 @@
       ],
       "unlisted_shows": 0
     },
+    "Vadodara": {
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "THE EROS CAFE (akota)",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-20",
+          "growth": null
+        },
+        {
+          "name": "Pandit Deendayal Upadhyay Auditorium, Vadodara",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-13",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 0
+    },
     "Siliguri": {
       "total_shows": 1,
       "venues": [
@@ -1158,20 +1204,6 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-02-12",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
-    "Vadodara": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "Pandit Deendayal Upadhyay Auditorium, Vadodara",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-02-13",
           "growth": 0
         }
       ],
