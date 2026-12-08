@@ -411,6 +411,39 @@ window.WORKBOOK = {
           "Send your track as a promo to DJs who play your sound about 2 weeks before release. A track other DJs play out is worth more than a playlist add.",
           "Play your own tracks in every set and film the reaction. That clip is your release promo."
         ]},
+        { type:"info", id:"mix_channel", showIf:{f:"craft",is:["dj","djprod"]}, title:"Already have a mix audience? Point it at your own music", body:[
+          "If people already watch or stream your mixes, your problem is not getting heard. It is that they don't know your own music yet. That is a much better problem to have.",
+          "What the mixes actually pay: when a mix uses other people's tracks, YouTube's Content ID lets those owners block the video, track it, or run ads on it and keep the money. A mix channel can be big and still pay you almost nothing directly. Its value is the audience, not the ad money.",
+          "The real risk: Content ID claims usually don't hurt your channel. Copyright strikes do. They come from a formal takedown request, each one lasts 90 days, and 3 at once can get a channel and every video on it removed. Keep a copy of every mix on Mixcloud.",
+          "Own the relationship: put a WhatsApp Channel or email sign-up link in the first line of every description and in a pinned comment. If a platform ever drops you, those people stay with you.",
+          {text:"Your track in every mix: put one of your own songs in the first 10 minutes of each mix, where people actually get to, and list it in the tracklist with a timestamp. A mix built around your new release is the best launch you have.", showIf:{f:"craft",is:["djprod"]}},
+          {text:"Link it where viewers look: the first line of the description, a pinned comment (for example, 'the track at 06:40 is mine, here it is on Spotify'), and an end screen pointing to your song.", showIf:{f:"craft",is:["djprod"]}},
+          {text:"One channel, not two: ask your distributor about a YouTube Official Artist Channel. It joins your mix channel with the automatic channel YouTube makes for your songs, so your subscribers see your releases in the same place. You need at least one official release delivered to YouTube by your distributor, and the request goes through them.", showIf:{f:"craft",is:["djprod"]}},
+          "Your mixes are already a brand: the titles, the way you write your descriptions and the genres you blend all say who you are. Carry the same voice into your own songs, artwork and captions so it all feels like one artist."
+        ]},
+        { type:"table", id:"mix_funnel", showIf:{f:"craft",is:["djprod"]}, title:"Your mix audience to your own music",
+          help:"Fill this in once a month. The point is to watch the bottom rows grow.",
+          columns:[
+            {key:"metric", label:"Metric", type:"readonly"},
+            {key:"num", label:"Your number", type:"text"},
+            {key:"aim", label:"What to watch", type:"readonly"}
+          ],
+          rows:[
+            {id:"mf1", cells:{metric:"Subscribers on your mix channel", aim:"Your audience. This is the pool you are drawing from."}},
+            {id:"mf2", cells:{metric:"Views on your best mix this month", aim:"Which style of mix pulls people in. Make more of that one."}},
+            {id:"mf3", cells:{metric:"Monthly listeners on your own songs", aim:"Should rise every month a mix carries your track. If it doesn't, move your track earlier and link it harder."}},
+            {id:"mf4", cells:{metric:"WhatsApp Channel or email subscribers", aim:"The people you can reach even if a platform drops you."}},
+            {id:"mf5", cells:{metric:"Mixes this month with your own track in them", aim:"Every one, from now on."}}
+          ]},
+        { type:"checklist", id:"mix_actions", showIf:{f:"craft",is:["dj","djprod"]}, title:"Mix channel action items", items:[
+          {id:"mx_backup", text:"Back up every mix on Mixcloud"},
+          {id:"mx_own", text:"Add a WhatsApp Channel or email sign-up link to the first line of every mix description"},
+          {id:"mx_strike", text:"Check YouTube Studio for copyright strikes (not just claims), and keep that count at zero"},
+          {id:"mx_track", text:"Put your own track in your next mix in the first 10 minutes, with a timestamp and a pinned comment linking to it", showIf:{f:"craft",is:["djprod"]}},
+          {id:"mx_oac", text:"Ask your distributor to request an Official Artist Channel for your mix channel", showIf:{f:"craft",is:["djprod"]}},
+          {id:"mx_release", text:"For your next release, build a mix around it and post it in release week", showIf:{f:"craft",is:["djprod"]}},
+          {id:"mx_voice", text:"Write your mix-channel voice in one line (how your titles and descriptions sound) and use the same voice in your bio and captions"}
+        ]},
         { type:"checklist", id:"dj_dist_actions", showIf:{f:"craft",is:["dj","djprod"]}, title:"Your DJ action items", items:[
           {id:"dd_mc", text:"Upload your best recent mix to Mixcloud, with the full tracklist"},
           {id:"dd_kit", text:"Finish your DJ press kit above and keep it all behind one link"},
@@ -813,6 +846,27 @@ window.WORKBOOK = {
             {id:"dl4", cells:{rung:"4 · A residency: the same night, every week or month"}},
             {id:"dl5", cells:{rung:"5 · Headline and travel: other cities and festivals"}}
           ]},
+        { type:"info", id:"dj_to_artist", showIf:{f:"craft",is:["djprod"]}, title:"Booked as a DJ, not yet for your own songs?", body:[
+          "This is the most common gap for DJs who also write. Club promoters book you to keep a dance floor moving, and that is a different job from performing your own music. To get booked as an artist, you need a different show, a different pitch and often different people.",
+          "Smuggle your songs into the DJ gigs you already have: play 2 or 3 of your own tracks in every set and say it on the mic once ('this one's mine'). Film the room when it lands. That clip is your proof that people respond to your music, not just your selection.",
+          "Build a hybrid set: a DJ set where you play guitar or sing live over your own tracks. It is a show no other DJ in the room can offer, and it is the easiest bridge from DJ to artist because promoters can still book it as a DJ slot.",
+          "Pitch the right rooms for your originals: indie and gig venues, showcase nights, singer-songwriter and live-music series, college fests, and opening slots for touring indie artists in your sound. These are booked by different people from club nights, so build a separate list.",
+          "Have enough to play: you need roughly 30 minutes of your own material for an artist slot. Until you do, the hybrid set is your artist set.",
+          "Use your audience as proof: bookers take a chance on originals when they can see people already know you. Send your mix-channel numbers, your listener cities, and a clip of a crowd reacting to your own track.",
+          "Price it honestly: early artist slots may pay less than your DJ gigs. Keep DJing for income and treat the first artist slots as an investment in being booked for your own name."
+        ]},
+        { type:"fill", id:"orig_set", showIf:{f:"craft",is:["djprod"]}, title:"Your artist set", items:[
+          {id:"os_songs", label:"Your own songs you could perform today (how many minutes in total?)", long:true},
+          {id:"os_hybrid", label:"Your hybrid idea: what will you play or sing live over which tracks?", long:true},
+          {id:"os_rooms", label:"5 places that book original music in your city that would fit you", long:true}
+        ]},
+        { type:"checklist", id:"orig_actions", showIf:{f:"craft",is:["djprod"]}, title:"From DJ to artist: action items", items:[
+          {id:"oa_smuggle", text:"Play 2 or 3 of your own tracks in every DJ set this month, and say on the mic that they're yours"},
+          {id:"oa_clip", text:"Get a friend to film the room when your own track plays, at least 2 clips"},
+          {id:"oa_hybrid", text:"Build and rehearse one 20 to 30 minute hybrid set with live guitar or vocals over your tracks"},
+          {id:"oa_pitch", text:"Pitch your hybrid or original set to 3 places that book original music, with your clips and your audience numbers"},
+          {id:"oa_ask", text:"Ask one promoter who already books you as a DJ to try your hybrid set on a night that suits it"}
+        ]},
         { type:"table", id:"live_plan", hideFor:["dj"], tools:[{kind:"venues",label:"Browse venues in your city",href:"/venues/{city}/"},{kind:"outreach",label:"Show-booking email template",href:"/toolkit/show-booking-email-template/"},{kind:"template",label:"Booking advance sheet",href:"/toolkit/booking-advance-sheet/"}], title:"Next 6 months: your live plan",
           columns:[
             {key:"venue", label:"Venue / festival", type:"text"},
@@ -1082,6 +1136,9 @@ window.WORKBOOK = {
           {id:"m2dj3", showIf:{f:"craft",is:["dj","djprod"]}, text:"Go to 4 nights in your city that play your sound and meet the people running them"},
           {id:"m2dj4", showIf:{f:"craft",is:["dj","djprod"]}, text:"Post 2 crowd or transition clips a week, tagging the venue and promoter"},
           {id:"m2dj5", showIf:{f:"craft",is:["djprod"]}, text:"Test your next own track in 3 sets, release it, and send it as a promo to 10 DJs 2 weeks before"},
+          {id:"m2mx1", showIf:{f:"craft",is:["djprod"]}, text:"Put your own track in your next mix, timestamped, with a pinned comment linking to it"},
+          {id:"m2mx2", showIf:{f:"craft",is:["djprod"]}, text:"Ask your distributor about an Official Artist Channel"},
+          {id:"m2mx3", showIf:{f:"craft",is:["dj","djprod"]}, text:"A WhatsApp Channel or email link in the first line of every mix description"},
           {id:"m2dj6", showIf:{f:"craft",is:["dj","djprod"]}, text:"Milestone: one guest mix pitched to an online radio show or mix series"},
           {id:"m2g", hideFor:["dj"], text:"Write a short press note and send it to 3 outlets or curators who cover your genre"},
           {id:"m2h", hideFor:["dj"], text:"Milestone: 1 track submitted to Spotify editorial (confirmation email received)"},
@@ -1095,6 +1152,9 @@ window.WORKBOOK = {
           {id:"m3dj2", showIf:{f:"craft",is:["dj","djprod"]}, text:"Write down your minimum fee for a club set and for a private event"},
           {id:"m3dj3", showIf:{f:"craft",is:["dj","djprod"]}, text:"Decide on the private-event lane (weddings, corporate): yes, no, or under a separate name"},
           {id:"m3dj4", showIf:{f:"craft",is:["dj","djprod"]}, text:"After every gig, thank the promoter within 48 hours and ask about the next date"},
+          {id:"m3or1", showIf:{f:"craft",is:["djprod"]}, text:"Play 2 or 3 of your own tracks in every DJ set, and film the room when they land"},
+          {id:"m3or2", showIf:{f:"craft",is:["djprod"]}, text:"Rehearse a 20 to 30 minute hybrid set (live guitar or vocals over your own tracks)"},
+          {id:"m3or3", showIf:{f:"craft",is:["djprod"]}, text:"Target: 1 booking for your hybrid or original set, not just a DJ slot"},
           {id:"m3dj5", showIf:{f:"craft",is:["dj","djprod"]}, text:"Target: 2 bookings, at least one of them paid"},
           {id:"m3a", hideFor:["dj"], text:"Research 10 venues in your city that book indie artists", showIf:{f:"archetype",not:["noncommercial","creator"]}},
           {id:"m3b", hideFor:["dj"], text:"Build an artist pitch pack: EPK with bio, photos, links, 2–3 demos"},

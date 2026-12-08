@@ -110,8 +110,8 @@
   .lesson-ex-rows{display:flex;flex-direction:column;gap:0;margin-bottom:11px}
   .lesson-ex-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;line-height:1.4;padding:6px 0;border-top:1px dashed rgba(36,27,46,.22)}
   .lesson-ex-row:first-child{border-top:0}
-  .lesson-ex-row span{color:#3F3650}
-  .lesson-ex-row b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  .lesson-ex-row span{color:#3F3650;flex-shrink:0}
+  .lesson-ex-row b{font-variant-numeric:tabular-nums;text-align:right;min-width:0;overflow-wrap:anywhere}
   .lesson-ex-take{font-size:14px;line-height:1.5}
   .lesson-ex-take a{color:var(--pinkd);font-weight:700}
   .lesson-ex-alt{margin-top:11px;padding:10px 12px;background:var(--softyellow);border:1.5px dashed var(--ink);border-radius:9px;font-size:13.5px;line-height:1.5}
@@ -294,7 +294,7 @@
     <button class="btn primary" id="nextBtn" type="button">Next</button>
   </nav>
 
-  <script src="content.js?v=20261208"></script>
+  <script src="content.js?v=20261208b"></script>
   <script>
   (function(){
     "use strict";
@@ -534,8 +534,8 @@
     };
     function craft(){ return val("craft")||""; }
     var CRAFT_NUDGE={
-      dj:{ production:"You're a DJ, so your set is your release. This section is about your craft, your library and your first promoter-ready mix.", distribution:"You can't distribute mixes of other people's tracks. Your mixes live on Mixcloud and your press kit is what gets you booked.", rights:"As a DJ, the venue normally holds the licences for what you play. Your job is to never sell or monetise other people's music.", revenue:"Gig fees are your income. Set your floor before anyone asks.", live:"This is your main section. Promoters and collectives book DJs, so the people matter as much as the mixing.", social:"Clips of the floor reacting beat everything. Tag the venue and promoter every time.", spend:"Don't buy gear before you've practised a month on free software. Spend first on owning the music you play.", team:"For a DJ, a booking agent comes before a manager, and usually only once promoters are already asking for you." },
-      djprod:{ production:"You DJ and produce, so your own tracks are what will set you apart. Test them in your sets before you release.", distribution:"Your own tracks go through a distributor like any song. Your mixes go on Mixcloud. Both are covered here.", rights:"Register your own tracks. The music you play in clubs is the venue's licence to sort out, not yours.", revenue:"Gigs pay first. Your own tracks are what get you booked further from home.", live:"This is your main section. Play your own tracks in every set and film the reaction.", social:"Clips of the floor reacting to your own tracks are your best promo.", spend:"Spend on the music you play and on one good mix or master of your own track, not on ads or more gear.", team:"For a DJ, a booking agent comes before a manager, and usually only once promoters are already asking for you." }
+      dj:{ identity:"Promoters book a sound they can describe. Your taste, your mixes and the way you title them are your identity, so name it here.", production:"You're a DJ, so your set is your release. This section is about your craft, your library and your first promoter-ready mix.", distribution:"You can't distribute mixes of other people's tracks. Your mixes live on Mixcloud and your press kit is what gets you booked.", rights:"As a DJ, the venue normally holds the licences for what you play. Your job is to never sell or monetise other people's music.", revenue:"Gig fees are your income. Set your floor before anyone asks.", live:"This is your main section. Promoters and collectives book DJs, so the people matter as much as the mixing.", social:"Clips of the floor reacting beat everything. Tag the venue and promoter every time.", spend:"Don't buy gear before you've practised a month on free software. Spend first on owning the music you play.", team:"For a DJ, a booking agent comes before a manager, and usually only once promoters are already asking for you." },
+      djprod:{ identity:"If people already know you from your mixes, half your identity is built: your sound, your titles, your voice. Write it down here and carry it into your own songs so the DJ and the songwriter feel like one artist.", production:"You DJ and produce, so your own tracks are what will set you apart. Test them in your sets before you release.", distribution:"Your own tracks go through a distributor like any song. Your mixes go on Mixcloud. Both are covered here.", rights:"Register your own tracks. The music you play in clubs is the venue's licence to sort out, not yours.", revenue:"Gigs pay first. Your own tracks are what get you booked further from home.", live:"This is your main section. If you get DJ bookings but not artist bookings, the 'Booked as a DJ, not yet for your own songs?' part is for you.", social:"Clips of the floor reacting to your own tracks are your best promo.", spend:"Spend on the music you play and on one good mix or master of your own track, not on ads or more gear.", team:"For a DJ, a booking agent comes before a manager, and usually only once promoters are already asking for you." }
     };
     function releaseStage(){ return val("release_stage")||""; }
     function budgetLvl(){ return val("budget")||""; }
@@ -563,9 +563,9 @@
       if(SECTION_PILLAR[sec.id]!=null){ var pi=SECTION_PILLAR[sec.id], r=val("baseline."+pi+".rating"); if(weakPillars().some(function(w){return w.sec===sec.id;})&&r&&(+r)<=6) add(1,'<b>One of your weaker areas ('+r+'/10).</b> Worth extra time here.'); }
       var cr=craft(); if(cr&&CRAFT_NUDGE[cr]&&CRAFT_NUDGE[cr][sec.id]) add(1.5,esc(CRAFT_NUDGE[cr][sec.id]));
       var act=actType(); if(act&&ACT_NUDGE[act]&&ACT_NUDGE[act][sec.id]) add(2,esc(ACT_NUDGE[act][sec.id]));
-      var pureDJ=cr==="dj", djSec=!!(cr&&CRAFT_NUDGE[cr]&&CRAFT_NUDGE[cr][sec.id]);
+      var pureDJ=cr==="dj", anyDJ=cr==="dj"||cr==="djprod", djSec=!!(cr&&CRAFT_NUDGE[cr]&&CRAFT_NUDGE[cr][sec.id]);
       var rs=pureDJ?"":releaseStage(); if(rs&&RELEASE_NUDGE[rs]&&RELEASE_NUDGE[rs][sec.id]) add(rs==="burnt"?2:5,esc(RELEASE_NUDGE[rs][sec.id]));
-      if(arch&&!(pureDJ&&djSec)&&SECTION_ARCH_NUDGE[arch]&&SECTION_ARCH_NUDGE[arch][sec.id]) add(3,'Because you\'re a <b>'+esc(ARCHETYPE_FOCUS[arch].label)+'</b>: '+esc(SECTION_ARCH_NUDGE[arch][sec.id]));
+      if(arch&&!(anyDJ&&djSec)&&SECTION_ARCH_NUDGE[arch]&&SECTION_ARCH_NUDGE[arch][sec.id]) add(3,'Because you\'re a <b>'+esc(ARCHETYPE_FOCUS[arch].label)+'</b>: '+esc(SECTION_ARCH_NUDGE[arch][sec.id]));
       var bg=budgetLvl(); if(bg&&rs!=="burnt"&&BUDGET_NUDGE[bg]&&BUDGET_NUDGE[bg][sec.id]) add(4,esc(BUDGET_NUDGE[bg][sec.id]));
       var gr=pureDJ?"":gearLvl(); if(gr&&GEAR_NUDGE[gr]&&GEAR_NUDGE[gr][sec.id]) add(4,esc(GEAR_NUDGE[gr][sec.id]));
       var inFocus=arch&&ARCHETYPE_FOCUS[arch]&&ARCHETYPE_FOCUS[arch].sections.indexOf(sec.id)>-1;
