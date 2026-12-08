@@ -301,6 +301,24 @@
     var WB = window.WORKBOOK, KEY="iim_roadmap_wb_v2";
     if(!WB){ document.getElementById("stage").innerHTML='<p style="padding:24px">We couldn\'t load your workbook just now. Give the page a refresh and it should come back.</p>'; return; }
     var S = load();
+    // Pre-filled link: /roadmap/#craft=djprod&artist_city=delhi&name=Asha fills Start-here
+    // answers that are still blank. Only known single-choice chips with a listed option are
+    // accepted (plus a short name); existing answers are never overwritten.
+    (function prefill(){
+      var h=location.hash.replace(/^#/,""); if(h.indexOf("=")<0) return;
+      var p; try{ p=new URLSearchParams(h); }catch(e){ return; }
+      var start=WB.sections.filter(function(s){return s.id==="start";})[0]; if(!start) return;
+      var changed=false;
+      start.blocks.forEach(function(b){
+        if(b.type!=="chips"||!b.single) return;
+        var v=p.get(b.id);
+        if(v&&S.ans[b.id]===undefined&&b.options.some(function(o){return o.v===v;})){ S.ans[b.id]=v; changed=true; }
+      });
+      var nm=(p.get("name")||"").trim().slice(0,40);
+      if(nm&&!S.ans["you.name"]){ S.ans["you.name"]=nm; changed=true; }
+      if(changed){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+      try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+    })();
     (function touchStreak(){
       var today=new Date().toISOString().slice(0,10);
       var days = S.lastVisit ? Math.round((new Date(today+"T00:00:00")-new Date(S.lastVisit+"T00:00:00"))/86400000) : null;
@@ -624,7 +642,7 @@
     ];
     function renderHome(){
       navbar.style.display="none"; crumb.textContent=""; computeForYou();
-      var o=overall(), started=o.done>0;
+      var o=overall(), started=o.done>0&&S.seen!==false;
       var rung=val("ladder_now"), beginner=!rung||rung==="1"||rung==="2";
       var h="";
       h+='<div class="hero"><div class="kick mono">Your Roadmap · artist workbook</div>'+
