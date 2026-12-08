@@ -33,9 +33,11 @@ window.WORKBOOK = {
         { type:"chips", id:"artist_lang", single:true, title:"What language do you mostly make music in?", help:"This tunes the videos, artists and news we show you across the workbook.", options:[{v:"Punjabi",label:"Punjabi"},{v:"Hindi",label:"Hindi"},{v:"English",label:"English"},{v:"Tamil",label:"Tamil"},{v:"Telugu",label:"Telugu"},{v:"Malayalam",label:"Malayalam"},{v:"Kannada",label:"Kannada"},{v:"Bengali",label:"Bengali"},{v:"Marathi",label:"Marathi"},{v:"Instrumental",label:"Instrumental / no words"},{v:"Other",label:"Other"}] },
         { type:"chips", id:"artist_city", single:true, title:"Which city are you closest to?", help:"So we can point you to the right venues, shows and local scene.", options:[{v:"mumbai",label:"Mumbai"},{v:"delhi",label:"Delhi"},{v:"bengaluru",label:"Bengaluru"},{v:"hyderabad",label:"Hyderabad"},{v:"chennai",label:"Chennai"},{v:"kochi",label:"Kochi"},{v:"pune",label:"Pune"},{v:"goa",label:"Goa"},{v:"other",label:"Somewhere else"}] },
         { type:"chips", id:"act_type", single:true, title:"Are you solo, a band, or a collective?", help:"This changes the advice on splits, decisions and money.", options:[{v:"solo",label:"Solo artist"},{v:"band",label:"A band"},{v:"collective",label:"A collective or crew"}] },
+        { type:"chips", id:"craft", single:true, title:"What do you mostly do?", help:"DJs and songwriters build careers differently. This switches on the right advice for you.", options:[{v:"songs",label:"I write, sing or play songs"},{v:"producer",label:"I produce tracks or beats"},{v:"dj",label:"I DJ (I play sets)"},{v:"djprod",label:"I DJ and make my own tracks"}] },
         { type:"chips", id:"release_stage", single:true, title:"Where are you with releasing music?", help:"So we start you in the right place.", options:[{v:"nothing",label:"Nothing out yet"},{v:"few",label:"A few songs out"},{v:"lots",label:"Lots out, leveling up"},{v:"burnt",label:"Spent money before, it didn't work"}] },
         { type:"chips", id:"budget", single:true, title:"What's your budget for promotion?", help:"Be honest, it changes the whole plan.", options:[{v:"none",label:"No budget for promotion"},{v:"small",label:"A small budget"},{v:"real",label:"A real promo budget"}] },
-        { type:"chips", id:"gear", single:true, title:"What's your recording setup?", options:[{v:"phone",label:"Just my phone"},{v:"home",label:"Some gear at home"},{v:"studio",label:"A full home studio"},{v:"producer",label:"A producer or studio with connections"}] },
+        { type:"chips", id:"dj_gear", single:true, showIf:{f:"craft",is:["dj","djprod"]}, title:"What do you practise your DJ sets on?", options:[{v:"none",label:"No DJ gear yet"},{v:"controller",label:"A controller at home"},{v:"club",label:"I can practise on club gear (CDJs or XDJ)"}] },
+        { type:"chips", id:"gear", hideFor:["dj"], single:true, title:"What's your recording setup?", options:[{v:"phone",label:"Just my phone"},{v:"home",label:"Some gear at home"},{v:"studio",label:"A full home studio"},{v:"producer",label:"A producer or studio with connections"}] },
         { type:"pillars", id:"baseline", title:"Your baseline self-assessment",
           help:"Rate yourself 1 to 10 on each pillar, then note your biggest strength and biggest gap. This is your 'before' picture. You'll compare against it at the end.",
           gloss:"Quick translations: Distribution = getting your songs onto Spotify and Apple. Rights = registering so you actually get paid. Revenue diversity = more than one way money comes in. Infrastructure = the people and tools around you. New to all this? Rate low and move on, that's the point." },
@@ -49,7 +51,7 @@ window.WORKBOOK = {
           {id:"a_bio", text:"Write a 2-sentence artist bio you can share anywhere"},
           {id:"a_goals", text:"Set 3 goals for the next 12 weeks and write them down"},
           {id:"a_intro", text:"Share your bio in one community or group you're part of"},
-          {id:"a_handles", text:"Grab the same @handle everywhere you can (Instagram, YouTube), before someone else takes your name"}, {id:"a_handles2", text:"Claim your Spotify and JioSaavn artist profiles once your first release is live (you cannot before then)"}
+          {id:"a_handles", text:"Grab the same @handle everywhere you can (Instagram, YouTube), before someone else takes your name"}, {id:"a_handles2", hideFor:["dj"], text:"Claim your Spotify and JioSaavn artist profiles once your first release is live (you cannot before then)"}, {id:"a_mixcloud", showIf:{f:"craft",is:["dj","djprod"]}, text:"Make a Mixcloud profile with the same @handle, it is where your DJ mixes will live"}
         ]},
         { type:"note", id:"start_notes" }
       ]
@@ -161,7 +163,7 @@ window.WORKBOOK = {
       lesson:{ idea:"On streaming, the first 30 seconds decide everything. A great song no one finishes doesn't count.", points:["Hook before 0:45, keep it under 3:30. Play every track from 0:00 and ask: would I skip this at 0:30 on a playlist?","The first 5 seconds should be unmistakably you. Name the exact moment that is your hook.","Finished and out beats perfect and stuck. Set a release cadence, say one song every 6 weeks, and protect it.","Know the full cost of a track (production, mix, master, art, distribution) so you can tell what's worth it."], example:{ k:"Real case: Anuv Jain", lead:"Anuv Jain built one of India's most-streamed independent catalogues from a home setup, with no label. He wrote and uploaded a demo of 'Baarishein' at 17 in 2012, re-recorded and released it in 2018, and kept going straight to listeners on Spotify, YouTube and Instagram, usually just his voice and a guitar or ukulele.", rows:[["First demo","2012, age 17, at home"],["Official release of 'Baarishein'","2018"],["Label","None, direct to platforms"],["Usual setup","Voice + guitar or ukulele"]], take:"He did not wait for a studio or a deal. Record what you can, where you are, release it, and keep the habit. Budget and polish come later. A real song and a steady cadence come first.", alt:"Record on your phone in a quiet room, mix free on BandLab (any device), GarageBand (free on Mac or iPhone) or Cakewalk Sonar's free tier (Windows), and master free with BandLab. Your first single can cost nothing but time. Spend money only once a song proves people finish it.", altSmall:"Put your few thousand rupees into ONE good mix, not gear. A clean mix on a phone recording beats a muddy mix on expensive gear. Master free with BandLab and save the rest for the next song.", src:"Publicly reported (Wikipedia and press interviews)." } },
       deepen:{ watch:true, read:[{label:"New-release checklist",href:"/toolkit/new-release-checklist/"}] },
       blocks: [
-        { type:"table", id:"anatomy", title:"Anatomy of your next song",
+        { type:"table", id:"anatomy", hideFor:["dj"], title:"Anatomy of your next song",
           help:"Streaming rewards songs that hook fast. Fill in your track's timestamps against the targets.",
           columns:[
             {key:"sec", label:"Section", type:"readonly"},
@@ -175,12 +177,12 @@ window.WORKBOOK = {
             {id:"chorus", cells:{sec:"Chorus", target:"20–30 seconds"}},
             {id:"dur", cells:{sec:"Total duration", target:"Under 3:30"}}
           ]},
-        { type:"qa", id:"sonic_test", title:"Sonic identity test", items:[
+        { type:"qa", id:"sonic_test", hideFor:["dj"], title:"Sonic identity test", items:[
           {id:"st1", q:"What makes the first 5 seconds unmistakably you?"},
           {id:"st2", q:"What specific moment is the hook? (e.g. 'the line at 0:38')"},
           {id:"st3", q:"What will a listener feel at 1 minute? (name the emotion precisely)"}
         ]},
-        { type:"table", id:"pipeline", title:"Your release pipeline",
+        { type:"table", id:"pipeline", hideFor:["dj"], title:"Your release pipeline",
           help:"Every track you have in flight. Where is it stuck?",
           columns:[
             {key:"name", label:"Track", type:"text"},
@@ -188,28 +190,71 @@ window.WORKBOOK = {
             {key:"block", label:"Blocking issue", type:"text"},
             {key:"window", label:"Release window", type:"text"}
           ], rows:6 },
-        { type:"fill", id:"pipeline_q", title:"", items:[
+        { type:"fill", id:"pipeline_q", hideFor:["dj"], title:"", items:[
           {id:"p_ready6", label:"How many releases do I have ready in the next 6 months?"},
           {id:"p_block", label:"What is blocking the tracks in early stages?", long:true}
         ]},
-        { type:"info", id:"rec_phone", showIf:{f:"gear",is:["phone"]}, title:"Recording on just your phone is completely fine", body:[
+        { type:"info", id:"rec_phone", hideFor:["dj"], showIf:{f:"gear",is:["phone"]}, title:"Recording on just your phone is completely fine", body:[
           "Plenty of tracks that chart were cut on a phone. Your room matters more than your gear.",
           "Record in the smallest soft space you have, a cupboard or under a blanket, to kill the echo.",
           "Hold the phone a hand-span away and slightly off to the side so hard consonants do not pop. Do a few takes.",
           "A ₹500 to ₹1,500 clip-on mic plus a free app like BandLab gets you most of the way. Spend on a mix and master before you spend on gear."
         ]},
-        { type:"info", id:"rec_home", showIf:{f:"gear",is:["home"]}, title:"A little home gear: the mix is where it usually breaks", body:[
+        { type:"info", id:"rec_home", hideFor:["dj"], showIf:{f:"gear",is:["home"]}, title:"A little home gear: the mix is where it usually breaks", body:[
           "A cheap mic and a laptop are enough to make a release-ready song. The weak link is almost never the mic, it is the room and the mix.",
           "Fix the room first, for free: record in a small soft space, hang a blanket or duvet behind you, and keep the mic away from hard, bare walls.",
           "Get one song mixed properly, by a freelancer or by learning it yourself, before you buy any more gear. A good mix on cheap gear beats a bad mix on expensive gear.",
           "Master free on BandLab to finish, and hold your cadence: one solid single every 4 to 6 weeks."
         ]},
-        { type:"info", id:"rec_studio", showIf:{f:"gear",is:["studio","producer"]}, title:"You have the gear. Now the bottleneck is shipping", body:[
+        { type:"info", id:"rec_studio", hideFor:["dj"], showIf:{f:"gear",is:["studio","producer"]}, title:"You have the gear. Now the bottleneck is shipping", body:[
           "Your setup is not what is holding you back. Consistency is.",
           "Pick a release rhythm you can actually sustain: a single every 4 to 6 weeks beats a perfect album once a year.",
           "Use the quality you have to nail the first 15 seconds and a clean, competitive master, then move straight to the next one."
         ]},
-        { type:"checklist", id:"production_actions", title:"Your action items", items:[
+        { type:"info", id:"dj_craft", showIf:{f:"craft",is:["dj","djprod"]}, title:"For a DJ, the set is your release", body:[
+          "What a promoter books is a clear sound, clean mixing and the ability to read a room. Not your gear.",
+          "Learn free first: Mixxx is free, open-source DJ software that runs on any laptop, and Rekordbox and Serato both have free versions to learn on, though some features need supported hardware or a paid plan. Practise on what you have before you buy anything.",
+          "Learn the club standard early: most clubs in India run Pioneer DJ CDJ or XDJ players. Prepare your tracks in Rekordbox and play off a USB stick, so you can walk into any booth and play.",
+          "Own your library: buy your tracks on Beatport, Bandcamp or Traxsource, or get them straight from artists. Files from streaming apps are not yours to play out. Tag every track with BPM, key and an energy rating so you can build sets fast.",
+          "Record every practice session. Your first 60-minute mix that you would happily send to a promoter is the most important thing you make this quarter."
+        ]},
+        { type:"table", id:"dj_set", showIf:{f:"craft",is:["dj","djprod"]}, title:"Your signature set",
+          help:"Promoters book a sound they can describe in one line. Pin yours down.",
+          columns:[
+            {key:"el", label:"Element", type:"readonly"},
+            {key:"yours", label:"Yours", type:"text"}
+          ],
+          rows:[
+            {id:"ds_sound", cells:{el:"My sound in one line (genres + BPM range)"}},
+            {id:"ds_3", cells:{el:"3 tracks that define my sets"}},
+            {id:"ds_open", cells:{el:"How I open a set (the warm-up)"}},
+            {id:"ds_peak", cells:{el:"My peak-time move"}},
+            {id:"ds_close", cells:{el:"How I close"}},
+            {id:"ds_len", cells:{el:"Longest set I can play well today (1 hour, 2 hours, more)"}}
+          ]},
+        { type:"qa", id:"dj_room", showIf:{f:"craft",is:["dj","djprod"]}, title:"Reading the room", items:[
+          {id:"dr1", q:"The floor is empty at 10pm and you are the opener. What do you play, and why?"},
+          {id:"dr2", q:"Describe a moment you lost a crowd. What would you do differently now?"},
+          {id:"dr3", q:"Which 2 DJs in your sound do you study, and what exactly do they do that you don't yet?"}
+        ]},
+        { type:"info", id:"dj_prod", showIf:{f:"craft",is:["djprod"]}, title:"Your own tracks: what turns a DJ into a name", body:[
+          "Lots of DJs play the same tracks. Your own edits and productions are what make promoters remember you and other DJs play you.",
+          "Start with edits of tracks you already play, then originals. Test every one in your sets before you release it. If the floor reacts, that is your next release.",
+          "Club tracks follow different rules from radio songs: give DJs a mixable intro and outro (16 to 32 bars of beat) and a clear groove or drop. The 'hook before 0:45' rule for songs does not apply here.",
+          "Unofficial edits and bootlegs of other people's songs are fine to play in your sets, but you cannot sell or distribute them without the owners' permission. Get it in writing (see the remix agreement builder in Rights).",
+          "Real case: Nucleya (Udyan Sagar) co-founded the band Bandish Projekt in 1998, left in 2007 and rebuilt himself as a solo act, and it was slow going at first. His first EP, Koocha Monster, came out in 2013, built on Indian street and film sounds, and he launched his debut album Bass Rani in 2015 at a Ganpati visarjan on the streets of Mumbai. A sound nobody else had, made in his own tracks, is what made him (publicly reported, Wikipedia)."
+        ]},
+        { type:"checklist", id:"dj_craft_actions", showIf:{f:"craft",is:["dj","djprod"]}, title:"Your DJ action items", items:[
+          {id:"dc_soft", text:"Set up free DJ software (Mixxx, or the free Rekordbox or Serato) and import your library"},
+          {id:"dc_nogear", text:"No gear yet? Start on Mixxx with just your laptop. Don't buy a controller until you have practised for a month.", showIf:{f:"dj_gear",is:["none"]}},
+          {id:"dc_tag", text:"Tag your library: BPM, key and an energy rating on every track"},
+          {id:"dc_buy", text:"Buy (don't rip) the 20 tracks you play most"},
+          {id:"dc_prac", text:"Practise 3 times a week and record every session"},
+          {id:"dc_mix", text:"Record one 60-minute mix you'd send to a promoter, and fill in your signature set above"},
+          {id:"dc_club", text:"Get time on club CDJs or XDJs before your first booking: ask a venue for an afternoon slot, or book practice time at a DJ studio", showIf:{f:"dj_gear",not:["club"]}},
+          {id:"dc_edit", text:"Finish one edit or original and test it in 3 sets before you release it", showIf:{f:"craft",is:["djprod"]}}
+        ]},
+        { type:"checklist", id:"production_actions", hideFor:["dj"], title:"Your action items", items:[
           {id:"pr_30", text:"Run the 30-second test: play each track from 0:00. Would you skip it at 0:30 on a playlist? Fix the intro first."},
           {id:"pr_map", text:"Map your full release pipeline above"},
           {id:"pr_cadence", text:"Set how often you'll release, for example one song every 6 weeks"},
@@ -227,7 +272,7 @@ window.WORKBOOK = {
       lesson:{ idea:"Getting on Spotify is easy. Getting found, and keeping the listeners you get, is the real game.", points:["A distributor puts you everywhere; clean metadata (credits, language, tags, ISRC) is what makes you discoverable and paid.","Your EPK is the one pack that opens doors with curators, venues and press. Build it once, keep it sharp.","A release is a sequence, not a day. Work the launch plan from 6 weeks out so pitching windows aren't missed.","Watch your fan funnel: the leak is usually between heard-it-once and came-back. An email list or WhatsApp Channel is how you own the relationship."], example:{ k:"Real case: Ritviz", lead:"Ritviz had no label pushing him. He entered the 2017 Bacardi House Party Sessions, won, and 'Udd Gaye' went out through All India Bakchod's YouTube channel in November 2017. It became one of the biggest party anthems of the year.", rows:[["Released","November 2017, digital-first"],["How it reached people","Won a competition, posted on YouTube"],["Plays on JioSaavn","26 million+"],["Label at the time","Independent"]], take:"One well-placed digital release did what an ad budget could not. Getting found is about the right platform and the right moment, not spend. Pitch your song to the competitions, playlists and channels your genre actually lives on.", alt:"Use a genuinely free distributor like RouteNote (you upload free and keep 85%), a free Canva cover, and a WhatsApp Channel instead of ads. Owning the relationship costs nothing, it just takes asking every single time.", altSmall:"Spend your small budget on one thing: a proper cover or a short teaser edit for the release, not ads. Submit to the same free competitions and curator channels Ritviz used, that reach doesn't cost money.", src:"Publicly reported (Wikipedia and press)." } },
       deepen:{ read:[{label:"Build your EPK (guide)",href:"/guides/electronic-press-kit-epk-india/"},{label:"12-week release plan",href:"/guides/12-week-release-plan-india/"},{label:"Get on Spotify editorial playlists",href:"/guides/spotify-editorial-playlists-india/"},{label:"Playlist target sheet",href:"/toolkit/streaming-playlist-target-sheet-india/"}] },
       blocks: [
-        { type:"table", id:"epk", tools:[{kind:"template",label:"EPK / one-sheet template",href:"/toolkit/one-sheet-example/"},{kind:"template",label:"Label copy template",href:"/toolkit/label-copy-template/"}], title:"Your EPK (electronic press kit) checklist",
+        { type:"table", id:"epk", hideFor:["dj"], tools:[{kind:"template",label:"EPK / one-sheet template",href:"/toolkit/one-sheet-example/"},{kind:"template",label:"Label copy template",href:"/toolkit/label-copy-template/"}], title:"Your EPK (electronic press kit) checklist",
           help:"The pack you send to curators, press and venues. Mark each element.",
           gloss:"An EPK is just a one-page pack about you: a short bio, your best songs, 2 photos, a live video, and how to reach you. That's it. Only have rough tracks, mp3s and no logo yet? Totally normal, build these pieces one at a time.",
           columns:[
@@ -243,17 +288,17 @@ window.WORKBOOK = {
             {id:"e5", cells:{el:"Live performance video (even a phone video of a real show)"}},
             {id:"e6", cells:{el:"Contact + booking details with fee range"}}
           ]},
-        { type:"fill", id:"epk_q", title:"", items:[
+        { type:"fill", id:"epk_q", hideFor:["dj"], title:"", items:[
           {id:"epk_block", label:"Would you send this EPK to Wild City right now without editing? If no, what's the one thing blocking you?", long:true}
         ]},
-        { type:"fill", id:"plan_release", tools:[{kind:"template",label:"Release plan example",href:"/toolkit/release-plan-example/"}], title:"Plan your next release", gloss:"A few words you'll see a lot: DSP = a streaming app (Spotify, Apple, JioSaavn, Amazon). Pre-save = a link fans tap before release day so the song auto-saves when it drops. Editorial = a real person at a streaming app choosing to playlist you. UGC = posts fans make that you can re-share.", items:[
+        { type:"fill", id:"plan_release", hideFor:["dj"], tools:[{kind:"template",label:"Release plan example",href:"/toolkit/release-plan-example/"}], title:"Plan your next release", gloss:"A few words you'll see a lot: DSP = a streaming app (Spotify, Apple, JioSaavn, Amazon). Pre-save = a link fans tap before release day so the song auto-saves when it drops. Editorial = a real person at a streaming app choosing to playlist you. UGC = posts fans make that you can re-share.", items:[
           {id:"nr_title", label:"Track title"},
           {id:"nr_writers", label:"Composer / lyricist"},
           {id:"nr_date", label:"Target release date"},
           {id:"nr_distro", label:"Distributor"},
           {id:"nr_hook", label:"15–30 second hook moment (timestamp)"}
         ]},
-        { type:"checklist", id:"prerelease", tools:[{kind:"template",label:"New release checklist",href:"/toolkit/new-release-checklist/"},{kind:"template",label:"Song metadata sheet",href:"/toolkit/song-master-metadata-sheet/"},{kind:"template",label:"Playlist target sheet",href:"/toolkit/streaming-playlist-target-sheet-india/"}], title:"Pre-release checklist",
+        { type:"checklist", id:"prerelease", hideFor:["dj"], tools:[{kind:"template",label:"New release checklist",href:"/toolkit/new-release-checklist/"},{kind:"template",label:"Song metadata sheet",href:"/toolkit/song-master-metadata-sheet/"},{kind:"template",label:"Playlist target sheet",href:"/toolkit/streaming-playlist-target-sheet-india/"}], title:"Pre-release checklist",
           gloss:"Quick words: ISRC is a free ID code your distributor gives each song. Metadata is the song's info: title, credits, language, genre. Content ID is what claims your song on YouTube so you get paid for it.", items:[
           {id:"x1", text:"Instrumental version ready"},
           {id:"x2", text:"ISRC code confirmed"},
@@ -267,7 +312,7 @@ window.WORKBOOK = {
           {id:"x10", text:"IPRS registration includes this composition"},
           {id:"x11", text:"Content ID confirmed active via distributor"}
         ]},
-        { type:"table", id:"launch", tools:[{kind:"template",label:"Social media calendar",href:"/toolkit/social-media-calendar/"}], title:"Your launch sequence",
+        { type:"table", id:"launch", hideFor:["dj"], tools:[{kind:"template",label:"Social media calendar",href:"/toolkit/social-media-calendar/"}], title:"Your launch sequence",
           help:"The countdown. Tick each as you complete it.",
           columns:[
             {key:"when", label:"Timeline", type:"readonly"},
@@ -284,7 +329,7 @@ window.WORKBOOK = {
             {id:"l25", cells:{when:"Days 2–5", do:"3 more Reels from different angles (BTS, lyric breakdown, process). Repost all UGC."}},
             {id:"lw2", cells:{when:"Week 2", do:"Check Spotify for Artists: saves, playlists, listener cities. Adjust spend to what's working."}}
           ]},
-        { type:"table", id:"funnel", tools:[{kind:"template",label:"Email sign-up sheet",href:"/toolkit/email-sign-up-sheet/"}], title:"Your fan funnel: where are you losing listeners?",
+        { type:"table", id:"funnel", hideFor:["dj"], tools:[{kind:"template",label:"Email sign-up sheet",href:"/toolkit/email-sign-up-sheet/"}], title:"Your fan funnel: where are you losing listeners?",
           help:"Fill in your real numbers. The leak is usually between 'heard it once' and 'came back'.",
           gloss:"Brand new? Most of these will be zero or blank, and that's completely normal. Put a real number where you have one, and treat the blanks as your first targets.",
           columns:[
@@ -299,7 +344,7 @@ window.WORKBOOK = {
             {id:"f4", cells:{metric:"Email list subscribers", bench:"5% of your follower count"}},
             {id:"f5", cells:{metric:"Paying fans (Patreon / merch / tickets)", bench:"1–5% of your email list"}}
           ]},
-        { type:"table", id:"distributors", title:"Distributors compared, so you do not have to go hunting",
+        { type:"table", id:"distributors", hideFor:["dj"], title:"Distributors compared, so you do not have to go hunting",
           help:"Fees change often, so treat these as rough ranges and check current pricing before you sign. None of these should ever take ownership of your master or your publishing.",
           columns:[
             {key:"name", label:"Distributor", type:"readonly"},
@@ -315,14 +360,14 @@ window.WORKBOOK = {
             {id:"ds5", cells:{name:"RouteNote", cost:"Free rev-share tier or a paid keep-all tier", cut:"Free tier takes a revenue share", best:"Testing the waters for free"}},
             {id:"ds6", cells:{name:"Believe / Madverse (India)", cost:"Varies, often per release", cut:"Varies", best:"Caller tunes plus JioSaavn and Gaana focus"}}
           ]},
-        { type:"info", id:"international", title:"Reaching listeners outside India", body:[
+        { type:"info", id:"international", hideFor:["dj"], title:"Reaching listeners outside India", body:[
           "Most international reach starts from choices you make before release, not luck. English or instrumental tracks travel further by default, since the editorial and curator ecosystem reviewing them is bigger. If your sound is settled and the song fits, tag it accordingly.",
           "The curators and editors reviewing your Spotify pitch are not only in India. The same free Spotify for Artists pitch tool is read by genre-specific editorial teams worldwide, so a release pitched correctly can land on a non-Indian editorial playlist regardless of where you're based.",
           "Diaspora cities are usually the easiest first international audience: they already search for Indian-language or Indian-origin artists. Look at where your existing streams and Instagram reach are coming from (Spotify for Artists and Instagram Insights both show listener cities) before spending anything on a new market.",
           "Real case: Prateek Kuhad built his sound and songwriting in India first, self-released and touring locally for years before any international attention. His song 'cold/mess', from a 2018 EP, was named by Barack Obama as one of his favourite songs of 2019, the only Indian artist on that year's list, which led to a signing with Elektra Records (Warner), the first Indian artist to do so, and tours across North America and Europe. The break came after years of a settled, specific sound, not instead of it. Publicly reported, Wikipedia and press.",
           "Don't chase international reach before your identity is settled at home. A confused pitch travels worse than a focused one, sort your identity sentence (see the Identity section) first."
         ] },
-        { type:"table", id:"international_routes", title:"International routes to try",
+        { type:"table", id:"international_routes", hideFor:["dj"], title:"International routes to try",
           help:"Start with one row, not all five. Pick whichever matches where your current listeners already are.",
           columns:[
             {key:"route", label:"Route", type:"readonly"},
@@ -336,7 +381,44 @@ window.WORKBOOK = {
             {id:"ir4", cells:{route:"International festivals and showcases", what:"Performance slots and travel grants, usually the fastest route to a real international audience", start:"British Council and Goethe-Institut grants (see Support & leverage section)"}},
             {id:"ir5", cells:{route:"YouTube international search", what:"Subtitles and correctly tagged language metadata open your video to non-Hindi/regional search", start:"Add English subtitles and a translated description in YouTube Studio"}}
           ]},
-        { type:"checklist", id:"distribution_actions", title:"Your action items", items:[
+        { type:"info", id:"dj_mixes", showIf:{f:"craft",is:["dj","djprod"]}, title:"Where your DJ mixes live (and where they get taken down)", body:[
+          "A DJ mix of other people's tracks normally can't go on Spotify, JioSaavn or Apple Music through a regular distributor. It is not your recording to distribute, so expect it to be rejected or taken down.",
+          "Mixcloud is built for DJ mixes and says it has licensing deals with the major labels and publishers, so the artists in your mix get paid. Make it the home for your full mixes. Follow its upload rules: always add the tracklist, and don't pack one mix with lots of tracks by the same artist, it limits how many you can use.",
+          "SoundCloud and YouTube can take full mixes down or mute them when they detect copyrighted tracks. Use them for clips and for your own productions.",
+          "Instagram and live streams mute or block copyrighted audio too. A 20-second clip of the floor reacting travels further than a full set anyway.",
+          "Online radio and mix series are how DJs get heard by other DJs and promoters. India has its own, like Boxout.fm. Pitch a guest mix to the ones that fit your sound."
+        ]},
+        { type:"table", id:"dj_kit", showIf:{f:"craft",is:["dj","djprod"]}, tools:[{kind:"template",label:"EPK / one-sheet template",href:"/toolkit/one-sheet-example/"}], title:"Your DJ press kit",
+          help:"What a promoter actually opens. Keep it to one link.",
+          columns:[
+            {key:"el", label:"Element", type:"readonly"},
+            {key:"status", label:"Status", type:"chips", options:["Done","In progress","Missing"]},
+            {key:"link", label:"Link / notes", type:"text"}
+          ],
+          rows:[
+            {id:"dk1", cells:{el:"1 to 2 recent mixes on Mixcloud, 60 minutes, with tracklists"}},
+            {id:"dk2", cells:{el:"A 20-minute best-of for people who won't listen to an hour"}},
+            {id:"dk3", cells:{el:"A set video, even a phone clip from a real gig with the crowd visible"}},
+            {id:"dk4", cells:{el:"Your sound and BPM range in one line"}},
+            {id:"dk5", cells:{el:"Gigs played (venues, nights, dates). Empty is fine when you start"}},
+            {id:"dk6", cells:{el:"2 press photos"}},
+            {id:"dk7", cells:{el:"Tech rider: what you play on (e.g. 2 CDJs + mixer, or the controller you bring)"}},
+            {id:"dk8", cells:{el:"Contact and fee range"}}
+          ]},
+        { type:"info", id:"dj_release", showIf:{f:"craft",is:["djprod"]}, title:"Releasing your own tracks as a DJ-producer", body:[
+          "Everything above about distributors, metadata and pitching applies to your own tracks.",
+          "Club music is found differently: DJs buy and discover tracks on Beatport, Bandcamp and Traxsource. Check that your distributor delivers to Beatport before your next club release, not all of them do.",
+          "Send your track as a promo to DJs who play your sound about 2 weeks before release. A track other DJs play out is worth more than a playlist add.",
+          "Play your own tracks in every set and film the reaction. That clip is your release promo."
+        ]},
+        { type:"checklist", id:"dj_dist_actions", showIf:{f:"craft",is:["dj","djprod"]}, title:"Your DJ action items", items:[
+          {id:"dd_mc", text:"Upload your best recent mix to Mixcloud, with the full tracklist"},
+          {id:"dd_kit", text:"Finish your DJ press kit above and keep it all behind one link"},
+          {id:"dd_radio", text:"Pitch a guest mix to 2 online radio shows or mix series that fit your sound"},
+          {id:"dd_bp", text:"Check your distributor delivers to Beatport. If not, decide where your next club track goes", showIf:{f:"craft",is:["djprod"]}},
+          {id:"dd_promo", text:"Send your next release as a promo to 10 DJs who play your sound, 2 weeks before it is out", showIf:{f:"craft",is:["djprod"]}}
+        ]},
+        { type:"checklist", id:"distribution_actions", hideFor:["dj"], title:"Your action items", items:[
           {id:"di_epk", text:"Complete the EPK checklist and identify the single missing element"},
           {id:"di_pre", text:"Complete the pre-release checklist for your next track"},
           {id:"di_compare", text:"Pick your distributor from the table above, based on how often you release and whether you need caller tunes."},
@@ -355,19 +437,19 @@ window.WORKBOOK = {
       lesson:{ idea:"The boring paperwork is where artists quietly lose, or keep, real money for years.", points:["IPRS pays you for the composition, PPL for the recording. Register early: every month you wait is royalties gone for good.","Content ID claims your song across YouTube and regional apps so you get paid when it's used.","Sign a split sheet BEFORE a collab is released, never after. A 10-minute job that prevents the ugliest fights.","Know the moments you must not sign without a music lawyer: any label deal, any management contract, any big sync."], example:{ k:"The nearly-free, do-it-today version", lead:"A split sheet costs nothing, and registering is close to free: IPRS charges a one-time joining fee of about ₹1,200 for authors, PPL has none. Royalties from radio, TV sync and app plays are owed to you whether you registered or not, the only difference is whether you can actually collect them. Every month you wait is money gone for good, so this is a week-one job, not a someday job. It is one of the highest-return afternoons in the whole workbook." } },
       deepen:{ read:[{label:"IPRS & PPL registration guide",href:"/toolkit/iprs-ppl-registration-guide/"},{label:"Register your copyright (IPRS)",href:"/guides/register-music-copyright-iprs-india/"},{label:"Co-writer split sheet",href:"/toolkit/co-writer-split-sheet/"}] },
       blocks: [
-        { type:"checklist", id:"iprs", showIf:{f:"release_stage",not:["nothing"]}, tools:[{kind:"guide",label:"IPRS & PPL registration guide",href:"/toolkit/iprs-ppl-registration-guide/"},{kind:"guide",label:"ISRC & UPC code guide",href:"/toolkit/isrc-upc-code-guide/"}], title:"IPRS · composition royalties (iprs.org)",
+        { type:"checklist", id:"iprs", hideFor:["dj"], showIf:{f:"release_stage",not:["nothing"]}, tools:[{kind:"guide",label:"IPRS & PPL registration guide",href:"/toolkit/iprs-ppl-registration-guide/"},{kind:"guide",label:"ISRC & UPC code guide",href:"/toolkit/isrc-upc-code-guide/"}], title:"IPRS · composition royalties (iprs.org)",
           gloss:"IPRS pays you when your song is performed or played in public. PPL (next) pays you for the actual recording. IPRS has a small one-time joining fee, PPL has none, and both then pay you for years. Under 18 or no PAN yet? You can still keep split sheets and credits now, and register in your own name once you have PAN and a bank account.", items:[
           {id:"ip1", text:"Go to iprs.org and start the membership application"},
           {id:"ip2", text:"Gather documents: Aadhaar/passport, PAN, bank details, sample compositions"},
           {id:"ip3", text:"Pay the one-time join fee (~₹1,200 as an author or composer, ₹2,200 as a publisher)"},
           {id:"ip4", text:"Register each composition: title, co-writers + splits, ISRC, language"}
         ]},
-        { type:"checklist", id:"ppl", showIf:{f:"release_stage",not:["nothing"]}, title:"PPL · master rights (pplindia.org)", gloss:"UPC is a barcode-style ID for a whole release (a single or EP); your distributor generates it for you.", items:[
+        { type:"checklist", id:"ppl", hideFor:["dj"], showIf:{f:"release_stage",not:["nothing"]}, title:"PPL · master rights (pplindia.org)", gloss:"UPC is a barcode-style ID for a whole release (a single or EP); your distributor generates it for you.", items:[
           {id:"pp1", text:"Register as a master rights owner at pplindia.org"},
           {id:"pp2", text:"Gather: recording metadata, UPC codes, release dates for all tracks"},
           {id:"pp3", text:"Complete the KYC form and sign the Transfer Agreement (PPL has no joining fee)"}
         ]},
-        { type:"checklist", id:"contentid", showIf:{f:"release_stage",not:["nothing"]}, title:"Distributor · Content ID", items:[
+        { type:"checklist", id:"contentid", hideFor:["dj"], showIf:{f:"release_stage",not:["nothing"]}, title:"Distributor · Content ID", items:[
           {id:"ci1", text:"Log in to your distributor dashboard"},
           {id:"ci2", text:"Confirm Content ID is active for all released tracks"},
           {id:"ci3", text:"Confirm Content ID is active for YouTube, and for UGC platforms (Instagram, Facebook) if your distributor offers it"}
@@ -391,7 +473,7 @@ window.WORKBOOK = {
           {id:"fr3", text:"Plan to register the composition with IPRS and the recording with PPL after release"},
           {id:"fr4", text:"Keep your master. A distributor takes a fee or a share, never ownership"}
         ]},
-        { type:"table", id:"rights_audit", showIf:{f:"release_stage",not:["nothing"]}, tools:[{kind:"contract",label:"Co-writer split sheet",href:"/toolkit/co-writer-split-sheet/"}], title:"Rights audit, your releases",
+        { type:"table", id:"rights_audit", hideFor:["dj"], showIf:{f:"release_stage",not:["nothing"]}, tools:[{kind:"contract",label:"Co-writer split sheet",href:"/toolkit/co-writer-split-sheet/"}], title:"Rights audit, your releases",
           columns:[
             {key:"track", label:"Track", type:"text"},
             {key:"iprs", label:"IPRS?", type:"chips", options:["Yes","No"]},
@@ -438,13 +520,19 @@ window.WORKBOOK = {
             "",
             "This is a plain-language starting point, not legal advice. It assumes {orig} owns or controls the original song and does not clear anyone else's rights. For any paid, exclusive, or label deal, get a music lawyer."
           ] },
+        { type:"info", id:"dj_rights", showIf:{f:"craft",is:["dj","djprod"]}, title:"Rights, as a DJ", body:[
+          "Playing other people's tracks in a club is normal. The public-performance licences for that music (IPRS, PPL and others) are normally held by the venue or the event organiser, not by you. If a venue asks you about licences, ask them to confirm theirs.",
+          "What you can't do is sell, distribute or monetise other people's music: no DJ mixes on Spotify, no paid downloads of bootlegs, no monetised YouTube sets.",
+          "Edits and remixes: you can play an unofficial edit, but releasing it needs written permission from the owners. The remix agreement builder earlier in this section helps when you get a yes.",
+          {text:"Your own tracks are different: register them like any song, IPRS for the composition and PPL for the recording. Your gig fees don't need any registration.", showIf:{f:"craft",is:["djprod"]}}
+        ]},
         { type:"checklist", id:"rights_actions", title:"Your action items", items:[
-          {id:"ra_iprs", text:"Register with IPRS if not done (iprs.org). Every week of delay is royalties lost."},
-          {id:"ra_ppl", text:"Register with PPL India if not done (pplindia.org)"},
-          {id:"ra_isra", text:"If you sing or perform on recordings, join ISAMRA (formerly ISRA) for your performer royalty (isamracopyright.com)"},
-          {id:"ra_cid", text:"Confirm Content ID active on all released tracks"},
+          {id:"ra_iprs", hideFor:["dj"], text:"Register with IPRS if not done (iprs.org). Every week of delay is royalties lost."},
+          {id:"ra_ppl", hideFor:["dj"], text:"Register with PPL India if not done (pplindia.org)"},
+          {id:"ra_isra", hideFor:["dj"], text:"If you sing or perform on recordings, join ISAMRA (formerly ISRA) for your performer royalty (isamracopyright.com)"},
+          {id:"ra_cid", hideFor:["dj"], text:"Confirm Content ID active on all released tracks"},
           {id:"ra_split", text:"Create a standard split-sheet template for future collabs (free at songsplits.com)"},
-          {id:"ra_audit", text:"Complete the rights audit table for all existing releases"}
+          {id:"ra_audit", hideFor:["dj"], text:"Complete the rights audit table for all existing releases"}
         ]},
         { type:"note", id:"rights_notes" }
       ]
@@ -457,6 +545,19 @@ window.WORKBOOK = {
       lesson:{ idea:"Streaming alone won't pay your rent. Careers are built on several income streams that build on each other.", points:["There are 7 realistic streams: live, brand, YouTube, sync, direct-fan, teaching, and beat or session work.","Profit-first: know the minimum music must earn you and your yearly cost base, then close the gap on purpose.","You don't need all 7. Pick the 2 you earn nothing from today but could switch on in 90 days.","Measure return per hour, not just rupees. The stream that pays best for your effort is where to lean."], example:{ k:"Real case: The Local Train", lead:"The Local Train built a career with no label. They self-released 'Choo Lo' online where it found a following, grew on India's college-festival circuit, and released their debut album 'Aalas Ka Pedh' in 2015.", rows:[["Formed","Chandigarh, 2008, independent"],["Early releases","Self-released online, later viral on YouTube"],["How they grew","The live college-festival circuit"],["Main income early on","Live shows, not streaming"]], take:"They built it room by room on stage, long before streaming paid anything. For most independent artists the real income is live, teaching and brand work. Streaming is the shop window, not the salary.", alt:"The streams that need zero budget are one student you teach, one open mic, and session or beat work. Pick the one you can start this week without spending a rupee.", altSmall:"Put a small budget behind travel to one good live opportunity, a college fest or a real venue night, the way The Local Train grew. A paid gig close to home beats a boosted post.", src:"Publicly reported (Wikipedia and press)." } },
       deepen:{ read:[{label:"Royalty calculator",href:"/tools/royalty-calculator/"},{label:"How Spotify royalties work in India",href:"/guides/how-much-indian-artists-earn-spotify/"},{label:"Revenue streams checklist",href:"/toolkit/revenue-streams-checklist/"},{label:"Sync licensing in India",href:"/guides/sync-licensing-music-ads-film-india/"}] },
       blocks: [
+        { type:"info", id:"dj_money", showIf:{f:"craft",is:["dj","djprod"]}, title:"How DJs actually earn in India", body:[
+          "Gig fees: for almost every DJ, this is the main income. Streams barely matter unless you produce.",
+          "Club nights: opening slots first (often low-paid or unpaid at the start), then paid sets, then a residency, a regular night that pays steadily and builds your name.",
+          "Private events: weddings, sangeets, house parties and corporate events usually pay far more than clubs, and big cities like Delhi have a huge wedding season. It is a different crowd and a different set from your club sound, so decide on purpose. Some DJs run both, some keep them under separate names.",
+          "Brand nights: drinks, fashion and lifestyle brands book DJs for launches and events. Your Instagram and press kit are the pitch.",
+          "Teaching: once you are solid, one-on-one DJ lessons are a real side income.",
+          {text:"Your own tracks: streams, Beatport and Bandcamp sales are small at first, but they are what get you booked further from home.", showIf:{f:"craft",is:["djprod"]}}
+        ]},
+        { type:"fill", id:"dj_rates", showIf:{f:"craft",is:["dj","djprod"]}, title:"Set your rates before someone asks", gloss:"Rates vary a lot by city, venue and following. Ask 2 or 3 DJs a little ahead of you what they charge, and write down your floor so you never decide on the spot.", items:[
+          {id:"dr_club", label:"My minimum fee for a club set (₹)"},
+          {id:"dr_private", label:"My fee for a private event, 3 to 4 hours (₹)"},
+          {id:"dr_free", label:"When I'll play for free, and why (only for reach that really matters)", long:true}
+        ]},
         { type:"table", id:"rev_audit", tools:[{kind:"template",label:"Revenue streams checklist",href:"/toolkit/revenue-streams-checklist/"},{kind:"template",label:"Artist finances template",href:"/toolkit/artist-finances-template/"}], title:"Revenue audit: which streams are you running?",
           gloss:"Two that trip people up: 'Sync licensing' = your song placed in a film, ad, show or game. 'Direct fan' = money straight from fans, like Patreon, merch or tickets.",
           columns:[
@@ -565,6 +666,12 @@ window.WORKBOOK = {
       lesson:{ idea:"Treat platforms as distribution, not performance. You're not posting for applause, you're choosing how your music travels.", points:["Music spreads six ways: platform recommendations, editorial, social trends, peer word-of-mouth, media, and live conversion. Find the one you're most underusing.","Saves and shares matter more than likes. Study which posts got saved, and make more of those.","In India, don't default to Instagram-only. ShareChat, Moj, Josh and WhatsApp Channels carry real regional-language reach.","Community beats broadcast: genuine comments, peer relationships and a mailing list outlast any single viral moment."] },
       deepen:{ watch:true, read:[{label:"Pitch music blogs & press",href:"/guides/pitch-music-blogs-press-india/"}] },
       blocks: [
+        { type:"info", id:"dj_social", showIf:{f:"craft",is:["dj","djprod"]}, title:"What works on social for DJs", body:[
+          "Post the floor, not just the booth: 15 to 30 second clips of the crowd reacting to a drop or a transition.",
+          "Tag the venue and the promoter every time. They repost, and that is how other promoters see you.",
+          "Copyrighted tracks get muted on Instagram and YouTube. Keep clips short, use your own productions where you can, and put full sets on Mixcloud.",
+          "Easy repeatable posts: a transition you are proud of, new tracks you just bought, your next gig with the date, and a set recap the morning after."
+        ]},
         { type:"table", id:"spread", title:"How music actually spreads",
           help:"Six ways songs travel. Which are you actually using?",
           gloss:"'Platform recommendations' = Spotify or YouTube suggesting you to new listeners automatically. 'Editorial' = a real human putting you on a playlist or writing about you. 'Peer' = one person sending your song to another.",
@@ -657,13 +764,13 @@ window.WORKBOOK = {
             {id:"sp3", cells:{where:"Playlist pitch services (SubmitHub, Groover)", for:"Getting your track in front of curators quickly", watch:"Pitch our free reviewer database first, pay only to go wider"}},
             {id:"sp4", cells:{where:"Boosting a proven reel", for:"A reel that already beat your follower count for free", watch:"Only boost what already worked organically"}}
           ]},
-        { type:"checklist", id:"spend_ready", title:"Only spend when you can tick all of these", items:[
+        { type:"checklist", id:"spend_ready", hideFor:["dj"], title:"Only spend when you can tick all of these", items:[
           {id:"sr1", text:"The song is already getting saves and shares with no money behind it"},
           {id:"sr2", text:"Your profile and pre-save link are set up so new people have somewhere to land"},
           {id:"sr3", text:"You can afford to lose the test amount and still learn from it"},
           {id:"sr4", text:"You know which number tells you it worked (cost per save or per follower)"}
         ]},
-        { type:"checklist", id:"spend_actions", title:"Your action items", items:[
+        { type:"checklist", id:"spend_actions", hideFor:["dj"], title:"Your action items", items:[
           {id:"sp_pick", text:"Pick the one song that already earns saves for free"},
           {id:"sp_test", text:"Run one small test on Instagram ads to pre-saves, with a tiny daily cap"},
           {id:"sp_stop", text:"Write down your cost-per-save target and your stop number before you start"}
@@ -685,7 +792,28 @@ window.WORKBOOK = {
           {id:"lv_open", label:"Which shows opened new opportunities, and why?", long:true},
           {id:"lv_impact", label:"Which show had the most career impact so far, and why?", long:true}
         ]},
-        { type:"table", id:"live_plan", tools:[{kind:"venues",label:"Browse venues in your city",href:"/venues/{city}/"},{kind:"outreach",label:"Show-booking email template",href:"/toolkit/show-booking-email-template/"},{kind:"template",label:"Booking advance sheet",href:"/toolkit/booking-advance-sheet/"}], title:"Next 6 months: your live plan",
+        { type:"info", id:"dj_booked", showIf:{f:"craft",is:["dj","djprod"]}, title:"How DJs actually get booked", body:[
+          "Promoters and collectives book most DJ nights, not venues. Find the 5 nights in your city that play your sound, go to them, and get to know the people running them before you ever pitch.",
+          "The pitch: one short message, your 20-minute best-of plus your best Mixcloud mix, your sound in one line, and the exact slot you want (for example, the opener).",
+          "The opening slot is an audition. Play for the room and the headliner, build the energy slowly, and never play the headliner's big tracks.",
+          "Show up early, bring your USB plus a backup, and thank the promoter the next day. Reliability gets you rebooked more than skill does.",
+          "Real case: Lush Lata, a New Delhi DJ-producer, came up as part of Coven Code, a femme DJ collective. In 2023 she played Panorama Bar in Berlin at CTM Festival, reported as the first Indian woman to play there, and curated a compilation for India's Boxout.fm. Her collective and the scene's own radio were part of how she got heard (publicly reported, Rolling Stone India)."
+        ]},
+        { type:"table", id:"dj_ladder", showIf:{f:"craft",is:["dj","djprod"]}, tools:[{kind:"venues",label:"Browse venues in your city",href:"/venues/{city}/"}], title:"Your DJ gig ladder",
+          help:"Most DJs climb these in order. Mark where you are and name your next target.",
+          columns:[
+            {key:"rung", label:"Rung", type:"readonly"},
+            {key:"status", label:"Me", type:"chips", options:["Been there","Here now","Aiming for"]},
+            {key:"target", label:"My target (name the night or venue)", type:"text"}
+          ],
+          rows:[
+            {id:"dl1", cells:{rung:"1 · Anywhere: house parties, college events, friends' nights (record them)"}},
+            {id:"dl2", cells:{rung:"2 · Opening slots at local club nights (the early warm-up)"}},
+            {id:"dl3", cells:{rung:"3 · Paid sets for promoters and collectives in your sound"}},
+            {id:"dl4", cells:{rung:"4 · A residency: the same night, every week or month"}},
+            {id:"dl5", cells:{rung:"5 · Headline and travel: other cities and festivals"}}
+          ]},
+        { type:"table", id:"live_plan", hideFor:["dj"], tools:[{kind:"venues",label:"Browse venues in your city",href:"/venues/{city}/"},{kind:"outreach",label:"Show-booking email template",href:"/toolkit/show-booking-email-template/"},{kind:"template",label:"Booking advance sheet",href:"/toolkit/booking-advance-sheet/"}], title:"Next 6 months: your live plan",
           columns:[
             {key:"venue", label:"Venue / festival", type:"text"},
             {key:"type", label:"Type", type:"chips", options:["open mic","support","headline","festival"]},
@@ -715,6 +843,7 @@ window.WORKBOOK = {
             {key:"next", label:"Next step", type:"text"}
           ], rows:5 },
         { type:"checklist", id:"live_actions", title:"Your action items", items:[
+          {id:"li_dj", showIf:{f:"craft",is:["dj","djprod"]}, text:"List the 5 nights or collectives in your city that play your sound, and go to 2 of them this month"},
           {id:"li_venues", text:"List 10 venues in your city you haven't played but should, research their booking contact"},
           {id:"li_fests", text:"Research 3 festivals with open submissions in your genre, note their windows"},
           {id:"li_collab", text:"Reach out to 1 artist for a co-bill or collab (be specific in your ask)"},
@@ -764,7 +893,7 @@ window.WORKBOOK = {
         ]},
         { type:"checklist", id:"team_actions", title:"Your action items", items:[
           {id:"te_deck", text:"Write a one-page artist deck (bio, best tracks, live history, metrics) for industry conversations"},
-          {id:"te_mgr", text:"Identify 3 managers who work with artists at your stage, research their rosters"},
+          {id:"te_mgr", hideFor:["dj","djprod"], text:"Identify 3 managers who work with artists at your stage, research their rosters"},
           {id:"te_admin", text:"List every weekly admin task, circle the one that drains the most music-making time"},
           {id:"te_system", text:"Set up 1 system that saves you 2+ hours/week (scheduling tool, template emails, asset folder)"}
         ]},
@@ -917,44 +1046,59 @@ window.WORKBOOK = {
           {id:"m1a", text:"Complete the identity sentence, share with 3 people outside music for feedback", showIf:{f:"ladder_now",not:["4","5"]}},
           {id:"m1b", text:"Answer the 3 territory questions, a paragraph each", showIf:{f:"ladder_now",not:["4","5"]}},
           {id:"m1c", text:"Audit your last 9 Instagram posts, do they look like one artist?", showIf:{f:"ladder_now",not:["4","5"]}},
-          {id:"m1d", text:"Listen to 3 tracks back-to-back, sonic identity test", showIf:{f:"ladder_now",not:["4","5"]}},
+          {id:"m1d", hideFor:["dj"], text:"Listen to 3 tracks back-to-back, sonic identity test", showIf:{f:"ladder_now",not:["4","5"]}},
           {id:"m1e", text:"Define your specific listener in one sentence", showIf:{f:"ladder_now",not:["4","5"]}},
           {id:"m1f", text:"Write a new bio using the identity sentence as the opening line", showIf:{f:"ladder_now",not:["4","5"]}},
           {id:"m1adv", text:"You're further along the ladder: review your identity sentence and bio against what's actually working live and on socials right now. Still sharp? Move straight to weeks 3-4. If not, revisit the Identity section properly rather than rebuilding from scratch here.", showIf:{f:"ladder_now",is:["4","5"]}}
         ]},
         { type:"checklist", id:"m1_setup", title:"Month 1 · Weeks 3–4: Production setup + Rights", items:[
-          {id:"m1g", text:"Audit your recording setup: mic, interface, headphones, room. List what's missing."},
-          {id:"m1h", text:"Buy one missing basic (a mic or headphones) if it's clearly holding you back and under ₹15,000.", showIf:{f:"budget",is:["small","real"]}},
-          {id:"m1h0", text:"No gear budget? Your phone is enough to start. Spend nothing on gear, put any money into one good mix instead.", showIf:{f:"budget",is:["none","burnt"]}},
-          {id:"m1i", text:"Record one demo, then hang a blanket or duvet behind you to soften echo and record again. Hear the difference.", showIf:{f:"gear",is:["phone","home"]}},
-          {id:"m1i2", text:"You have the gear, so the bottleneck is shipping. Nail the first 15 seconds and a clean master, then move to the next song.", showIf:{f:"gear",is:["studio","producer"]}},
-          {id:"m1j", text:"Get one song mixed: message 2 or 3 engineers (SoundBetter, or a local or student engineer) and compare quotes.", showIf:{f:"budget",is:["small","real"]}},
-          {id:"m1j0", text:"No budget for a mix? Trade a mix with a producer friend, or learn a basic mix free on YouTube and master free on BandLab.", showIf:{f:"budget",is:["none","burnt"]}},
-          {id:"m1k0", text:"No releases yet? Keep split sheets and credits from day one; register with IPRS and PPL once your first song is live.", showIf:{f:"release_stage",is:["nothing"]}},
-          {id:"m1k", text:"iprs.org, start membership and gather documents (the ~₹1,200 author fee is money you earn back).", showIf:{f:"release_stage",not:["nothing"]}},
-          {id:"m1l", text:"pplindia.org, start master rights registration (no joining fee).", showIf:{f:"release_stage",not:["nothing"]}},
-          {id:"m1m", text:"Distributor dashboard, confirm Content ID active", showIf:{f:"release_stage",not:["nothing"]}},
-          {id:"m1n", text:"Verify composer/lyricist credits on all existing releases", showIf:{f:"release_stage",not:["nothing"]}},
+          {id:"m1g", hideFor:["dj"], text:"Audit your recording setup: mic, interface, headphones, room. List what's missing."},
+          {id:"m1h", hideFor:["dj"], text:"Buy one missing basic (a mic or headphones) if it's clearly holding you back and under ₹15,000.", showIf:{f:"budget",is:["small","real"]}},
+          {id:"m1h0", hideFor:["dj"], text:"No gear budget? Your phone is enough to start. Spend nothing on gear, put any money into one good mix instead.", showIf:{f:"budget",is:["none","burnt"]}},
+          {id:"m1i", hideFor:["dj"], text:"Record one demo, then hang a blanket or duvet behind you to soften echo and record again. Hear the difference.", showIf:{f:"gear",is:["phone","home"]}},
+          {id:"m1i2", hideFor:["dj"], text:"You have the gear, so the bottleneck is shipping. Nail the first 15 seconds and a clean master, then move to the next song.", showIf:{f:"gear",is:["studio","producer"]}},
+          {id:"m1j", hideFor:["dj"], text:"Get one song mixed: message 2 or 3 engineers (SoundBetter, or a local or student engineer) and compare quotes.", showIf:{f:"budget",is:["small","real"]}},
+          {id:"m1j0", hideFor:["dj"], text:"No budget for a mix? Trade a mix with a producer friend, or learn a basic mix free on YouTube and master free on BandLab.", showIf:{f:"budget",is:["none","burnt"]}},
+          {id:"m1dj1", showIf:{f:"craft",is:["dj","djprod"]}, text:"Set up your library: free DJ software, every track you play bought and tagged with BPM and key"},
+          {id:"m1dj2", showIf:{f:"craft",is:["dj","djprod"]}, text:"Practise 3 times a week and record every session"},
+          {id:"m1dj3", showIf:{f:"craft",is:["dj","djprod"]}, text:"Milestone: one promoter-ready 60-minute mix recorded, plus a 20-minute best-of"},
+          {id:"m1dj4", showIf:[{f:"craft",is:["dj","djprod"]},{f:"dj_gear",not:["club"]}], text:"Get at least one practice session on club CDJs or XDJs"},
+          {id:"m1k0", hideFor:["dj"], text:"No releases yet? Keep split sheets and credits from day one; register with IPRS and PPL once your first song is live.", showIf:{f:"release_stage",is:["nothing"]}},
+          {id:"m1k", hideFor:["dj"], text:"iprs.org, start membership and gather documents (the ~₹1,200 author fee is money you earn back).", showIf:{f:"release_stage",not:["nothing"]}},
+          {id:"m1l", hideFor:["dj"], text:"pplindia.org, start master rights registration (no joining fee).", showIf:{f:"release_stage",not:["nothing"]}},
+          {id:"m1m", hideFor:["dj"], text:"Distributor dashboard, confirm Content ID active", showIf:{f:"release_stage",not:["nothing"]}},
+          {id:"m1n", hideFor:["dj"], text:"Verify composer/lyricist credits on all existing releases", showIf:{f:"release_stage",not:["nothing"]}},
           {id:"m1band", text:"Write and sign a split sheet with your bandmates now, before anything else releases, who owns what and the % of each", showIf:{f:"act_type",is:["band","collective"]}}
         ]},
         { type:"checklist", id:"m2", title:"Month 2 · Build · Release, distribution, social", items:[
-          {id:"m2a", text:"Choose your distributor: {distributor}."},
-          {id:"m2b", text:"Set up the distributor with the correct royalty recipient details"},
-          {id:"m2c", text:"Plan your next release, a single, 4–6 weeks from today"},
-          {id:"m2d", text:"Complete the pre-release metadata checklist for the single"},
-          {id:"m2e", text:"Submit your Spotify editorial pitch 7+ days before release"},
-          {id:"m2f", text:"Create 3–5 Reels or Shorts from the track's 15–30s hook", showIf:{f:"archetype",not:["noncommercial"]}},
-          {id:"m2g", text:"Write a short press note and send it to 3 outlets or curators who cover your genre"},
-          {id:"m2h", text:"Milestone: 1 track submitted to Spotify editorial (confirmation email received)"},
-          {id:"m2i", text:"Milestone: distributor confirmed and active (login + payment saved)"},
+          {id:"m2a", hideFor:["dj"], text:"Choose your distributor: {distributor}."},
+          {id:"m2b", hideFor:["dj"], text:"Set up the distributor with the correct royalty recipient details"},
+          {id:"m2c", hideFor:["dj"], text:"Plan your next release, a single, 4–6 weeks from today"},
+          {id:"m2d", hideFor:["dj"], text:"Complete the pre-release metadata checklist for the single"},
+          {id:"m2e", hideFor:["dj"], text:"Submit your Spotify editorial pitch 7+ days before release"},
+          {id:"m2f", hideFor:["dj"], text:"Create 3–5 Reels or Shorts from the track's 15–30s hook", showIf:{f:"archetype",not:["noncommercial"]}},
+          {id:"m2dj1", showIf:{f:"craft",is:["dj","djprod"]}, text:"Mixcloud profile live, your best mix uploaded with the tracklist"},
+          {id:"m2dj2", showIf:{f:"craft",is:["dj","djprod"]}, text:"DJ press kit done: mixes, set video, sound + BPM line, photos, tech rider, fee range"},
+          {id:"m2dj3", showIf:{f:"craft",is:["dj","djprod"]}, text:"Go to 4 nights in your city that play your sound and meet the people running them"},
+          {id:"m2dj4", showIf:{f:"craft",is:["dj","djprod"]}, text:"Post 2 crowd or transition clips a week, tagging the venue and promoter"},
+          {id:"m2dj5", showIf:{f:"craft",is:["djprod"]}, text:"Test your next own track in 3 sets, release it, and send it as a promo to 10 DJs 2 weeks before"},
+          {id:"m2dj6", showIf:{f:"craft",is:["dj","djprod"]}, text:"Milestone: one guest mix pitched to an online radio show or mix series"},
+          {id:"m2g", hideFor:["dj"], text:"Write a short press note and send it to 3 outlets or curators who cover your genre"},
+          {id:"m2h", hideFor:["dj"], text:"Milestone: 1 track submitted to Spotify editorial (confirmation email received)"},
+          {id:"m2i", hideFor:["dj"], text:"Milestone: distributor confirmed and active (login + payment saved)"},
           {id:"m2j", text:"Milestone: a 4-week content calendar created (dates, topics, platform)", showIf:{f:"archetype",not:["noncommercial"]}},
           {id:"m2k", text:"Milestone: email list or WhatsApp Channel exists (even 0 subscribers, the pipe is in place)"},
-          {id:"m2l", text:"Milestone: IPRS application submitted (reference number received)", showIf:{f:"release_stage",not:["nothing"]}}
+          {id:"m2l", hideFor:["dj"], text:"Milestone: IPRS application submitted (reference number received)", showIf:{f:"release_stage",not:["nothing"]}}
         ]},
         { type:"checklist", id:"m3", title:"Month 3 · Revenue · First income streams", items:[
-          {id:"m3a", text:"Research 10 venues in your city that book indie artists", showIf:{f:"archetype",not:["noncommercial","creator"]}},
-          {id:"m3b", text:"Build an artist pitch pack: EPK with bio, photos, links, 2–3 demos"},
-          {id:"m3c", text:"Send 5 booking enquiries this month", showIf:{f:"archetype",not:["noncommercial","creator"]}},
+          {id:"m3dj1", showIf:{f:"craft",is:["dj","djprod"]}, text:"Pitch 5 promoters for opening slots, with your 20-minute best-of and the exact slot you want"},
+          {id:"m3dj2", showIf:{f:"craft",is:["dj","djprod"]}, text:"Write down your minimum fee for a club set and for a private event"},
+          {id:"m3dj3", showIf:{f:"craft",is:["dj","djprod"]}, text:"Decide on the private-event lane (weddings, corporate): yes, no, or under a separate name"},
+          {id:"m3dj4", showIf:{f:"craft",is:["dj","djprod"]}, text:"After every gig, thank the promoter within 48 hours and ask about the next date"},
+          {id:"m3dj5", showIf:{f:"craft",is:["dj","djprod"]}, text:"Target: 2 bookings, at least one of them paid"},
+          {id:"m3a", hideFor:["dj"], text:"Research 10 venues in your city that book indie artists", showIf:{f:"archetype",not:["noncommercial","creator"]}},
+          {id:"m3b", hideFor:["dj"], text:"Build an artist pitch pack: EPK with bio, photos, links, 2–3 demos"},
+          {id:"m3c", hideFor:["dj","djprod"], text:"Send 5 booking enquiries this month", showIf:{f:"archetype",not:["noncommercial","creator"]}},
           {id:"m3d", text:"Apply to 2 college cultural committee mailing lists for fest season", showIf:{f:"archetype",not:["noncommercial","creator"]}},
           {id:"m3e", text:"Build a media kit: 1 page with audience numbers, engagement and a rate card", showIf:{f:"archetype",is:["commercial","creator","mixed"]}},
           {id:"m3f", text:"Identify 3 brands whose audience overlaps yours and find their marketing leads", showIf:{f:"archetype",is:["commercial","creator","mixed"]}},
@@ -963,11 +1107,11 @@ window.WORKBOOK = {
           {id:"m3nc2", text:"Prepare instrumental versions and clean stems of your 3 most placeable songs", showIf:{f:"archetype",is:["noncommercial"]}},
           {id:"m3nc3", text:"Set a teaching or session rate and post one 'taking students / open for sessions' note", showIf:{f:"archetype",is:["noncommercial"]}},
           {id:"m3h", text:"Post one 'available for lessons' Story, test demand", showIf:{f:"archetype",not:["noncommercial"]}},
-          {id:"m3i", text:"Target: 1 live booking, even unpaid (prove you can deliver a set)", showIf:{f:"archetype",not:["noncommercial","creator"]}},
+          {id:"m3i", hideFor:["dj"], text:"Target: 1 live booking, even unpaid (prove you can deliver a set)", showIf:{f:"archetype",not:["noncommercial","creator"]}},
           {id:"m3cr1", text:"Target: 1 piece of content that outperforms your usual average, double down on what it did right", showIf:{f:"archetype",is:["creator"]}},
           {id:"m3j", text:"Target: 1 real pitch sent to a decision-maker (a brand, or a sync or music supervisor) with your kit"},
           {id:"m3k", text:"Target: 50 email or WhatsApp Channel subscribers"},
-          {id:"m3l", text:"Target: 1 release live with correct metadata, Content ID active, IPRS confirmed", showIf:{f:"release_stage",not:["nothing"]}},
+          {id:"m3l", hideFor:["dj"], text:"Target: 1 release live with correct metadata, Content ID active, IPRS confirmed", showIf:{f:"release_stage",not:["nothing"]}},
           {id:"m3band", text:"Agree the gig-fee split and who collects/holds the money before your next show, in writing", showIf:{f:"act_type",is:["band","collective"]}}
         ]},
         { type:"pillars", id:"review", title:"Baseline vs now: where you've moved", mode:"review",
