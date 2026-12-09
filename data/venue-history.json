@@ -3477,7 +3477,7 @@
   },
   {
     "week": "2026-W50",
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "cities": {
       "Delhi": {
         "Little Theatre Group (LTG) Auditorium": {
@@ -3823,7 +3823,7 @@
           "next_date": "2027-01-23"
         },
         "Venue TBC": {
-          "shows": 54,
+          "shows": 55,
           "price_min": 80,
           "price_max": 200000,
           "next_date": "2026-12-10"
@@ -3995,7 +3995,7 @@
           "next_date": "2027-01-16"
         },
         "Venue TBC": {
-          "shows": 33,
+          "shows": 34,
           "price_min": 300,
           "price_max": 20000,
           "next_date": "2026-12-11"
@@ -4023,9 +4023,9 @@
       },
       "Hyderabad": {
         "Venue TBC": {
-          "shows": 8,
+          "shows": 9,
           "price_min": 49,
-          "price_max": 4478,
+          "price_max": 45000,
           "next_date": "2026-12-10"
         },
         "Ayaan & Tushara": {
@@ -4096,6 +4096,18 @@
           "price_max": 10000,
           "next_date": "2026-12-13"
         },
+        "Jaipur": {
+          "shows": 1,
+          "price_min": 349,
+          "price_max": 349,
+          "next_date": "27 Dec Sun"
+        },
+        "goSTOPS Jaipur, Civil Lines": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        },
         "Deep Smriti Auditorium": {
           "shows": 1,
           "price_min": null,
@@ -4137,6 +4149,20 @@
           "price_min": null,
           "price_max": null,
           "next_date": "27 Nov Fri"
+        }
+      },
+      "Lucknow": {
+        "Venue TBC": {
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 5000,
+          "next_date": "2026-12-27"
+        },
+        "Indira Gandhi Pratishthan (Jupiter Hall)": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-13"
         }
       },
       "Hoshiarpur": {
@@ -4237,6 +4263,20 @@
           "next_date": "25 Dec Fri"
         }
       },
+      "Mohali": {
+        "Venue TBC": {
+          "shows": 1,
+          "price_min": 1199,
+          "price_max": 5599,
+          "next_date": "25 Dec Fri"
+        },
+        "SOCIAL": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "28 Nov Sat"
+        }
+      },
       "Guwahati": {
         "Venue TBC": {
           "shows": 1,
@@ -4264,6 +4304,12 @@
           "price_max": 1999,
           "next_date": "26 Dec Sat"
         },
+        "goSTOPS Lite Varanasi": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        },
         "DLW (BLW) Auditorium": {
           "shows": 1,
           "price_min": null,
@@ -4287,20 +4333,18 @@
           "next_date": "28 Nov Sat"
         }
       },
-      "Mohali": {
-        "SOCIAL": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "28 Nov Sat"
-        }
-      },
       "Kasol": {
         "Venue TBC": {
           "shows": 2,
           "price_min": 1499,
           "price_max": 1499,
           "next_date": "31 Dec Thu"
+        },
+        "goSTOPS Kasol": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
         }
       },
       "Udaipur": {
@@ -4309,6 +4353,12 @@
           "price_min": 1500,
           "price_max": 150000,
           "next_date": "31 Dec Thu"
+        },
+        "goSTOPS PLUS Udaipur, Gulab Bagh": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
         }
       },
       "Panchkula": {
@@ -4371,6 +4421,78 @@
           "next_date": "2026-12-29"
         }
       },
+      "Madikeri": {
+        "goSTOPS Coorg": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        }
+      },
+      "Allampura": {
+        "goSTOPS PLUS Chikmagalur": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        }
+      },
+      "Chondhi": {
+        "goSTOPS Alibaug": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        }
+      },
+      "Nainital": {
+        "goSTOPS Nainital": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        }
+      },
+      "Narendra Nagar": {
+        "Fraz By goSTOPS Rishikesh Tapovan": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        }
+      },
+      "Mussoorie": {
+        "goSTOPS Mussoorie, Mall Road": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        }
+      },
+      "Bir": {
+        "goSTOPS Bir Landing Site": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        }
+      },
+      "Dharamshala": {
+        "goSTOPS McLeodganj, Bhagsu": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        }
+      },
+      "Ooty": {
+        "goSTOPS OOTY": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31"
+        }
+      },
       "Indore": {
         "Phoenix Pride Of India": {
           "shows": 1,
@@ -4429,14 +4551,6 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-02-21"
-        }
-      },
-      "Lucknow": {
-        "Indira Gandhi Pratishthan (Jupiter Hall)": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-03-13"
         }
       },
       "Madanayakanahalli": {

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T11:49:08.450230+00:00",
-  "snapshot_date": "2026-12-08",
+  "generated_at": "2026-12-09T12:32:33.259586+00:00",
+  "snapshot_date": "2026-12-09",
   "cities": {
     "Delhi": {
       "total_shows": 66,
@@ -123,7 +123,7 @@
           "price_min": 999,
           "price_max": 3999,
           "next_date": "2026-12-25",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Cosy Box,",
@@ -429,7 +429,7 @@
       "unlisted_shows": 0
     },
     "Bangalore": {
-      "total_shows": 89,
+      "total_shows": 90,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -437,7 +437,7 @@
           "price_min": null,
           "price_max": null,
           "next_date": "21 Dec Mon",
-          "growth": 5
+          "growth": 0
         },
         {
           "name": "HAMILTON",
@@ -541,7 +541,7 @@
           "price_min": null,
           "price_max": null,
           "next_date": "29 Dec Tue",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Watsons.pub Indiranagar, Bangalore.",
@@ -568,7 +568,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 54
+      "unlisted_shows": 55
     },
     "Mumbai": {
       "total_shows": 40,
@@ -643,7 +643,7 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2026-12-26",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Lake Shore Mall, Thane",
@@ -665,7 +665,7 @@
       "unlisted_shows": 26
     },
     "Goa": {
-      "total_shows": 36,
+      "total_shows": 37,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -692,7 +692,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 33
+      "unlisted_shows": 34
     },
     "India": {
       "total_shows": 1,
@@ -709,7 +709,7 @@
       "unlisted_shows": 0
     },
     "Hyderabad": {
-      "total_shows": 11,
+      "total_shows": 12,
       "venues": [
         {
           "name": "Ayaan & Tushara",
@@ -736,7 +736,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 8
+      "unlisted_shows": 9
     },
     "Manali": {
       "total_shows": 1,
@@ -779,8 +779,24 @@
       "unlisted_shows": 11
     },
     "Jaipur": {
-      "total_shows": 7,
+      "total_shows": 9,
       "venues": [
+        {
+          "name": "Jaipur",
+          "shows": 1,
+          "price_min": 349,
+          "price_max": 349,
+          "next_date": "27 Dec Sun",
+          "growth": null
+        },
+        {
+          "name": "goSTOPS Jaipur, Civil Lines",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        },
         {
           "name": "Deep Smriti Auditorium",
           "shows": 1,
@@ -832,6 +848,20 @@
         }
       ],
       "unlisted_shows": 3
+    },
+    "Lucknow": {
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "Indira Gandhi Pratishthan (Jupiter Hall)",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-13",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 1
     },
     "Hoshiarpur": {
       "total_shows": 1,
@@ -944,6 +974,20 @@
       "venues": [],
       "unlisted_shows": 1
     },
+    "Mohali": {
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "SOCIAL",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "28 Nov Sat",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 1
+    },
     "Guwahati": {
       "total_shows": 3,
       "venues": [
@@ -967,8 +1011,16 @@
       "unlisted_shows": 1
     },
     "Varanasi": {
-      "total_shows": 3,
+      "total_shows": 4,
       "venues": [
+        {
+          "name": "goSTOPS Lite Varanasi",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        },
         {
           "name": "DLW (BLW) Auditorium",
           "shows": 1,
@@ -999,28 +1051,32 @@
       ],
       "unlisted_shows": 0
     },
-    "Mohali": {
-      "total_shows": 1,
+    "Kasol": {
+      "total_shows": 3,
       "venues": [
         {
-          "name": "SOCIAL",
+          "name": "goSTOPS Kasol",
           "shows": 1,
           "price_min": null,
           "price_max": null,
-          "next_date": "28 Nov Sat",
-          "growth": 0
+          "next_date": "2026-12-31",
+          "growth": null
         }
       ],
-      "unlisted_shows": 0
-    },
-    "Kasol": {
-      "total_shows": 2,
-      "venues": [],
       "unlisted_shows": 2
     },
     "Udaipur": {
-      "total_shows": 1,
-      "venues": [],
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "goSTOPS PLUS Udaipur, Gulab Bagh",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        }
+      ],
       "unlisted_shows": 1
     },
     "Panchkula": {
@@ -1082,7 +1138,7 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2026-12-20",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Pandit Deendayal Upadhyay Auditorium, Vadodara",
@@ -1119,6 +1175,132 @@
           "price_max": null,
           "next_date": "2026-12-29",
           "growth": 0
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Madikeri": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "goSTOPS Coorg",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Allampura": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "goSTOPS PLUS Chikmagalur",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Chondhi": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "goSTOPS Alibaug",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Nainital": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "goSTOPS Nainital",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Narendra Nagar": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Fraz By goSTOPS Rishikesh Tapovan",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Mussoorie": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "goSTOPS Mussoorie, Mall Road",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Bir": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "goSTOPS Bir Landing Site",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Dharamshala": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "goSTOPS McLeodganj, Bhagsu",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Ooty": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "goSTOPS OOTY",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-31",
+          "growth": null
         }
       ],
       "unlisted_shows": 0
@@ -1218,20 +1400,6 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-02-21",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
-    "Lucknow": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "Indira Gandhi Pratishthan (Jupiter Hall)",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-03-13",
           "growth": 0
         }
       ],
