@@ -294,7 +294,7 @@
     <button class="btn primary" id="nextBtn" type="button">Next</button>
   </nav>
 
-  <script src="content.js?v=20261208b"></script>
+  <script src="content.js?v=20261209"></script>
   <script>
   (function(){
     "use strict";
@@ -305,19 +305,21 @@
     // answers that are still blank. Only known single-choice chips with a listed option are
     // accepted (plus a short name); existing answers are never overwritten.
     (function prefill(){
-      var h=location.hash.replace(/^#/,""); if(h.indexOf("=")<0) return;
+      var h=location.hash.replace(/^#/,""); if(!h) return;
+      try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+      if(h.indexOf("=")<0) return;
       var p; try{ p=new URLSearchParams(h); }catch(e){ return; }
       var start=WB.sections.filter(function(s){return s.id==="start";})[0]; if(!start) return;
-      var changed=false;
+      var changed=false, filled=[];
       start.blocks.forEach(function(b){
         if(b.type!=="chips"||!b.single) return;
-        var v=p.get(b.id);
-        if(v&&S.ans[b.id]===undefined&&b.options.some(function(o){return o.v===v;})){ S.ans[b.id]=v; changed=true; }
+        var v=(p.get(b.id)||"").toLowerCase(), opt=b.options.filter(function(o){return String(o.v).toLowerCase()===v;})[0];
+        if(v&&S.ans[b.id]===undefined&&opt){ S.ans[b.id]=opt.v; filled.push(b); changed=true; }
       });
-      var nm=(p.get("name")||"").trim().slice(0,40);
+      filled.forEach(function(b){ if(b.showIf&&!oneCond(b.showIf)) delete S.ans[b.id]; });
+      var nm=Array.from((p.get("name")||"").trim()).slice(0,40).join(""); if(nm.indexOf("\uFFFD")>-1) nm="";
       if(nm&&!S.ans["you.name"]){ S.ans["you.name"]=nm; changed=true; }
       if(changed){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
-      try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
     })();
     (function touchStreak(){
       var today=new Date().toISOString().slice(0,10);
@@ -329,7 +331,7 @@
     })();
     function fresh(){ return { nav:{view:"home"}, ans:{}, seen:false }; }
     function load(){ try{var r=localStorage.getItem(KEY); if(!r){ var old=localStorage.getItem("iim_roadmap_wb_v1"); if(old){ r=old; try{localStorage.setItem(KEY,old);}catch(e){} } } if(r){var o=JSON.parse(r);o.ans=o.ans||{};o.nav=o.nav||{view:"home"};
-      if(o.nav.view==="section"){ var sec=WB.sections[o.nav.sec]; if(!sec){o.nav={view:"home"};} else { var bi=o.nav.block||0; if(bi<0||bi>=visBlocks(sec).length) o.nav.block=0; if(!(o.nav.step>=0)) o.nav.step=0; } }
+      if(o.nav.view==="section"){ var sec=WB.sections[o.nav.sec]; if(!sec){o.nav={view:"home"};} else { if(!(o.nav.block>=0)) o.nav.block=0; if(!(o.nav.step>=0)) o.nav.step=0; } }
       return o;}}catch(e){} return fresh(); }
     var saveT;
     function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
@@ -353,7 +355,7 @@
       if(b.type==="pillars"){ WB.pillars.forEach(function(_,i){ ks.push(b.id+"."+i+".rating"); if(b.mode!=="review"){ks.push(b.id+"."+i+".strength");ks.push(b.id+"."+i+".gap");}else{ks.push(b.id+"."+i+".now");ks.push(b.id+"."+i+".goal");} }); }
       else if(b.type==="qa"||b.type==="fill"){ b.items.forEach(function(it){ ks.push(b.id+"."+it.id); }); }
       else if(b.type==="chips"){ ks.push(b.id); }
-      else if(b.type==="checklist"){ b.items.forEach(function(it){ ks.push(b.id+"."+it.id); }); }
+      else if(b.type==="checklist"){ b.items.filter(shown).forEach(function(it){ ks.push(b.id+"."+it.id); }); }
       else if(b.type==="note"){ ks.push(b.id); }
       else if(b.type==="builder"){ b.fields.forEach(function(f){ ks.push(b.id+"."+f.id); }); }
       else if(b.type==="table"){ tableRows(b).forEach(function(r){ b.columns.forEach(function(c){ if(c.type!=="readonly") ks.push(b.id+"."+r.id+"."+c.key); }); }); }
@@ -529,11 +531,11 @@
       commercial:{label:"Commercial Artist",sections:["production","distribution","live","social"],play:"a monthly live circuit, 3 to 4 Reels a week, 6 to 8 singles a year, and playlist pitching."},
       noncommercial:{label:"Non-Commercial Artist",sections:["rights","revenue","team","advanced","support"],play:"IPRS and PPL registration, a sync catalogue, a teaching roster, and grant applications."},
       creator:{label:"Creator-Artist",sections:["social","identity","distribution","revenue"],play:"content consistency, getting found in YouTube and Spotify search, a media kit, and real comments not just likes."},
-      mixed:{label:"Mixed",sections:["identity","distribution","social","revenue"],play:"identity and distribution first, then lean into whatever starts working."}
+      mixed:{label:"Mixed-path Artist",sections:["identity","distribution","social","revenue"],play:"identity and distribution first, then whatever starts working."}
     };
     function weakPillars(){ var r=[]; WB.pillars.forEach(function(nm,i){ var v=val("baseline."+i+".rating"); if(v) r.push({r:+v,nm:nm,sec:PILLAR_SECTION[i]}); }); r.sort(function(a,b){return a.r-b.r;}); return r.slice(0,2); }
     var FORYOU={};
-    function computeForYou(){ FORYOU={}; var a=val("archetype"); if(a&&ARCHETYPE_FOCUS[a]) ARCHETYPE_FOCUS[a].sections.forEach(function(s){FORYOU[s]=1;}); weakPillars().forEach(function(w){FORYOU[w.sec]=1;}); }
+    function computeForYou(){ FORYOU={}; var a=val("archetype"); if(a&&ARCHETYPE_FOCUS[a]) ARCHETYPE_FOCUS[a].sections.forEach(function(s){FORYOU[s]=1;}); weakPillars().forEach(function(w){FORYOU[w.sec]=1;}); var cf=val("craft"); if(cf==="dj"||cf==="djprod") ["identity","distribution","live"].forEach(function(s){FORYOU[s]=1;}); }
     function advancedUser(){ var r=val("ladder_now"); return !!r && (+r)>=4; }
     function firstName(){ var n=(val("you.name")||"").trim(); return n?n.split(" ")[0]:""; }
     function goalText(){ return val("baseline_top.goal1")||val("context_change.change12")||""; }
@@ -584,7 +586,7 @@
       var pureDJ=cr==="dj", anyDJ=cr==="dj"||cr==="djprod", djSec=!!(cr&&CRAFT_NUDGE[cr]&&CRAFT_NUDGE[cr][sec.id]);
       var rs=pureDJ?"":releaseStage(); if(rs&&RELEASE_NUDGE[rs]&&RELEASE_NUDGE[rs][sec.id]) add(rs==="burnt"?2:5,esc(RELEASE_NUDGE[rs][sec.id]));
       if(arch&&!(anyDJ&&djSec)&&SECTION_ARCH_NUDGE[arch]&&SECTION_ARCH_NUDGE[arch][sec.id]) add(3,'Because you\'re a <b>'+esc(ARCHETYPE_FOCUS[arch].label)+'</b>: '+esc(SECTION_ARCH_NUDGE[arch][sec.id]));
-      var bg=budgetLvl(); if(bg&&rs!=="burnt"&&BUDGET_NUDGE[bg]&&BUDGET_NUDGE[bg][sec.id]) add(4,esc(BUDGET_NUDGE[bg][sec.id]));
+      var bg=(pureDJ&&djSec)?"":budgetLvl(); if(bg&&rs!=="burnt"&&BUDGET_NUDGE[bg]&&BUDGET_NUDGE[bg][sec.id]) add(4,esc(BUDGET_NUDGE[bg][sec.id]));
       var gr=pureDJ?"":gearLvl(); if(gr&&GEAR_NUDGE[gr]&&GEAR_NUDGE[gr][sec.id]) add(4,esc(GEAR_NUDGE[gr][sec.id]));
       var inFocus=arch&&ARCHETYPE_FOCUS[arch]&&ARCHETYPE_FOCUS[arch].sections.indexOf(sec.id)>-1;
       if(beginner&&!inFocus&&!weakPillars().some(function(w){return w.sec===sec.id;})&&(sec.id==="revenue"||sec.id==="advanced"||sec.id==="team")) add(6,'You\'re early on the ladder, so skim this now and come back as you grow.');
@@ -604,12 +606,12 @@
     }
     function focusCardHTML(){
       var a=val("archetype"), rung=val("ladder_now"), weak=weakPillars(), nm=firstName(), goal=goalText();
-      var crf=craft(), djLine=(crf==="dj"||crf==="djprod")?'<div class="focus-line">You\'re a <b>'+(crf==="dj"?"DJ":"DJ who produces")+'</b>, so we\'ve switched on the DJ path: your set, your mixes, getting booked by promoters, and gig fees. Start with <b>Live &amp; networking</b>.</div>':"";
+      var crf=craft(), djLine=(crf==="dj"||crf==="djprod")?'<div class="focus-line">You\'re a <b>'+(crf==="dj"?"DJ":"DJ who produces")+'</b>, so we\'ve switched on the DJ path: your set, your mixes, getting booked by promoters, and gig fees. Your key sections are <b>Identity</b>, <b>Distribution</b> and <b>Live &amp; networking</b>.</div>':"";
       if(!a && !weak.length){
         return '<div class="focus"><div class="focus-k mono">Your focus</div>'+djLine+'<div class="focus-line">'+(nm?esc(nm)+', do':'Do')+' <b>Start here</b> and <b>Big picture</b> first: rate your 8 pillars and pick your archetype, and this page re-tunes to you.</div></div>';
       }
       var h='<div class="focus"><div class="focus-k mono">Made for you'+(nm?', '+esc(nm):'')+'</div>';
-      if(a&&ARCHETYPE_FOCUS[a]) h+='<div class="focus-line">You\'re a <b>'+esc(ARCHETYPE_FOCUS[a].label)+'</b>'+(rung?' on rung '+esc(rung):"")+'. Double down on '+esc(ARCHETYPE_FOCUS[a].play)+'</div>';
+      if(a&&ARCHETYPE_FOCUS[a]&&crf!=="dj") h+='<div class="focus-line">You\'re a <b>'+esc(ARCHETYPE_FOCUS[a].label)+'</b>'+(rung?' on rung '+esc(rung):"")+'. Double down on '+esc(ARCHETYPE_FOCUS[a].play)+'</div>';
       var act=actType(); if(act==="band"||act==="collective") h+='<div class="focus-line">You\'re a <b>'+(act==="band"?"band":"collective")+'</b>, so splits and shared decisions matter more. We\'ve flagged those in the sections that need them.</div>';
       h+=djLine;
       var rs=releaseStage(), bg=budgetLvl();
@@ -621,7 +623,7 @@
         '<div class="focus-chips">'+weak.map(function(w){var i=idxById(w.sec); return i>=0?'<button class="focus-chip" data-sec="'+i+'">'+esc(WB.sections[i].name)+' →</button>':"";}).join("")+'</div>';
       var ov=overall();
       if(ov.done>0 && ov.done<ov.total){
-        var teaser = (a&&ARCHETYPE_FOCUS[a]) ? esc(ARCHETYPE_FOCUS[a].play) : (weak.length?('fixing '+esc(weak[0].nm)+' first'):'what you told us');
+        var teaser = crf==="dj" ? 'your sets, your mixes and getting booked' : (a&&ARCHETYPE_FOCUS[a]) ? esc(ARCHETYPE_FOCUS[a].play.replace(/\.$/,"")) : (weak.length?('fixing '+esc(weak[0].nm)+' first'):'what you told us');
         h+='<div class="focus-teaser">Finish up and your 90-day plan opens already built around '+teaser+'.</div>';
       }
       return h+'</div>';
@@ -630,7 +632,7 @@
       var sec=WB.sections[i], p=secProgress(sec), pct=p.total?Math.round(p.done/p.total*100):0, done=p.total>0&&p.done===p.total;
       return '<button class="seccard'+(done?" done":"")+'" data-sec="'+i+'"><span class="num">'+(done?"✓":(i+1))+'</span>'+
         '<span class="body"><span class="nm">'+esc(sec.name)+(FORYOU[sec.id]?' <span class="foryou mono">for you</span>':"")+'</span><span class="tg">'+esc(sec.tag)+'</span>'+
-        '<span class="mini"><i style="width:'+pct+'%"></i></span><span class="cnt">'+(done?"done":p.done+' / '+p.total+' started')+'</span></span>'+
+        '<span class="mini"><i style="width:'+pct+'%"></i></span><span class="cnt">'+(p.total===0?"to read":done?"done":p.done+' / '+p.total+' started')+'</span></span>'+
         '<span class="arw">→</span></button>';
     }
     // beginner-first ordering, grouped; established artists see the natural order
@@ -694,8 +696,8 @@
       return order;
     }
     function nextIncomplete(fromIdx){
-      var order=orderedSecIdx(), pos=order.indexOf(fromIdx), i;
-      for(i=pos+1;i<order.length;i++){ var p=secProgress(WB.sections[order[i]]); if(p.done<p.total) return order[i]; }
+      // first unfinished section in the recommended order (for-you sections sort to the front, so don't only look after the current one)
+      var order=orderedSecIdx(), i;
       for(i=0;i<order.length;i++){ if(order[i]===fromIdx) continue; var q=secProgress(WB.sections[order[i]]); if(q.done<q.total) return order[i]; }
       return -1;
     }
@@ -738,7 +740,7 @@
         firstName: firstName(),
         goal: goalText(),
         weak1: w[0]?w[0].nm:"", weak2: w[1]?w[1].nm:"",
-        distributor: (bg==="none"||bg==="burnt") ? "RouteNote (free, you keep 85%)" : "DistroKid or Madverse",
+        distributor: (bg==="none"||releaseStage()==="burnt") ? "RouteNote (free, you keep 85%)" : "DistroKid or Madverse",
         archetype: (a&&ARCHETYPE_FOCUS[a])?ARCHETYPE_FOCUS[a].label:"",
         play: (a&&ARCHETYPE_FOCUS[a])?ARCHETYPE_FOCUS[a].play:""
       };
@@ -763,8 +765,8 @@
       var h='<div class="subhead"><span class="eyebrow mono">'+esc(sec.name)+'</span><span class="of mono">'+(idx+1)+' / '+totalSteps+'</span></div>';
       var isCover=(bi===0 && st===0);
       if(!isCover && totalSteps>=6 && (idx+1)===Math.ceil(totalSteps/2)) h+='<div class="midnudge mono">Halfway through '+esc(sec.name)+'.</div>';
-      if(isCover){ h+='<div class="sec-intro"><h1>'+esc(sec.name)+'</h1><p>'+esc(sec.plain)+'</p></div>';
-        if(sec.lesson) h+=lessonHTML(sec.lesson);
+      if(isCover){ var djL=val("craft")==="dj"; h+='<div class="sec-intro"><h1>'+esc(sec.name)+'</h1><p>'+esc(djL&&sec.plainDJ?sec.plainDJ:sec.plain)+'</p></div>';
+        var lsn=(djL&&sec.lessonDJ)?sec.lessonDJ:sec.lesson; if(lsn) h+=lessonHTML(lsn);
         h+= (sec.id==="plan"?planCard():sectionBanner(sec)); }
       else { h+='<div class="block">'+renderBlock(blk, (bi===0?st-1:st))+'</div>'; }
       var sectionEnd = (bi===vb.length-1) && (st===sc-1);
@@ -908,7 +910,9 @@
         else if(b.type==="chips"){ var v=val(b.id); if(v){ var lbl=function(x){var o=b.options.filter(function(op){return op.v===x;})[0];return o?o.label:x;}; items+=exq(b.title, Array.isArray(v)?v.map(lbl).join(", "):lbl(v)); } }
         else if(b.type==="note"){ var v=val(b.id); if(v) items+=exq("Notes",v); }
         else if(b.type==="builder"){ if(b.fields.some(function(f){return val(b.id+"."+f.id);})) items+=exq(b.title||"Document", buildDoc(b)); }
-        else if(b.type==="checklist"){ var done=b.items.filter(function(it){return shown(it)&&val(b.id+"."+it.id);}); if(done.length) items+=exq(b.title||"Checklist", done.map(function(it){return "\u2713 "+it.text;}).join("\n")); }
+        else if(b.type==="checklist"){ var visIt=b.items.filter(shown), done=visIt.filter(function(it){return val(b.id+"."+it.id);});
+          if(sec.id==="plan"){ if(visIt.length) items+=exq(b.title||"Checklist", visIt.map(function(it){return (val(b.id+"."+it.id)?"\u2713 ":"\u2610 ")+interp(it.text);}).join("\n")); }
+          else if(done.length) items+=exq(b.title||"Checklist", done.map(function(it){return "\u2713 "+interp(it.text);}).join("\n")); }
         else if(b.type==="table"){ tableRows(b).forEach(function(r){ var parts=[]; b.columns.forEach(function(c){ if(c.type==="readonly")return; var v=val(b.id+"."+r.id+"."+c.key); if(v) parts.push(c.label+": "+(v===true?"✓":v)); }); if(parts.length){ var lbl=r._n?(b.title+" #"+r._n):(r.cells[(b.columns[0]||{}).key]||b.title); items+=exq(lbl, parts.join(" · ")); } }); }
         if(items) out+=items;
       });
