@@ -11,6 +11,10 @@
       var hash = window.location.hash || "";
       var search = window.location.search || "";
 
+      // A pre-filled Roadmap link whose "#" got encoded as %23 by a mail or chat app
+      var enc = window.location.pathname.match(/^\/roadmap\/?(?:index\.html)?%23(.*)$/i);
+      if (enc) { window.location.replace(base + "/roadmap/#" + decodeURIComponent(enc[1])); return; }
+
       // Path-based smart redirects
       var routes = {
         "/playbook":         base + "/playbook/" + hash,

@@ -294,7 +294,7 @@
     <button class="btn primary" id="nextBtn" type="button">Next</button>
   </nav>
 
-  <script src="content.js?v=20261209"></script>
+  <script src="content.js?v=20261209b"></script>
   <script>
   (function(){
     "use strict";
@@ -304,23 +304,41 @@
     // Pre-filled link: /roadmap/#craft=djprod&artist_city=delhi&name=Asha fills Start-here
     // answers that are still blank. Only known single-choice chips with a listed option are
     // accepted (plus a short name); existing answers are never overwritten.
+    // Pre-filled link: /roadmap/#craft=djprod&artist_city=delhi&name=Asha (or the same as ?query)
+    // fills Start-here answers that are still blank. Only known single-choice chips with a listed
+    // option are accepted (plus a short name). If this browser already holds someone else's
+    // workbook, we ask before replacing it instead of mixing two people's answers.
+    var PENDING=null;
     (function prefill(){
-      var h=location.hash.replace(/^#/,""); if(!h) return;
-      try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
-      if(h.indexOf("=")<0) return;
-      var p; try{ p=new URLSearchParams(h); }catch(e){ return; }
-      var start=WB.sections.filter(function(s){return s.id==="start";})[0]; if(!start) return;
-      var changed=false, filled=[];
+      var raw=location.hash.replace(/^#/,""), fromQ=false;
+      if(!raw && /(^|[?&])(craft|name|artist_city)=/.test(location.search)){ raw=location.search.replace(/^\?/,""); fromQ=true; }
+      if(!raw) return;
+      function strip(){ try{ history.replaceState(null,"",location.pathname+(fromQ?"":location.search)); }catch(e){} }
+      raw=raw.replace(/&amp;/gi,"&").replace(/[\s.,;:!?)\]}>'"]+$/,"");
+      if(raw.indexOf("=")<0){ strip(); return; }
+      var p; try{ p=new URLSearchParams(raw); }catch(e){ strip(); return; }
+      var start=WB.sections.filter(function(s){return s.id==="start";})[0]; if(!start){ strip(); return; }
+      var inc={};
       start.blocks.forEach(function(b){
         if(b.type!=="chips"||!b.single) return;
         var v=(p.get(b.id)||"").toLowerCase(), opt=b.options.filter(function(o){return String(o.v).toLowerCase()===v;})[0];
-        if(v&&S.ans[b.id]===undefined&&opt){ S.ans[b.id]=opt.v; filled.push(b); changed=true; }
+        if(v&&opt) inc[b.id]=opt.v;
       });
-      filled.forEach(function(b){ if(b.showIf&&!oneCond(b.showIf)) delete S.ans[b.id]; });
       var nm=Array.from((p.get("name")||"").trim()).slice(0,40).join(""); if(nm.indexOf("\uFFFD")>-1) nm="";
-      if(nm&&!S.ans["you.name"]){ S.ans["you.name"]=nm; changed=true; }
-      if(changed){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+      if(nm) inc["you.name"]=nm;
+      if(!Object.keys(inc).length){ strip(); return; }
+      var oldNm=String(S.ans["you.name"]||"").trim().toLowerCase(), newNm=String(inc["you.name"]||"").toLowerCase();
+      if((oldNm&&newNm&&oldNm!==newNm)||(S.ans.craft&&inc.craft&&S.ans.craft!==inc.craft)){
+        PENDING={inc:inc,strip:strip,old:S.ans["you.name"]||""}; S.nav={view:"home"}; return;
+      }
+      strip(); applyPrefill(inc);
     })();
+    function applyPrefill(inc){
+      var start=WB.sections.filter(function(s){return s.id==="start";})[0], filled={};
+      Object.keys(inc).forEach(function(k){ if(S.ans[k]===undefined){ S.ans[k]=inc[k]; filled[k]=1; } });
+      if(start) start.blocks.forEach(function(b){ if(filled[b.id]&&b.showIf&&!oneCond(b.showIf)) delete S.ans[b.id]; });
+      try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+    }
     (function touchStreak(){
       var today=new Date().toISOString().slice(0,10);
       var days = S.lastVisit ? Math.round((new Date(today+"T00:00:00")-new Date(S.lastVisit+"T00:00:00"))/86400000) : null;
@@ -455,7 +473,7 @@
            (e.lead?'<div class="lesson-ex-lead">'+esl(e.lead)+'</div>':"")+
            (e.rows&&e.rows.length?'<div class="lesson-ex-rows">'+e.rows.map(function(r){return '<div class="lesson-ex-row"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>';}).join("")+'</div>':"")+
            (e.take?'<div class="lesson-ex-take">'+esl(e.take)+'</div>':"")+
-           ((e.altSmall&&budgetLvl()==="small")?'<div class="lesson-ex-alt"><b>IF YOU HAVE A SMALL BUDGET</b>'+esl(e.altSmall)+'</div>':(e.alt?'<div class="lesson-ex-alt"><b>IF YOU HAVE ₹0</b>'+esl(e.alt)+'</div>':""))+
+           ((e.altSmall&&budgetLvl()==="small")?'<div class="lesson-ex-alt"><b>IF YOU HAVE A SMALL BUDGET</b>'+esl(e.altSmall)+'</div>':((e.alt&&budgetLvl()!=="real")?'<div class="lesson-ex-alt"><b>IF YOU HAVE ₹0</b>'+esl(e.alt)+'</div>':""))+
            (e.src?'<div class="lesson-ex-src">'+esl(e.src)+'</div>':"")+'</div>';
       }
       return '<div class="lesson"><div class="lesson-k mono">The idea</div>'+
@@ -479,6 +497,16 @@
       support:["music grants for independent artists india","how to apply for arts grants musician","how to join a music collective"],
       resources:["best free tools for independent musicians"]
     };
+    var WATCH_TOPICS_DJ={
+      identity:["dj branding tips","how to find your sound as a dj"],
+      production:["how to organise a dj library rekordbox","how to record a dj mix","dj transitions tutorial"],
+      distribution:["mixcloud for djs explained","how to make a dj press kit"],
+      rights:["dj mix copyright youtube explained","mixcloud vs soundcloud for dj mixes"],
+      live:["how to get booked as a dj","how to play a warm up dj set","hybrid dj set with live instruments"],
+      social:["how djs grow on instagram","filming dj sets for social media"],
+      revenue:["how djs make money","how to price dj gigs"]
+    };
+    var READ_DJ={ production:[{label:"Venues and nights in India",href:"/venues/"}], distribution:[{label:"EPK / one-sheet template",href:"/toolkit/one-sheet-example/"}], rights:[{label:"Guides & templates on our site",href:"/toolkit/"}] };
     function ytSearch(q){ return "https://www.youtube.com/results?search_query="+encodeURIComponent(q); }
     function deepenHTML(sec){
       var d=sec.deepen||{};
@@ -488,9 +516,10 @@
         reads.push({label:"Venues in "+cap(c)+" (booking-ready list)",href:"/venues/"+c+"/"});
         reads.push({label:"The "+cap(c)+" scene guide",href:"/guides/independent-music-scene-"+c+"/"});
       }
-      (d.read||[]).forEach(function(r){ reads.push(r); });
+      var cfd=val("craft"), isDJ=cfd==="dj"||cfd==="djprod";
+      ((cfd==="dj"&&READ_DJ[sec.id])||d.read||[]).forEach(function(r){ reads.push(r); });
       if(!reads.length) reads.push({label:"Guides & templates on our site",href:"/toolkit/"});
-      var topics=WATCH_TOPICS[sec.id]||[];
+      var topics=(isDJ&&WATCH_TOPICS_DJ[sec.id])||WATCH_TOPICS[sec.id]||[];
       var body="";
       body+='<div class="fg-h">Read</div><div class="fg-list">'+reads.map(function(r){
         return '<a class="feedcard" href="'+esc(r.href)+'"'+(/^https?:/.test(r.href)?' target="_blank" rel="noopener"':"")+'><div class="fc-t">'+esc(r.label)+'</div></a>'; }).join("")+'</div>';
@@ -535,6 +564,7 @@
     };
     function weakPillars(){ var r=[]; WB.pillars.forEach(function(nm,i){ var v=val("baseline."+i+".rating"); if(v) r.push({r:+v,nm:nm,sec:PILLAR_SECTION[i]}); }); r.sort(function(a,b){return a.r-b.r;}); return r.slice(0,2); }
     var FORYOU={};
+    function secRank(id){ return id==="start"?3:id==="context"?2:(FORYOU[id]?1:0); }
     function computeForYou(){ FORYOU={}; var a=val("archetype"); if(a&&ARCHETYPE_FOCUS[a]) ARCHETYPE_FOCUS[a].sections.forEach(function(s){FORYOU[s]=1;}); weakPillars().forEach(function(w){FORYOU[w.sec]=1;}); var cf=val("craft"); if(cf==="dj"||cf==="djprod") ["identity","distribution","live"].forEach(function(s){FORYOU[s]=1;}); }
     function advancedUser(){ var r=val("ladder_now"); return !!r && (+r)>=4; }
     function firstName(){ var n=(val("you.name")||"").trim(); return n?n.split(" ")[0]:""; }
@@ -568,7 +598,7 @@
     };
     var BUDGET_NUDGE={
       none:{ distribution:"No promo budget? Everything here is free: Reels, DMs, curator pitches, a mailing list. Skip ads entirely for now.", social:"With no budget, organic is your whole game. Consistency and community beat any ad you can't afford.", revenue:"Let your first income fund the next release. Don't spend money you don't have.", support:"With no budget, grants and free open calls are your funding. Apply to a few this month." },
-      small:{ distribution:"Put your small budget behind one song only, and only after it shows organic traction.", social:"Spend small, on boosting the post that's already working, never a cold one.", revenue:"A few thousand rupees goes furthest on one good mix or master, not on ads. Spend on the song, not on reach.", spend:"With a small budget, put it behind the one song already getting saved for free, and stop the moment the cost per save climbs." },
+      small:{ distribution:"Spend your small budget on the release itself, a proper cover or a short teaser, and only put money behind a song once people are already saving it for free.", social:"Spend small, on boosting the post that's already working, never a cold one.", revenue:"A few thousand rupees goes furthest on one thing that earns: a good mix, or travel to one real live opportunity. Not ads.", spend:"With a small budget, put it behind the one song already getting saved for free, and stop the moment the cost per save climbs." },
       real:{ distribution:"You can test paid ads: spend on your strongest track, watch cost per save, and never scale a loser.", revenue:"Track return on every rupee. A budget only helps if you measure what it brings back." }
     };
     var GEAR_NUDGE={
@@ -653,12 +683,15 @@
       h+='<div class="ovr"><div><div class="big">'+o.pct+'%</div><div class="lbl">'+o.done+' of '+o.total+' started</div></div>'+
          '<div class="track"><i style="width:'+o.pct+'%"></i></div></div>';
       if(started && (S.streak||0)>=2) h+='<div class="streak mono">Day '+S.streak+' in a row. Keep it going.</div>';
+      if(PENDING){ var pn=PENDING.inc["you.name"]||"someone new";
+        h+='<div class="focus"><div class="focus-k mono">New workbook link</div><div class="focus-line">This link sets up a workbook for <b>'+esc(pn)+'</b>, but this browser already has one in progress'+(PENDING.old?' for <b>'+esc(PENDING.old)+'</b>':'')+'.</div>'+
+           '<div class="focus-chips"><button class="focus-chip" id="pfFresh" type="button">Start fresh for '+esc(pn)+'</button><button class="focus-chip" id="pfKeep" type="button">Keep the current one</button></div></div>'; }
       h+=focusCardHTML();
       if(advancedUser()) h+='<div class="focus"><div class="focus-k mono">You may be past self-serve</div><div class="focus-line">You\'re on rung '+esc(rung)+', so a lot of this is review. If your gaps are the strategic ones, positioning, rights, revenue, sync, artists at your level usually get more from a hands-on plan than a workbook. <a href="/tiers/" target="_blank" rel="noopener" style="color:var(--pinkd);font-weight:700">See Advisory and Development →</a></div></div>';
 
       // groups + start-here button
       var groups = beginner ? BEGINNER_GROUPS : [{label:"THE SECTIONS", ids:WB.sections.map(function(s){return s.id;})}];
-      var order=[]; groups.forEach(function(g){ g.ids.slice().sort(function(a,b){return (FORYOU[b]?1:0)-(FORYOU[a]?1:0);}).forEach(function(id){ order.push(id); }); });
+      var order=[]; groups.forEach(function(g){ g.ids.slice().sort(function(a,b){return secRank(b)-secRank(a);}).forEach(function(id){ order.push(id); }); });
       var firstInc=-1;
       for(var oi=0;oi<order.length;oi++){ var ix=idxById(order[oi]); if(ix<0) continue; var pp=secProgress(WB.sections[ix]); if(pp.done<pp.total){ firstInc=ix; break; } }
       if(firstInc>=0){
@@ -668,11 +701,11 @@
         h+='<button class="btn primary wide" style="margin:12px 0 4px" id="exportBtn2" type="button">You did it · see your workbook →</button>';
       }
       h+='<div class="hint">'+(beginner
-          ? "This order is tuned for artists near the start. Set your level on the Credibility Ladder (in Identity) and it re-tunes."
+          ? (rung ? "You're on rung "+rung+", so this order puts the basics first. Move up the Credibility Ladder (in Identity) and it opens up." : "This order is tuned for artists near the start. Set your level on the Credibility Ladder (in Identity) and it re-tunes.")
           : "You're set to rung "+rung+", so everything's in play. Work top to bottom or jump around.")+'</div>';
 
       groups.forEach(function(g){
-        var ids=g.ids.filter(function(id){return idxById(id)>=0;}).sort(function(a,b){return (FORYOU[b]?1:0)-(FORYOU[a]?1:0);});
+        var ids=g.ids.filter(function(id){return idxById(id)>=0;}).sort(function(a,b){return secRank(b)-secRank(a);});
         if(!ids.length) return;
         h+='<div class="sec-h">'+esc(g.label)+'</div>';
         ids.forEach(function(id){ h+=secCard(idxById(id)); });
@@ -692,12 +725,12 @@
       var rung=val("ladder_now"), beginner=!rung||rung==="1"||rung==="2";
       var groups = beginner ? BEGINNER_GROUPS : [{ids:WB.sections.map(function(s){return s.id;})}];
       computeForYou();
-      var order=[]; groups.forEach(function(g){ g.ids.slice().sort(function(a,b){return (FORYOU[b]?1:0)-(FORYOU[a]?1:0);}).forEach(function(id){ var ix=idxById(id); if(ix>=0) order.push(ix); }); });
+      var order=[]; groups.forEach(function(g){ g.ids.slice().sort(function(a,b){return secRank(b)-secRank(a);}).forEach(function(id){ var ix=idxById(id); if(ix>=0) order.push(ix); }); });
       return order;
     }
     function nextIncomplete(fromIdx){
-      // first unfinished section in the recommended order (for-you sections sort to the front, so don't only look after the current one)
-      var order=orderedSecIdx(), i;
+      var order=orderedSecIdx(), pos=order.indexOf(fromIdx), i;
+      for(i=pos+1;i<order.length;i++){ var p=secProgress(WB.sections[order[i]]); if(p.done<p.total) return order[i]; }
       for(i=0;i<order.length;i++){ if(order[i]===fromIdx) continue; var q=secProgress(WB.sections[order[i]]); if(q.done<q.total) return order[i]; }
       return -1;
     }
@@ -925,6 +958,8 @@
     stage.addEventListener("click",function(e){
       var el;
       if((el=e.target.closest("[data-sec]"))){ S.nav={view:"section",sec:+el.dataset.sec,block:0}; save(); render(); return; }
+      if(e.target.closest("#pfFresh")&&PENDING){ var inc=PENDING.inc; PENDING.strip(); PENDING=null; S=fresh(); applyPrefill(inc); render(); return; }
+      if(e.target.closest("#pfKeep")&&PENDING){ PENDING.strip(); PENDING=null; render(); return; }
       if(e.target.closest("#exportBtn")||e.target.closest("#exportBtn2")){ S.nav={view:"export"}; save(); render(); return; }
       if(e.target.closest("#homeBtn")){ S.nav={view:"home"}; save(); render(); return; }
       if(e.target.closest("#printBtn")){ window.print(); return; }
