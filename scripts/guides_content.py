@@ -151,7 +151,9 @@ GUIDES = [
  "faq":[
    ("How do I pitch Spotify editorial playlists in India?","Use the pitch tool in Spotify for Artists on an unreleased track, at least seven days before release. Describe the genre, mood and story clearly. It also helps your algorithmic playlists even if editorial passes."),
    ("Should I pay for Spotify playlist placement?","No. Paid-placement and guaranteed-stream playlists use bots that Spotify detects and penalises. It risks your track and never builds real fans."),
-   ("How do I find genuine Spotify curators in India?","Use a vetted, filterable database rather than spraying DMs. Our reviewer database lists real curators, including ones focused on South Asian music, with cost and genre filters.")]
+   ("How do I find genuine Spotify curators in India?","Use a vetted, filterable database rather than spraying DMs. Our reviewer database lists real curators, including ones focused on South Asian music, with cost and genre filters."),
+   ('Is there a playlist pitching email template I can use?','Keep it to three lines: genre and mood in one sentence, a direct Spotify link (not a bio paragraph), and why the track fits that specific playlist. Skip the life story, skip attachments, and never ask a curator to generically "check out" your profile.'),
+   ('Do indie folk, acoustic or indie pop curators take submissions differently?','No, the pitch format stays the same, genre only changes which curators you target. Filter the <a href="/reviewers/">reviewer database</a> by genre first, then pitch each one individually instead of mass-emailing the same note to every curator on the list.')]
 },
 {
  "slug":"how-much-indian-artists-earn-spotify","cat":"Money","hero":"desert-chair",
@@ -289,9 +291,9 @@ GUIDES = [
 },
 {
  "slug":"independent-music-scene-bengaluru","cat":"Scene · Bengaluru","hero":"wall","cta_h":"Building something in Bengaluru?",
- "title":"The independent music scene in Bengaluru: venues, gigs and artists",
- "desc":"A guide to Bengaluru's independent music scene: the live venues and listening rooms, where to find gigs, the rising artists, and how to get heard.",
- "lead":"Bengaluru has arguably the most genre-diverse independent scene in India. Here is how to find it and plug in.",
+ "title":"The indie music scene in Bangalore (Bengaluru): venues, gigs and artists",
+ "desc":"A guide to Bangalore's indie and independent music scene: the live venues and listening rooms, where to find gigs, the rising artists, and how to get heard.",
+ "lead":"Bengaluru (Bangalore) has arguably the most genre-diverse indie scene in India. Here is how to find it and plug in.",
  "tldr":"Bengaluru's independent scene is deep in indie, electronic, metal and experimental music, built on a strong circuit of listening rooms and clubs. Get on our <a href=\"/venues/bengaluru/\">Bengaluru venues list</a>, track gigs through the <a href=\"/live/\">festivals and tours calendar</a>, and reach the <a href=\"/reviewers/\">curators and blogs</a> that cover the city to get heard.",
  "sections":[
    {"h2":"Where the gigs happen","body":[

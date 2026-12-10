@@ -509,6 +509,26 @@ def build():
             f'This list is rebuilt daily, so check back, or try the <a href="/playlists/" style="color:var(--pink-text);font-weight:700">full playlist list</a>.</div>'
         )
         with_contact = sum(1 for p in lang_playlists if p.get("contact"))
+        # "Playlist name ideas" answer: real playlists already named for this
+        # language, plus name patterns borrowed from the best-followed ones
+        # (e.g. "Heartbreak Hindi", "Malayalam Indie Hits 2026").
+        taken = []
+        for p in lang_playlists:
+            n = re.sub(r"\s+", " ", (p.get("name") or "")).strip()
+            if lang.lower() in n.lower() and len(n) <= 60 and n.lower() not in {t.lower() for t in taken}:
+                taken.append(n)
+        year = __import__("datetime").date.today().year
+        ideas = [f"{lang} Indie Hits {year}", f"New {lang} Indie Every Week", f"Heartbreak {lang}",
+                 f"{lang} Late Night Drive", f"{lang} Love Songs, Unplugged", f"Underrated {lang} Indie",
+                 f"{lang} Lo-fi &amp; Chill", f"{lang} Road Trip"]
+        name_ideas = (
+            f"\n    <h3>Need {esc(lang)} playlist name ideas?</h3>\n"
+            f"    <p>Names that pair the language with a mood, genre or moment get found more than clever ones. A few that follow the pattern of the best-followed playlists we track: "
+            + ", ".join(f"<em>{i}</em>" for i in ideas) + ".</p>"
+        )
+        if taken:
+            name_ideas += ("\n    <p>Already in use on this list: " + ", ".join(f"<em>{esc(t)}</em>" for t in taken[:5])
+                           + ". Search Spotify for your name before you publish, so yours doesn't get lost behind a bigger one.</p>")
 
         page_ld = (
             '<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"'
@@ -522,7 +542,7 @@ def build():
         )
 
         if lang_playlists:
-            title = f"{lang} Indie Spotify Playlists: {len(lang_playlists)} Real Curators to Pitch"
+            title = f"{lang} Indie Spotify Playlists: {len(lang_playlists)} Curators to Pitch + Name Ideas"
             meta_desc = f"{len(lang_playlists)} independently run {lang} indie Spotify playlists with 1,000+ followers, curator names and contact info where available. Updated daily, free to browse."
             lead = f"{len(lang_playlists)} independently run {esc(lang)} playlists with 1,000+ followers, sorted by followers. {with_contact} have a contact we could find directly in the playlist's own description."
         else:
@@ -546,7 +566,7 @@ def build():
   </div>
 
   <div class="pfaq" style="margin-top:40px">
-    <h2 class="psec-title" style="margin-top:0">About this list</h2>
+    <h2 class="psec-title" style="margin-top:0">About this list</h2>{name_ideas}
     <h3>How do I get my {esc(lang)} song added to one of these playlists?</h3>
     <p>Check the playlist's description or the curator's Spotify profile for a contact, and pitch directly. Most independent curators respond to a short, genuine message more than a form submission.</p>
     <h3>Are these official Spotify playlists?</h3>
