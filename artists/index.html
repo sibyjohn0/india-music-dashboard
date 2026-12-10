@@ -58,11 +58,22 @@ footer{display:flex;flex-direction:column;gap:12px;padding:26px 32px;border-top:
 .artist-chart{margin:28px 0 10px}
 .city-card{scroll-margin-top:62px;border:2px solid #241B2E;border-radius:12px;background:#fff;box-shadow:4px 4px 0 #241B2E;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:10px}
 .artist-flat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:4px 0 10px;align-items:start}
-.spotlight-section{margin:20px 0 28px}
-.spotlight-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#FF4D8D}
-.spotlight-sub{font-size:13px;color:#574C63;margin:4px 0 14px}
-.spotlight-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;align-items:start}
-.spotlight-card{scroll-margin-top:62px;border:2px solid #241B2E;border-radius:12px;background:#fff;box-shadow:4px 4px 0 #FF4D8D;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:10px}
+.spotlight-section{position:relative;margin:22px 0 34px;padding:24px 22px 26px;border:2px solid #241B2E;border-radius:18px;background:#241B2E;box-shadow:6px 6px 0 #FF4D8D;counter-reset:fresh}
+.spotlight-section::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,#FF4D8D,#FFD23F,#1FCF9E,#7C3AED)}
+.spotlight-eyebrow{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#FFD23F}
+.spotlight-title{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(21px,3vw,28px);font-weight:800;letter-spacing:-.5px;line-height:1.15;color:#fff!important;margin:6px 0 0}
+.spotlight-sub{font-size:14px;color:#d9d2e6!important;margin:6px 0 18px}
+.spotlight-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;align-items:start}
+.spotlight-card{position:relative;counter-increment:fresh;scroll-margin-top:62px;border:2px solid #241B2E;border-radius:12px;background:#fff;box-shadow:4px 4px 0 #FFD23F;overflow:visible;padding:16px;display:flex;flex-direction:column;gap:10px}
+.spotlight-card::before{content:counter(fresh,decimal-leading-zero);position:absolute;top:-12px;left:-10px;z-index:2;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#241B2E;background:#FFD23F;border:2px solid #241B2E;border-radius:999px;padding:2px 9px;box-shadow:2px 2px 0 #241B2E}
+.spotlight-card:first-child::after{content:"Newest";position:absolute;top:-12px;right:-8px;z-index:2;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#241B2E;background:#FF4D8D;border:2px solid #241B2E;border-radius:999px;padding:3px 9px;box-shadow:2px 2px 0 #241B2E;transform:rotate(4deg)}
+.spotlight-card .chart-preview{border-radius:10px}
+.spotlight-section.is-empty{display:none}
+@media(min-width:1180px){.spotlight-grid{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:601px) and (max-width:1179px){.spotlight-grid{grid-template-columns:repeat(2,1fr)}}
+.swipe-hint{display:none;color:#FFD23F;font-weight:700}
+.all-title{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(19px,2.6vw,24px);font-weight:800;letter-spacing:-.4px;color:#241B2E;margin:0 0 14px}
+@media(max-width:600px){.spotlight-section{padding:22px 14px 24px}.spotlight-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 12px 10px;margin:0 -14px;scrollbar-width:none}.spotlight-grid::-webkit-scrollbar{display:none}.spotlight-card{scroll-snap-align:center}.swipe-hint{display:inline}}
 
 @media(max-width:600px){.artist-flat-grid{grid-template-columns:1fr}}
 .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
@@ -123,8 +134,9 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
       <div class="filter-row"><span class="filter-label">Genre</span><div class="filter-pills"><button type="button" class="filter-pill is-active" data-genre="">All</button><button type="button" class="filter-pill" data-genre="indie-pop">Indie-pop <span class="pill-count">23</span></button><button type="button" class="filter-pill" data-genre="hip-hop">Hip-hop <span class="pill-count">11</span></button><button type="button" class="filter-pill" data-genre="pop">Pop <span class="pill-count">5</span></button><button type="button" class="filter-pill" data-genre="classical-fusion">Classical/Fusion <span class="pill-count">6</span></button><button type="button" class="filter-pill" data-genre="electronic">Electronic <span class="pill-count">4</span></button><button type="button" class="filter-pill" data-genre="indie">Indie <span class="pill-count">2</span></button><button type="button" class="filter-pill" data-genre="r-b-soul">R&B / Soul <span class="pill-count">2</span></button><button type="button" class="filter-pill" data-genre="alt-rock">Alt rock <span class="pill-count">4</span></button><button type="button" class="filter-pill" data-genre="drum-bass">Drum & Bass <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="electropop">Electropop <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="folk">Folk <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="hindi-fusion">Hindi Fusion <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="indie-rock">Indie rock <span class="pill-count">2</span></button><button type="button" class="filter-pill" data-genre="pop-rock">Pop/Rock <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="psychedelic-rock">Psychedelic rock <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="rap">Rap <span class="pill-count">1</span></button><button type="button" class="filter-pill" data-genre="metal">Metal <span class="pill-count">1</span></button></div></div>
     </div>
       <div class="spotlight-section">
-    <div class="spotlight-eyebrow">Recently featured</div>
-    <p class="spotlight-sub">New artists we've added, updated as submissions come in.</p>
+    <div class="spotlight-eyebrow">Fresh 10 &middot; Just added</div>
+    <h2 class="spotlight-title">The 10 newest artists on the page</h2>
+    <p class="spotlight-sub">Our latest features, newest first. This list moves every time we add someone.<span class="swipe-hint"> Swipe to see all 10&nbsp;&rarr;</span></p>
     <div class="spotlight-grid">
         <article class="city-card spotlight-card" id="retardesh" data-city="across-india" data-genre="pop">
             <h3 class="chart-name">retardesh</h3>
@@ -163,19 +175,14 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
           <a href="https://www.youtube.com/isaackoshymusic" target="_blank" rel="noopener">YouTube</a>
           <a href="https://instagram.com/koshyisaac" target="_blank" rel="noopener">Instagram</a></div>
           </article>
-    </div>
-  </div>
-
-<div class="artist-chart">
-      <div class="artist-flat-grid">
-<article class="city-card" id="rajan" data-city="gurgaon" data-genre="indie-pop">
+<article class="city-card spotlight-card" id="rajan" data-city="gurgaon" data-genre="indie-pop">
             <h3 class="chart-name">Rajan</h3>
             <div class="tag-row"><span class="city-tag">Gurgaon</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Hii...my name is Rishabh,singer, songwriter and music producer based in Delhi</p>
             <div class="chart-preview" data-embed="https://open.spotify.com/embed/artist/5SzJLZqg31cdcgB2K4oK0c?utm_source=generator" data-title="Rajan on Spotify"><img src="https://i.scdn.co/image/ab6761610000e5eb35dd710c4d1c0d1ecc75c68f" alt="" loading="lazy"><button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/5SzJLZqg31cdcgB2K4oK0c" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@MytuneOriginals9858" target="_blank" rel="noopener">YouTube</a></div>
-          </article><article class="city-card" id="sukriti-bhardwaj" data-city="mumbai" data-genre="indie-pop">
+          </article><article class="city-card spotlight-card" id="sukriti-bhardwaj" data-city="mumbai" data-genre="indie-pop">
             <h3 class="chart-name">Sukriti Bhardwaj</h3>
             <div class="tag-row"><span class="city-tag">Mumbai</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Sukriti Bhardwaj is a Mumbai-based singer-songwriter, composer and lyricist whose music blends contemporary pop with Indian musical influences. Trained in Hi...</p>
@@ -183,7 +190,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/53VrKrsOzSZwqZ1ORMEyYh" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@sukritibhardwajmusic" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/sukritibhardwajmusic/" target="_blank" rel="noopener">Instagram</a></div>
-          </article><article class="city-card" id="r-n-d-p" data-city="across-india" data-genre="hip-hop">
+          </article><article class="city-card spotlight-card" id="r-n-d-p" data-city="across-india" data-genre="hip-hop">
             <h3 class="chart-name">R.N.D.P.</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Hip-hop</span></div>
             <p class="chart-note">Independent artist, newly featured.</p>
@@ -191,7 +198,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/5C43XcCjQ1vzVv9Lc42hqj" target="_blank" rel="noopener">Spotify</a>
           <a href="https://youtube.com/@r.n.d.p?si=bXbFPPShWNRWq9Ds" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/the.rndp?avpt=MWRuazF1MHgybjBh" target="_blank" rel="noopener">Instagram</a></div>
-          </article><article class="city-card" id="iktara" data-city="across-india" data-genre="indie-pop">
+          </article><article class="city-card spotlight-card" id="iktara" data-city="across-india" data-genre="indie-pop">
             <h3 class="chart-name">Iktara</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">I&#x27;m Iktara, an independent singer-songwriter, composer and lyricist creating hindi music that blends the atmospheric texture of shoegaze with melodic energy ...</p>
@@ -199,7 +206,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/33QUZADnFcY4crNqFptVLs" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@Iktara04109" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/be.iktara" target="_blank" rel="noopener">Instagram</a></div>
-          </article><article class="city-card" id="ahaannveer" data-city="across-india" data-genre="indie-pop">
+          </article><article class="city-card spotlight-card" id="ahaannveer" data-city="across-india" data-genre="indie-pop">
             <h3 class="chart-name">ahaannveer</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie-pop</span></div>
             <p class="chart-note">Independent Hindi indie-pop artist.</p>
@@ -207,7 +214,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/2ru8W2NIpB3t3pSPdaLB4c" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@AHAANNVEERM-w3u" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/ahaannveer/" target="_blank" rel="noopener">Instagram</a></div>
-          </article><article class="city-card" id="somak-sinha" data-city="across-india" data-genre="classical-fusion">
+          </article><article class="city-card spotlight-card" id="somak-sinha" data-city="across-india" data-genre="classical-fusion">
             <h3 class="chart-name">Somak Sinha</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Classical/Fusion</span></div>
             <p class="chart-note">Award-winning Indian composer, filmmaker and producer blending classical, folk, rock and cinematic sounds rooted in India&#x27;s cultural heritage.</p>
@@ -215,7 +222,14 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
             <div class="artist-links"><a class="sp" href="https://open.spotify.com/artist/1SqZ0UxD41RE3FnqH2DmXR" target="_blank" rel="noopener">Spotify</a>
           <a href="https://www.youtube.com/@somaksinhalive" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/somaksinhalive/" target="_blank" rel="noopener">Instagram</a></div>
-          </article><article class="city-card" id="ayush" data-city="across-india" data-genre="indie-rock">
+          </article>
+    </div>
+  </div>
+
+<div class="artist-chart">
+      <h2 class="all-title">All featured artists</h2>
+      <div class="artist-flat-grid">
+<article class="city-card" id="ayush" data-city="across-india" data-genre="indie-rock">
             <h3 class="chart-name">Ayush</h3>
             <div class="tag-row"><span class="city-tag">Across India</span><span class="artist-tag">Indie rock</span></div>
             <p class="chart-note">Independent singer-songwriter and self-producer blending 2000s Western rock and punk influences with Hindi/Urdu bilingual storytelling.</p>
@@ -900,6 +914,14 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
         c.classList.toggle('is-hidden', !match);
         if (match) shown++;
       });
+      var fresh = document.querySelector('.spotlight-section');
+      if (fresh) {
+        var filtering = !!(q || activeCity || activeGenre);
+        fresh.classList.toggle('is-empty', !fresh.querySelector('.spotlight-card:not(.is-hidden)'));
+        fresh.querySelector('.spotlight-title').textContent = filtering ? 'Matches from the 10 newest artists' : 'The 10 newest artists on the page';
+        fresh.querySelector('.swipe-hint').hidden = filtering;
+        fresh.querySelector('.spotlight-grid').scrollLeft = 0;
+      }
       count.textContent = (q || activeCity || activeGenre) ? ('Showing ' + shown + ' of ' + total) : (total + ' artists');
     }
 

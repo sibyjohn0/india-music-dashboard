@@ -218,11 +218,11 @@ def insert_card(html, card_html):
     return html[:idx] + card_html + html[idx:]
 
 
-SPOTLIGHT_SIZE = 4
+SPOTLIGHT_SIZE = 10
 
 
 def update_spotlight(html, new_spotlight_cards_newest_last):
-    """Keep the 'Recently featured' strip at SPOTLIGHT_SIZE, newest first, by
+    """Keep the 'Fresh 10' band at SPOTLIGHT_SIZE, newest first, by
     prepending this run's new cards and bumping the oldest ones out.
 
     A card lives in the spotlight-grid ONLY while it's one of the newest
