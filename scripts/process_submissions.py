@@ -310,7 +310,7 @@ def build_card(sub, slug, city_slug, city_label, genre_slug, genre_label):
         preview_inner = f'<div class="tile-placeholder" style="background:{tile_color(name)}"><span class="tile-initial">{initial}</span></div>'
 
     card_html = f'''        <article class="city-card" id="{slug}" data-city="{city_slug}" data-genre="{genre_slug}">
-            <h3 class="chart-name">{esc(name)}</h3>
+            <h3 class="chart-name" title="{esc(name)}">{esc(name)}</h3>
             <div class="tag-row">{tags}</div>
             <p class="chart-note">{esc(trimmed_bio(sub.get("bio")))}</p>
             <div class="chart-preview" data-embed="{esc(embed_src)}" data-title="{esc(name)} on Spotify">{preview_inner}<button class="play-trigger" type="button" aria-label="Play preview">&#9654;</button></div>
