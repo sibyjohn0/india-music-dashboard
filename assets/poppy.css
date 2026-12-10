@@ -383,6 +383,8 @@ html,body{overflow-x:hidden!important;max-width:100%}
 .page-hero::after{display:none!important}
 .page-title{color:#fff!important;font-family:var(--font-d)!important;text-shadow:0 1px 3px rgba(0,0,0,.32)}
 .page-sub{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.32)}
+/* links inside the purple-blue hero: pink fails contrast on it (~2.2-2.7:1); brand yellow clears 4.5:1 across the gradient */
+.page-hero .page-sub a{color:#FFD23F!important;text-decoration:underline;text-underline-offset:2px}
 .feat-card,.stat-card,.metric-card{
   background:#fff!important;border:2px solid var(--ink)!important;border-top:2px solid var(--ink)!important;
   border-radius:14px!important;box-shadow:4px 4px 0 var(--ink)!important;
