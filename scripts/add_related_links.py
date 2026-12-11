@@ -102,6 +102,10 @@ EXTRA_LINKS = {
     "how-to-release-and-promote-punjabi-music-india": ["/playlist-names/punjabi/"],
     "submit-music-spotify-playlists-india": ["/playlist-names/"],
     "spotify-editorial-playlists-india": ["/playlist-names/"],
+    "best-music-distributor-india": ["/distributors/distrokid-india/", "/distributors/tunecore-india/"],
+    "free-music-distribution-india": ["/distributors/routenote-review/", "/distributors/amuse-review/"],
+    "how-to-release-a-song-in-india": ["/distributors/distrokid-india/", "/distributors/tunecore-india/"],
+    "isrc-code-india": ["/distributors/tunecore-india/"],
 }
 
 
