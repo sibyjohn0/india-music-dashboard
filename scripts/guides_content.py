@@ -4,8 +4,8 @@
 GUIDES = [
 {
  "slug":"how-to-release-a-song-in-india","cat":"Releasing","hero":"green-room",
- "title":"How to release a song in India: a step-by-step guide",
- "desc":"A plain, step-by-step guide to releasing your first single in India: mastering, artwork, distribution, ISRC, release date, and drop day. No label needed.",
+ "title":"How to upload your song on Spotify in India (2026 guide)",
+ "desc":"How to upload your song on Spotify and every other platform from India: choosing a distributor, ISRC codes, artwork, release dates and pitching, step by step.",
  "lead":"You do not need a label or a manager to put a song on Spotify, Apple Music and JioSaavn. You need a clear checklist. Here it is.",
  "tldr":"To release a song in India: finish and master the track, prepare square artwork and metadata, pick a <a href=\"/guides/best-music-distributor-india/\">distributor</a>, set a release date at least two to four weeks out so you can pitch, get your <a href=\"/guides/isrc-code-india/\">ISRC</a> and register your composition with IPRS, then plan a simple drop-day. The whole thing costs less than a dinner out if you choose the right distributor.",
  "sections":[
@@ -71,9 +71,9 @@ GUIDES = [
    ("Do I need to sound like AP Dhillon or Shubh to break through?","No, and copying them is the fastest way to stay invisible. Listeners already have the originals. Everyone who broke out did it with a sound that was recognisably their own.")]
 },
 {
- "slug":"isrc-code-india","cat":"Rights","hero":"guitar-case",
- "title":"How to get an ISRC code in India (free, step by step)",
- "desc":"What an ISRC code is, why every Indian artist needs one, and how to get one in India for free through your distributor or directly from IFPI.",
+ "modified":"2026-12-11","slug":"isrc-code-india","cat":"Rights","hero":"guitar-case",
+ "title":"ISRC code: what it is and how to get one free in India (2026)",
+ "desc":"What an ISRC code is, what one looks like, how to find a song's ISRC, and how independent artists in India get ISRC codes free through their distributor.",
  "lead":"An ISRC is the barcode of your recording. Here is what it does and how to get one in India without overpaying.",
  "tldr":"An <b>ISRC</b> (International Standard Recording Code) uniquely identifies your specific recording so every stream, sale and radio play is counted and paid to you. In India, the easiest way to get one is free: your <a href=\"/guides/best-music-distributor-india/\">distributor</a> assigns an ISRC automatically when you upload. If you want to issue your own, you register as a manager with IFPI's local agency. Never pay a reseller a per-code fee you do not need to.",
  "sections":[
@@ -81,21 +81,35 @@ GUIDES = [
      "An ISRC is a 12-character code (like IN-XY7-26-00001) attached to one recording. It follows that recording everywhere, so if you change distributor later, keeping the same ISRC means your stream counts and playlist adds carry over. A different mix or a remaster gets its own ISRC; the same master keeps one for life."]},
    {"h2":"The easy way: let your distributor assign it (free)","body":[
      "For almost every independent artist this is the answer. When you upload a track, your distributor issues an ISRC at no extra cost. You do not need to apply anywhere. Check your release dashboard, the ISRC appears there, and note it down for your records."]},
-   {"h2":"The direct way: become your own ISRC manager","body":[
-     "If you release at scale or want to control your own codes, you can register as an ISRC manager and be issued a registrant prefix, then generate your own ISRCs for every recording. Start at <a href=\"https://isrc.ifpi.org/get-isrc/isrc-managers\" target=\"_blank\" rel=\"noopener nofollow\">IFPI's ISRC Managers page</a>, which lists the agency contacts by territory. This makes sense for labels and prolific artists, not for a first single.",
+   {"h2":"The direct way: get your own ISRC registrant code","body":[
+     "If you release at scale or want to control your own codes, you can apply to the national ISRC agency for your own registrant code, then issue ISRCs for every recording yourself. Start at <a href=\"https://isrc.ifpi.org/\" target=\"_blank\" rel=\"noopener nofollow\">IFPI's ISRC site</a>, which explains how to apply in your territory. (An 'ISRC Manager' is different: a service that issues codes on behalf of other artists, which is what your distributor is doing.) This makes sense for labels and prolific artists, not for a first single.",
      "Whatever route you take, keep a simple spreadsheet of every track and its ISRC. It is the backbone of getting paid correctly."]},
+   {"h2":"ISRC code example: what each part means","body":[
+     "Take <b>IN-XY7-26-00001</b>. <b>IN</b> is the country code of whoever issued it (India). <b>XY7</b> is the registrant code, the three characters that identify the label, distributor or artist who issued the code. <b>26</b> is the year the code was assigned (2026), not necessarily the release year. <b>00001</b> is the recording's own number within that registrant and year.",
+     "Platforms and distributor dashboards usually show it without hyphens, as <b>INXY72600001</b>. If your distributor is based abroad, your code may start with their country code (US, GB, FR) instead of IN. That is normal and works everywhere."]},
+   {"h2":"How to find the ISRC code of any song","body":[
+     "For your own tracks: open your distributor's dashboard, go to the release, and the ISRC is listed against each track. Copy it into your spreadsheet the day you upload.",
+     "For any other recording: use <a href=\"https://isrcsearch.ifpi.org/\" target=\"_blank\" rel=\"noopener nofollow\">ISRC Search</a>, the free database run by IFPI and SoundExchange. You can search by artist and title, or paste an ISRC to see the recording it belongs to.",
+     "Spotify's app does not show ISRCs. If you need one for a song on Spotify, look it up on ISRC Search by artist and title, or ask the artist's label or distributor."]},
+   {"h2":"Is there a free ISRC code generator?","body":[
+     "An ISRC is only valid if it is issued under a registered registrant code. A website that 'generates' a code without registering it to you gives you a string of characters, not a working ISRC, and it can clash with someone else's recording.",
+     "The free, valid generator for independent artists is your distributor: it issues a registered ISRC for every track you upload. Labels and prolific artists can apply to the national ISRC agency for their own registrant code and then issue codes themselves."]},
+   {"h2":"ISRC vs UPC","body":[
+     "The ISRC identifies one recording. The UPC (or EAN) identifies the release, the single, EP or album as a product. A 5-track EP has one UPC and five ISRCs. Your distributor assigns both. More detail in our <a href=\"/toolkit/isrc-upc-code-guide/\">ISRC and UPC guide</a>."]},
    {"h2":"Do not pay a reseller","body":[
      "Some sites sell ISRCs individually at inflated prices. You rarely need this: your distributor's free codes are valid and permanent. Paying per code only makes sense in specific label workflows.",
      "ISRC is for your recording. It is separate from your <a href=\"/guides/register-music-copyright-iprs-india/\">composition rights and IPRS registration</a>, which cover the song itself. You need both handled."]}],
  "faq":[
    ("Is an ISRC free in India?","Yes, through a distributor it is free, they assign one automatically when you upload. You only pay if you choose to become your own registrant or buy from a reseller, which most artists do not need."),
    ("Do I need a new ISRC for every song?","Yes, every distinct recording gets its own ISRC. A remix or a re-recording is a new recording and needs a new code; the same master keeps the same code forever."),
+   ("How do I find the ISRC code of a song on Spotify?","Spotify does not display ISRCs in its app. Search the song by artist and title on ISRC Search (isrcsearch.ifpi.org), run by IFPI and SoundExchange. For your own songs, your distributor's dashboard lists the ISRC for every track."),
+   ("What does an ISRC code look like?","Twelve characters, for example IN-XY7-26-00001 (often written INXY72600001): a 2-letter country code, a 3-character registrant code, the 2-digit year it was issued, and a 5-digit number for the recording."),
    ("Is an ISRC the same as copyright?","No. An ISRC identifies the recording for tracking and payment. Copyright and IPRS registration protect and monetise the underlying composition. They are two separate things you both need.")]
 },
 {
  "slug":"free-music-distribution-india","cat":"Distribution","hero":"pool-chair",
- "title":"Free music distribution in India: is it actually worth it?",
- "desc":"Free and cheap distribution options in India compared honestly: what free distributors take in return, and when a flat fee keeps more money in your pocket.",
+ "title":"Free music distribution platforms in India (2026): are they worth it?",
+ "desc":"The free music distribution platforms Indian artists use in 2026, what 'free' really costs, and when it's smarter to pay a distributor instead.",
  "lead":"Free distribution is real, but nothing is truly free. Here is what you actually give up, and when that trade is worth it.",
  "tldr":"Several distributors let you get on Spotify, Apple Music and JioSaavn for free, they make money by taking a <b>percentage of your royalties</b> (often around 10 to 20%) instead of an upfront fee. Free is fine when your streams are low or uncertain. Once you earn steadily, a <b>flat annual fee</b> usually keeps more money in your pocket. Do the math at your real numbers, not the marketing.",
  "sections":[
@@ -157,8 +171,8 @@ GUIDES = [
 },
 {
  "slug":"how-much-indian-artists-earn-spotify","cat":"Money","hero":"desert-chair",
- "title":"How much do Indian artists earn from Spotify?",
- "desc":"A realistic look at how much Indian artists earn from Spotify: per-stream rates in India vs internationally, why India pays less, and how to estimate yours.",
+ "title":"How much does Spotify pay per stream in India? (2026)",
+ "desc":"How much Spotify pays per stream in India in 2026 (about ₹0.05 to ₹0.08), how royalties work, why India pays less, and how to estimate your earnings.",
  "lead":"The honest numbers on streaming income in India, and why the per-stream rate here is lower than the figures you read online.",
  "tldr":"There is no fixed per-stream rate, but in India streaming typically pays roughly <b>around five to eight paise per stream</b>, so about ₹50 to ₹80 for 1,000 streams, lower than the often-quoted international figures because Indian ad and subscription revenue per user is lower. International streams of your music pay far more. Estimate your own with our <a href=\"/tools/royalty-calculator/\">streaming royalty calculator</a>.",
  "sections":[
@@ -189,8 +203,8 @@ GUIDES = [
 # ---------- CITY SCENE PAGES ----------
 {
  "slug":"independent-music-scene-mumbai","cat":"Scene · Mumbai","hero":"pool-chair","cta_h":"Building something in Mumbai?",
- "title":"The independent music scene in Mumbai: venues, gigs and artists",
- "desc":"A guide to Mumbai's independent music scene: the live venues that matter, where to find gigs, the rising artists, and how to get heard in the city.",
+ "title":"Live music in Mumbai: the independent scene, venues and gigs (2026)",
+ "desc":"Live music in Mumbai beyond the big concerts: the independent venues, the nights to know, the rising artists, and how to get heard.",
  "lead":"Mumbai has the deepest live circuit in the country. Here is how the independent scene actually works, and how to plug into it.",
  "tldr":"Mumbai is India's busiest independent music city, with the most live rooms and the most gigs on any given week. If you make music here, the fastest way in is to play the small rooms, get on our <a href=\"/venues/mumbai/\">Mumbai venues list</a>, track what's on through the <a href=\"/live/\">festivals and tours calendar</a>, and get your releases in front of the <a href=\"/reviewers/\">curators and blogs</a> who cover the city.",
  "sections":[
@@ -231,8 +245,8 @@ GUIDES = [
 },
 {
  "slug":"independent-music-scene-hyderabad","cat":"Scene · Hyderabad","hero":"lamp-pool","cta_h":"Building something in Hyderabad?",
- "title":"The independent music scene in Hyderabad: venues, gigs and artists",
- "desc":"A guide to Hyderabad's independent music scene, the live venues, where to find gigs, and how to get heard as an independent musician in the city.",
+ "title":"Live music in Hyderabad: the independent scene, venues and gigs (2026)",
+ "desc":"Live music in Hyderabad: the independent venues and cafes hosting gigs, the nights to know, the rising artists, and how to get heard.",
  "lead":"Hyderabad's independent scene is younger than Mumbai's or Bengaluru's, but it's growing fast, across indie, hip-hop and a strong Telugu-language wave. Here's how to plug into it.",
  "tldr":"Hyderabad is an emerging live city, with a rising hip-hop and indie scene alongside a busy Telugu-language music economy. The way in is the same as anywhere: play the rooms that book new acts (see the <a href=\"/venues/hyderabad/\">Hyderabad venues list</a>), track touring shows on the <a href=\"/live/\">festivals and tours calendar</a>, and get your releases to the <a href=\"/reviewers/\">curators and blogs</a> that cover the scene.",
  "sections":[
@@ -251,8 +265,8 @@ GUIDES = [
 },
 {
  "slug":"independent-music-scene-pune","cat":"Scene · Pune","hero":"guitar-case","cta_h":"Building something in Pune?",
- "title":"The independent music scene in Pune: venues, gigs and artists",
- "desc":"A guide to Pune's independent music scene, the live venues, where to find gigs, the rising artists, and how to get heard as an independent musician in the city.",
+ "title":"Live music in Pune: the independent scene, venues and gigs (2026)",
+ "desc":"Live music in Pune: the independent venues and cafes hosting gigs, the nights to know, the rising artists, and how to get heard.",
  "lead":"Pune punches well above its size: a college city with a real live circuit, a strong indie and rock streak, and its own festival history. Here's how the scene works.",
  "tldr":"Pune has one of India's most active live circuits for its size, powered by a huge student population and a genuine indie and rock culture, it's where NH7 Weekender began. Play the rooms that book new acts (see the <a href=\"/venues/pune/\">Pune venues list</a>), track shows on the <a href=\"/live/\">festivals and tours calendar</a>, and get releases to the <a href=\"/reviewers/\">curators</a> who cover the scene.",
  "sections":[
@@ -271,8 +285,8 @@ GUIDES = [
 },
 {
  "slug":"independent-music-scene-goa","cat":"Scene · Goa","hero":"green-room","cta_h":"Building something in Goa?",
- "title":"The independent music scene in Goa: venues, gigs and artists",
- "desc":"A guide to Goa's independent music scene: the clubs and beach venues, the electronic and festival culture, and how to get heard in the state.",
+ "title":"Live music in Goa: the independent scene, venues and gigs (2026)",
+ "desc":"Live music in Goa beyond the festivals: the venues, the season, the scene's sound, and how independent artists get booked there.",
  "lead":"Goa's scene is unlike anywhere else in India: electronic-first, festival-driven, international, and highly seasonal. Here's how it actually works.",
  "tldr":"Goa is India's electronic and festival capital, built on beach clubs, psytrance roots and a season (roughly November to March) that draws international DJs and big crowds. If you make electronic music especially, it's a real market. See the <a href=\"/venues/goa/\">Goa venues list</a>, track shows on the <a href=\"/live/\">festivals and tours calendar</a>, and get releases to the <a href=\"/reviewers/\">curators</a> who cover the scene.",
  "sections":[
@@ -291,8 +305,8 @@ GUIDES = [
 },
 {
  "slug":"independent-music-scene-bengaluru","cat":"Scene · Bengaluru","hero":"wall","cta_h":"Building something in Bengaluru?",
- "title":"The indie music scene in Bangalore (Bengaluru): venues, gigs and artists",
- "desc":"A guide to Bangalore's indie and independent music scene: the live venues and listening rooms, where to find gigs, the rising artists, and how to get heard.",
+ "title":"Live music in Bangalore: the indie scene, venues and gigs (2026)",
+ "desc":"A guide to live music in Bangalore (Bengaluru) and its indie scene: the venues and listening rooms, where to find gigs, the rising artists, and how to get heard.",
  "lead":"Bengaluru (Bangalore) has arguably the most genre-diverse indie scene in India. Here is how to find it and plug in.",
  "tldr":"Bengaluru's independent scene is deep in indie, electronic, metal and experimental music, built on a strong circuit of listening rooms and clubs. Get on our <a href=\"/venues/bengaluru/\">Bengaluru venues list</a>, track gigs through the <a href=\"/live/\">festivals and tours calendar</a>, and reach the <a href=\"/reviewers/\">curators and blogs</a> that cover the city to get heard.",
  "sections":[
@@ -323,8 +337,8 @@ GUIDES = [
 },
 {
  "slug":"independent-music-scene-delhi","cat":"Scene · Delhi","hero":"desert-chair","cta_h":"Building something in Delhi?",
- "title":"The independent music scene in Delhi: venues, gigs and artists",
- "desc":"A guide to Delhi NCR's independent music scene: the live venues, where to find gigs, the rising artists, and how to get heard in the capital region.",
+ "title":"Live music in Delhi: the independent scene, venues and gigs (2026)",
+ "desc":"Live music in Delhi beyond the big concerts: the independent venues and listening rooms, the nights to know, the rising artists, and how to get heard.",
  "lead":"Delhi NCR blends hip-hop, indie and a strong club circuit. Here is how the independent scene works and how to get in.",
  "tldr":"Delhi and the wider NCR have a fast-growing independent scene, strong in hip-hop and indie, with a busy club and gig circuit across the capital and Gurugram. Get on our <a href=\"/venues/delhi/\">Delhi venues list</a>, track shows through the <a href=\"/live/\">festivals and tours calendar</a>, and reach the <a href=\"/reviewers/\">curators and blogs</a> covering the scene.",
  "sections":[
@@ -376,8 +390,8 @@ GUIDES = [
 },
 {
  "slug":"music-marketing-independent-artists-india","cat":"Marketing","hero":"desert-chair","cta_h":"Want a real marketing plan?",
- "title":"Music marketing for independent artists in India",
- "desc":"How to market your music as an independent artist in India: building a brand, a social media strategy, owning your audience, and turning listeners into fans.",
+ "title":"Music marketing for independent artists in India (2026)",
+ "desc":"A practical music marketing strategy for independent artists in India: what to post, where to pitch, how to run a release, and what's worth paying for.",
  "lead":"Promotion is pushing a release. Marketing is building something people come back to. Here's how to market yourself as an independent Indian artist.",
  "tldr":"Music marketing is not posting more; it's building a clear identity people recognise and an audience you own. Get your <b>positioning</b> right (what you sound like and stand for), pick one or two channels and be consistent, and always drive people to something you control, an email list or a follow, not just a stream. A small, engaged audience that shows up beats a big passive one.",
  "sections":[
@@ -402,8 +416,8 @@ GUIDES = [
 },
 {
  "slug":"artist-management-india","cat":"Management","hero":"wall","cta_h":"Not sure what you need?",
- "title":"Artist management in India: what a manager does and when you need one",
- "desc":"What an artist manager actually does, whether you need one as an independent Indian artist, and how to find or approach one.",
+ "title":"Artist management company in India: what managers do (2026)",
+ "desc":"What artist managers and artist management companies in India actually do, what they charge, how to find one, and when you're ready for management.",
  "lead":"Every artist thinks they need a manager. Most don't yet. Here's what a manager really does, and when it's actually worth it.",
  "tldr":"An artist manager runs the business side of your career, strategy, deals, opportunities, and the day-to-day, so you can focus on music. But a manager only makes sense once there's something to manage: real momentum, income, or opportunities you can't handle alone. Early on, you often need <a href=\"/guides/artist-development-vs-artist-management-india/\">development</a> (building the thing) more than management (running it). Don't give away a cut of nothing.",
  "sections":[
@@ -427,8 +441,8 @@ GUIDES = [
 },
 {
  "slug":"how-to-become-an-independent-artist-india","cat":"Getting started","hero":"guitar-case","cta_h":"Starting out? We can help.",
- "title":"How to become an independent artist in India: the complete starter guide",
- "desc":"A step-by-step guide to becoming an independent artist in India: releasing your first music, setting up rights and distribution, and building a real career.",
+ "title":"How to become a singer in India as an independent artist (2026 guide)",
+ "desc":"How to become a singer in India without a label: building your sound, releasing songs, registering your rights, getting heard and earning, step by step.",
  "lead":"You don't need a label, a manager, or money to start. You need to release, protect and promote your music the right way. Here's the whole path.",
  "tldr":"Becoming an independent artist in India means owning your career: you make the music, you keep the rights, and you build the audience. The path: finish and <a href=\"/guides/how-to-release-a-song-in-india/\">release music</a> through a <a href=\"/guides/best-music-distributor-india/\">distributor</a> (no label needed), handle your <a href=\"/guides/isrc-code-india/\">ISRC</a> and <a href=\"/guides/register-music-copyright-iprs-india/\">copyright and IPRS</a>, then <a href=\"/guides/how-to-promote-music-in-india/\">promote</a> and build a fanbase. Treat it as a business you own, not a lottery you enter.",
  "sections":[
@@ -555,8 +569,8 @@ GUIDES = [
 },
 {
  "slug":"independent-record-labels-india","cat":"Distribution","hero":"cassette",
- "title":"Independent Record Labels in India: Who's Active and What They Do",
- "desc":"The independent Indian labels actually signing artists right now, by genre, what a label does versus a distributor, and whether you need one.",
+ "title":"Independent record labels in India (2026): who's signing",
+ "desc":"The independent record labels in India that are active in 2026, the genres they sign, how they find artists, and how to approach them.",
  "lead":"You do not need a label to release music in India, a distributor does that job. But labels still exist, fund records, and shape careers. Here is who is actually active, and what signing one really means.",
  "tldr":"A record label funds and pushes a record in exchange for a share of rights or royalties; a <a href=\"/guides/best-music-distributor-india/\">distributor</a> just delivers your track to platforms for a flat fee or small cut and takes nothing else. In hip-hop, the names to know are <b>Kalamkaar</b> (Raftaar's label, signed Krsna and Karma), <b>Azadi Records</b> (Prabh Deep, formerly Seedhe Maut), <b>DL91</b> (Seedhe Maut's own label since 2024), <b>Mass Appeal India</b> and <b>IncInk Records</b>. In electronic, <b>Qilla Records</b> and <b>Milkman Records</b>. In indie and alternative, <b>Pagal Haina</b> (Peter Cat Recording Co.), <b>ennui.BOMB</b> and <b>Amarrass Records</b> (folk). Most working independent artists in India still <a href=\"/guides/how-to-release-a-song-in-india/\">self-release through a distributor</a> rather than sign away rights.",
  "sections":[

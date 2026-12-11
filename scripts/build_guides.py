@@ -114,7 +114,7 @@ def build(g):
     url = f"https://indiemusicindia.com/guides/{g['slug']}/"
     article_ld = {"@context":"https://schema.org","@type":"Article","headline":g["title"],
         "description":g["desc"],"image":"https://indiemusicindia.com/og-image.png",
-        "datePublished":PUBDATE,"dateModified":TODAY,
+        "datePublished":PUBDATE,"dateModified":g.get("modified",TODAY),
         "author":{"@type":"Person","name":"Siby John","url":"https://indiemusicindia.com/about/","sameAs":["https://linkedin.com/in/sibyjohn"],"jobTitle":"Senior Creator Manager, LinkedIn (ex-YouTube India)"},
         "publisher":{"@type":"Organization","name":"Indie Music India","logo":{"@type":"ImageObject","url":"https://indiemusicindia.com/og-image.png"}},
         "mainEntityOfPage":url}

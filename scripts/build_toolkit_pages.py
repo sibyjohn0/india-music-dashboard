@@ -19,7 +19,7 @@ OUT = REPO/"toolkit"
 
 def esc(s):
     s=str(s).replace(' — ', ', ').replace('—', ', ').replace('–','-')
-    return html.escape(s, quote=False)
+    return html.escape(s, quote=True)
 def clean_head(v):
     v=re.sub(r'^[^0-9A-Za-z]+|[^0-9A-Za-z)\"\']+$','',v).strip()
     return v
@@ -66,6 +66,48 @@ DESC_OVERRIDE = {
     "playlist-curators-101-guide-india": "How independent Indian playlist curators actually work, what makes them add a track, and how to pitch without sounding like a form email.",
     "run-sheet-template": "A free day sheet and run sheet template for touring in India: load-in, soundcheck, doors and set times in one sheet your tour manager and the venue can both follow.",
 }
+
+SEO_TITLE_OVERRIDE = {
+    "tour-managers-101-guide-india": "Tour Manager: What They Do and How to Hire One (India)",
+    "chartmetric-spotify-for-artists-guide": "Chartmetric & Spotify for Artists: How to Read Your Data",
+    "radio-stations-programmers-101-guide-india": "FM Radio Stations in India: How to Get Your Song Played",
+    "co-writer-split-sheet": "Split Sheet Template for Songwriters (Free)",
+    "record-labels-a-r-101-guide-india": "A&R and Record Labels in India: How Artists Get Signed",
+    "stage-plots-input-list-guide": "Stage Plot & Input List: What Venues Actually Want",
+    "tour-itinerary-template": "Free Tour Itinerary Template for Musicians",
+    "music-business-plan-template": "Free Music Business Plan Template for Artists",
+    "invoice-template-india": "Free Musician Invoice Template (India)",
+    "playlist-curators-101-guide-india": "How to Pitch Playlist Curators in India",
+    "run-sheet-template": "Day Sheet / Run Sheet Template for Tour Managers (India)",
+    "new-release-checklist": "New Release Checklist for Indian Artists (free, week by week)",
+    "ultimate-guide-to-starting-an-artist-management-company-indi": "How to Start an Artist Management Company in India",
+    "distribution-guide-india": "Music Distribution Guide for Indian Artists",
+    "india-music-grants-funding-guide": "Music Grants & Funding in India: A Guide for Artists",
+    "one-sheet-example": "Music One Sheet Example (Free Template)",
+    "set-list-creating-guide": "How to Make a Set List: A Guide for Artists",
+    "media-101-guide-india": "Music Media in India: A 101 Guide for Artists",
+}
+SHEETY = ("Template","Sheet","Checklist","Tracker","Register","Calendar","Example","Matrix","Report","Doc","Audit","Questionnaire","Balance","Timeline","Plan","Notes","Inventory")
+
+def seo_title(slug, title):
+    """Search-facing <title> for a toolkit page: say what it is and who it's for,
+    instead of '<Name> · Indie Music India Toolkit'."""
+    t = SEO_TITLE_OVERRIDE.get(slug)
+    if not t:
+        india = "(India)" in title
+        base = title.replace(" (India)", "").strip()
+        if base.endswith(" 101 Guide"):
+            t = f"{base[:-len(' 101 Guide')]} in India: A 101 Guide for Artists"
+        elif base.endswith(" Guide") or base.endswith(" Guide"):
+            t = f"{base} for Indian Artists"
+        elif "Agreement" in base:
+            t = f"{base}: Free Template" + (" (India)" if india else "")
+        elif any(k in base for k in SHEETY):
+            t = f"Free {base} for Musicians" + (" (India)" if india else "")
+        else:
+            t = base + (" (India)" if india else "")
+    return t + " | Indie Music India" if len(t) <= 45 else t
+
 
 def kind(title):
     t = title.lower()
@@ -253,10 +295,10 @@ def page(doc):
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R7EYMGZEJZ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-R7EYMGZEJZ');</script>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(title)} · Indie Music India Toolkit</title>
+  <title>{esc(seo_title(slug, title))}</title>
   <meta name="description" content="{esc(desc)}" />
   <link rel="canonical" href="{url}" />
-  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:title" content="{esc(seo_title(slug, title))}" />
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:type" content="article" />

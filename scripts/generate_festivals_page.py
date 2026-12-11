@@ -160,10 +160,10 @@ def build():
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R7EYMGZEJZ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-R7EYMGZEJZ');</script>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Concerts, Festivals &amp; Tours in India {datetime.date.today().year}: Dates &amp; Tickets</title>
-  <meta name="description" content="Every upcoming concert, festival and tour in India right now: dates, venues, lineups and ticket links, updated daily. Not a static list -- the real calendar." />
+  <title>Upcoming Concerts in India {datetime.date.today().year}: Festivals, Tours, Dates &amp; Tickets</title>
+  <meta name="description" content="Upcoming concerts in India, plus music festivals and tours: dates, cities, venues, lineups and ticket links, updated daily from the real calendar." />
   <link rel="canonical" href="https://indiemusicindia.com/live/" />
-  <meta property="og:title" content="Concerts, Festivals & Tours in India: Dates & Tickets" />
+  <meta property="og:title" content="Upcoming Concerts in India {datetime.date.today().year}: Festivals, Tours, Dates & Tickets" />
   <meta property="og:description" content="Every upcoming concert, festival and tour in India right now, updated daily. Tickets, venues and official links in one place." />
   <meta property="og:url" content="https://indiemusicindia.com/live/" />
   <meta property="og:type" content="website" />
@@ -248,7 +248,7 @@ nav.js-primnav a{{font-size:22px!important;font-weight:700!important;padding:14p
 <div class="page">
   <div class="crumb"><a href="/">Home</a> / Live</div>
   <div class="eyebrow">Festivals &amp; tours</div>
-  <h1>Concerts, festivals and tours in India, {datetime.date.today().year}</h1>
+  <h1>Upcoming concerts, festivals and tours in India, {datetime.date.today().year}</h1>
   <p class="lead">Every upcoming concert, festival and tour worth knowing about, in one place: dates, cities, venues and ticket links, from India's marquee festivals to the international acts touring here. Deduped from the ticketing platforms and updated daily.</p>
   <div class="stat">{c.get("festivals",0)} festivals · {c.get("tours",0)} tours · {c.get("international",0)} international acts · updated {updated}</div>
 
