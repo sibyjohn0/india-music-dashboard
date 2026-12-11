@@ -464,6 +464,7 @@ def build():
   <div class="pgrid">
 {lang_cards}
   </div>
+  <p class="psec-sub" style="margin-top:14px">Naming your own playlist? Try <a href="/playlist-names/" style="color:var(--pink-text);font-weight:700">playlist names for every mood</a> with a generator, or <a href="/playlist-names/punjabi/" style="color:var(--pink-text);font-weight:700">Punjabi playlist names</a>.</p>
 
   <h2 class="psec-title">Curators running multiple playlists</h2>
   <p class="psec-sub">One person or small team behind more than one list, usually the strongest single pitch target.</p>
@@ -526,6 +527,13 @@ def build():
             f"    <p>Names that pair the language with a mood, genre or moment get found more than clever ones. A few that follow the pattern of the best-followed playlists we track: "
             + ", ".join(f"<em>{i}</em>" for i in ideas) + ".</p>"
         )
+        if lang == "Punjabi":
+            name_ideas = (
+                "\n    <h3>Need Punjabi playlist name ideas?</h3>\n"
+                '    <p>We keep a separate list of <a href="/playlist-names/punjabi/" style="color:var(--pink-text);font-weight:700">'
+                "Punjabi playlist names</a>, sorted by vibe: bhangra, love, sad, gym, drive, wedding, plus Gurmukhi names.</p>"
+            )
+            taken = []
         if taken:
             name_ideas += ("\n    <p>Already in use on this list: " + ", ".join(f"<em>{esc(t)}</em>" for t in taken[:5])
                            + ". Search Spotify for your name before you publish, so yours doesn't get lost behind a bigger one.</p>")
@@ -541,8 +549,11 @@ def build():
             f'{{"@type":"ListItem","position":3,"name":"{esc(lang)}","item":"https://indiemusicindia.com/playlists/{slug}/"}}]}}</script>'
         )
 
+        if lang != "Punjabi":
+            name_ideas += ('\n    <p>More ideas for every mood, with a name generator: '
+                           '<a href="/playlist-names/" style="color:var(--pink-text);font-weight:700">playlist names</a>.</p>')
         if lang_playlists:
-            title = f"{lang} Indie Spotify Playlists: {len(lang_playlists)} Curators to Pitch + Name Ideas"
+            title = f"{lang} Indie Spotify Playlists: {len(lang_playlists)} Curators to Pitch" + ("" if lang == "Punjabi" else " + Name Ideas")
             meta_desc = f"{len(lang_playlists)} independently run {lang} indie Spotify playlists with 1,000+ followers, curator names and contact info where available. Updated daily, free to browse."
             lead = f"{len(lang_playlists)} independently run {esc(lang)} playlists with 1,000+ followers, sorted by followers. {with_contact} have a contact we could find directly in the playlist's own description."
         else:

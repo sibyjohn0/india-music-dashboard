@@ -97,6 +97,14 @@ GUIDE_LINKS = {
 }
 
 
+# Non-guide pages a guide should also point at (shown first).
+EXTRA_LINKS = {
+    "how-to-release-and-promote-punjabi-music-india": ["/playlist-names/punjabi/"],
+    "submit-music-spotify-playlists-india": ["/playlist-names/"],
+    "spotify-editorial-playlists-india": ["/playlist-names/"],
+}
+
+
 def name_of(path):
     """Short link text: the page's H1 (falls back to the title)."""
     f = REPO / path.strip("/") / "index.html"
@@ -155,7 +163,7 @@ def main():
         if links and insert(f"/toolkit/{slug}/", block("Related templates and guides", links)):
             done += 1
     for slug, (group, guides) in GUIDE_LINKS.items():
-        links = links_for([f"/guides/{g}/" for g in guides], 3) + links_for([f"/toolkit/{s}/" for s in TOOLKIT_GROUPS[group]], 4)
+        links = links_for(EXTRA_LINKS.get(slug, []), 2) + links_for([f"/guides/{g}/" for g in guides], 3) + links_for([f"/toolkit/{s}/" for s in TOOLKIT_GROUPS[group]], 4)
         if links and insert(f"/guides/{slug}/", block("Keep going: related guides and free templates", links)):
             done += 1
     print(f"add_related_links: updated {done} pages")
