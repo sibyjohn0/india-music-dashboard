@@ -294,7 +294,7 @@
     <button class="btn primary" id="nextBtn" type="button">Next</button>
   </nav>
 
-  <script src="content.js?v=20261209b"></script>
+  <script src="content.js?v=20261211a"></script>
   <script>
   (function(){
     "use strict";
@@ -397,9 +397,19 @@
       if(cb)FEEDS._cbs.push(cb);
       if(FEEDS._l) return; FEEDS._l=true;
       function g(u){ return fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); }
-      Promise.all([g("/data/news-rss.json"),g("/data/tracked_artists.json"),g("/data/latest.json")]).then(function(res){
-        FEEDS.news=(res[0]&&res[0].articles)||[]; FEEDS.newsAt=(res[0]&&res[0].fetched_at)||null;
-        FEEDS.artists=(res[1]&&res[1].artists)||[];
+      function gt(u){ return fetch(u).then(function(r){return r.ok?r.text():"";}).catch(function(){return "";}); }
+      Promise.all([g("/data/news-rss.json"),gt("/artists/"),g("/data/latest.json")]).then(function(res){
+        // Only stories about music: the RSS mix includes lifestyle pieces (hotels, food) from culture sites.
+        var MUSIC=/music|song|album|single|artist|band|gig|concert|festival|tour|dj\b|rapper|singer|producer|label|track|playlist|stream|royalt|line-?up|ep\b|release|sunburn|venue|ticketing/i;
+        FEEDS.news=((res[0]&&res[0].articles)||[]).filter(function(x){ return MUSIC.test(x.title||""); }); FEEDS.newsAt=(res[0]&&res[0].fetched_at)||null;
+        // "Artists to compare to" comes from our own curated /artists/ page, not the raw radar file
+        // (radar listener counts are often 0 and its language tags are unreliable).
+        FEEDS.artists=[];
+        try{ var doc=new DOMParser().parseFromString(res[1]||"","text/html");
+          Array.prototype.forEach.call(doc.querySelectorAll("article.city-card[id]"),function(c){
+            var nm=c.querySelector(".chart-name"), tags=Array.prototype.map.call(c.querySelectorAll(".tag-row span"),function(s){return s.textContent.trim();});
+            FEEDS.artists.push({id:c.id,name:nm?nm.textContent.trim():c.id,city:c.getAttribute("data-city")||"",genre:c.getAttribute("data-genre")||"",tags:tags});
+          }); }catch(e){}
         FEEDS.videos=(res[2]&&res[2].videos)||[];
         FEEDS.loaded=true; FEEDS._l=false;
         var cbs=FEEDS._cbs; FEEDS._cbs=[]; cbs.forEach(function(f){ try{f();}catch(e){} });
@@ -414,7 +424,7 @@
     function pick(arr,n,fn){ arr=arr||[]; var a=fn?arr.filter(fn):arr.slice(); if(a.length<n){ arr.forEach(function(x){ if(a.indexOf(x)<0)a.push(x); }); } return a.slice(0,n); }
 
     function newsCards(n){
-      var a=FEEDS.news||[]; if(!a.length) return '<div class="fc-empty">Nothing new right now.</div>';
+      var a=FEEDS.news||[]; if(!a.length) return '<div class="fc-empty">No music news right now.</div>';
       return a.slice(0,n||3).map(function(x){
         return '<a class="feedcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><div class="fc-t">'+esc(x.title)+'</div>'+
           '<div class="fc-m">'+esc(x.publication||"")+(x.published_at?' · '+fmtDate(x.published_at):"")+'</div></a>';
@@ -432,25 +442,18 @@
       }).join("");
     }
     function artistCards(n){
-      var lang=myLang(), all=FEEDS.artists||[];
-      var list=lang?all.filter(function(a){return a.language===lang;}):all;
-      if(list.length<(n||3)) list=all;
-      if(!list.length) return '<div class="fc-empty">No artists to show right now.</div>';
-      // Rank by listener count so "artists to compare to" means artists ahead
-      // of you, not whichever happened to come first in the data file.
-      list=list.slice().sort(function(a,b){
-        var la=a.latest_global_listeners||a.latest_india_listeners||0, lb=b.latest_global_listeners||b.latest_india_listeners||0;
-        return lb-la;
-      });
-      var rung=+val("ladder_now")||0;
-      if(rung>=4){
-        var bigger=list.filter(function(a){ return (a.latest_global_listeners||a.latest_india_listeners||0)>=5000; });
-        if(bigger.length>=(n||3)) list=bigger;
-      }
-      return list.slice(0,n||3).map(function(a){
-        var l=a.latest_global_listeners||a.latest_india_listeners||0;
-        return '<a class="feedcard" href="https://www.youtube.com/channel/'+esc(a.channel_id||"")+'" target="_blank" rel="noopener"><div class="fc-t">'+esc(a.name||"")+'</div>'+
-          '<div class="fc-m">'+esc([a.language,a.genre].filter(Boolean).join(" · "))+(l?' · '+nfmt(l)+' listeners':"")+'</div></a>';
+      n=n||3; var all=FEEDS.artists||[];
+      if(!all.length) return '<div class="fc-empty">No artists to show right now.</div>';
+      // Score our hand-picked featured artists for relevance: sound first (electronic for DJs), then city.
+      var c=craft(), city=myCity(), EL={"electronic":1,"drum-bass":1,"electropop":1};
+      var scored=all.map(function(a,i){ var s=0;
+        if((c==="dj"||c==="djprod")&&EL[a.genre]) s+=3;
+        if(city&&(a.city===city||(city==="delhi"&&(a.city==="gurgaon"||a.city==="delhi")))) s+=2;
+        return {a:a,s:s,i:i}; });
+      scored.sort(function(x,y){ return (y.s-x.s)||(x.i-y.i); });
+      return scored.slice(0,n).map(function(o){ var a=o.a;
+        return '<a class="feedcard" href="/artists/#'+esc(a.id)+'" target="_blank" rel="noopener"><div class="fc-t">'+esc(a.name)+'</div>'+
+          '<div class="fc-m">'+esc(a.tags.join(" · "))+'</div></a>';
       }).join("");
     }
 
@@ -460,8 +463,8 @@
       return '<div class="scene-h"><span class="mono">Live from the scene</span>'+(FEEDS.newsAt?'<span class="scene-date">updated '+fmtDate(FEEDS.newsAt)+'</span>':"")+'</div>'+
         '<div class="feedgrp"><div class="fg-h">In the news</div><div class="fg-list">'+newsCards(3)+'</div></div>'+
         '<div class="feedgrp"><div class="fg-h">Fresh indie drops to study'+lg+'</div><div class="vidrow">'+videoCards(4)+'</div></div>'+
-        '<div class="feedgrp"><div class="fg-h">Artists on the radar'+lg+'</div><div class="fg-list">'+artistCards(3)+'</div>'+
-        '<a class="feedmore" href="/radar.html" target="_blank" rel="noopener">See the full radar →</a></div>';
+        '<div class="feedgrp"><div class="fg-h">Artists we\'ve featured</div><div class="fg-list">'+artistCards(3)+'</div>'+
+        '<a class="feedmore" href="/artists/" target="_blank" rel="noopener">See all featured artists →</a></div>';
     }
     function whenVisible(el,fn){ if(!el||!("IntersectionObserver" in window)){ fn(); return; } var io=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); fn(); } },{rootMargin:"200px"}); io.observe(el); }
     function fillScene(){ loadFeeds(function(){ var el=document.getElementById("scenePanel"); if(el) el.innerHTML=sceneInner(); }); }
@@ -528,7 +531,7 @@
         if(d.watch) body+='<div class="vidrow" id="deepVids"><div class="fc-empty">Loading…</div></div>';
         if(topics.length) body+='<div class="fg-list">'+topics.map(function(q){ return '<a class="feedcard" href="'+esc(ytSearch(q))+'" target="_blank" rel="noopener"><div class="fc-t">▶ '+esc(q)+'</div></a>'; }).join("")+'</div>';
       }
-      if(d.compare) body+='<div class="fg-h">Artists to compare to'+(myLang()?' · '+esc(myLang()):"")+'</div><div class="fg-list" id="deepArt"><div class="fc-empty">Loading…</div></div>';
+      if(d.compare) body+='<div class="fg-h">Artists to compare to</div><div class="fg-list" id="deepArt"><div class="fc-empty">Loading…</div></div>';
       if(d.news) body+='<div class="fg-h">In the news</div><div class="fg-list" id="deepNews"><div class="fc-empty">Loading…</div></div>';
       if(!body) return "";
       return '<div class="deepen"><div class="scene-h"><span class="mono">Go deeper · read &amp; watch</span>'+(isFocus?'<span class="scene-tag mono">matters most for you</span>':'')+'</div>'+body+'</div>';
@@ -672,6 +675,17 @@
       {label:"LATER · AS YOU GROW", ids:["spend","live","team","advanced","support"]},
       {label:"WRAP-UP & REFERENCE", ids:["plan","resources"]}
     ];
+    // Already released, or a working DJ? Then "release" and "live" are now-work, not later-work.
+    function beginnerGroups(){
+      var released=["few","lots","burnt"].indexOf(releaseStage())>-1, gigging=(craft()==="dj"||craft()==="djprod");
+      return BEGINNER_GROUPS.map(function(g,gi){
+        var ids=g.ids.slice(), label=g.label;
+        if(gigging&&gi===2) ids=ids.filter(function(id){return id!=="live";});
+        if(gigging&&gi===0) ids=ids.concat(["live"]);
+        if(gi===1&&released) label="NEXT · YOUR RELEASES, RIGHTS & MONEY";
+        return {label:label, ids:ids};
+      });
+    }
     function renderHome(){
       navbar.style.display="none"; crumb.textContent=""; computeForYou();
       var o=overall(), started=o.done>0&&S.seen!==false;
@@ -690,7 +704,7 @@
       if(advancedUser()) h+='<div class="focus"><div class="focus-k mono">You may be past self-serve</div><div class="focus-line">You\'re on rung '+esc(rung)+', so a lot of this is review. If your gaps are the strategic ones, positioning, rights, revenue, sync, artists at your level usually get more from a hands-on plan than a workbook. <a href="/tiers/" target="_blank" rel="noopener" style="color:var(--pinkd);font-weight:700">See Advisory and Development →</a></div></div>';
 
       // groups + start-here button
-      var groups = beginner ? BEGINNER_GROUPS : [{label:"THE SECTIONS", ids:WB.sections.map(function(s){return s.id;})}];
+      var groups = beginner ? beginnerGroups() : [{label:"THE SECTIONS", ids:WB.sections.map(function(s){return s.id;})}];
       var order=[]; groups.forEach(function(g){ g.ids.slice().sort(function(a,b){return secRank(b)-secRank(a);}).forEach(function(id){ order.push(id); }); });
       var firstInc=-1;
       for(var oi=0;oi<order.length;oi++){ var ix=idxById(order[oi]); if(ix<0) continue; var pp=secProgress(WB.sections[ix]); if(pp.done<pp.total){ firstInc=ix; break; } }
@@ -723,7 +737,7 @@
 
     function orderedSecIdx(){
       var rung=val("ladder_now"), beginner=!rung||rung==="1"||rung==="2";
-      var groups = beginner ? BEGINNER_GROUPS : [{ids:WB.sections.map(function(s){return s.id;})}];
+      var groups = beginner ? beginnerGroups() : [{ids:WB.sections.map(function(s){return s.id;})}];
       computeForYou();
       var order=[]; groups.forEach(function(g){ g.ids.slice().sort(function(a,b){return secRank(b)-secRank(a);}).forEach(function(id){ var ix=idxById(id); if(ix>=0) order.push(ix); }); });
       return order;
@@ -798,8 +812,8 @@
       var h='<div class="subhead"><span class="eyebrow mono">'+esc(sec.name)+'</span><span class="of mono">'+(idx+1)+' / '+totalSteps+'</span></div>';
       var isCover=(bi===0 && st===0);
       if(!isCover && totalSteps>=6 && (idx+1)===Math.ceil(totalSteps/2)) h+='<div class="midnudge mono">Halfway through '+esc(sec.name)+'.</div>';
-      if(isCover){ var djL=val("craft")==="dj"; h+='<div class="sec-intro"><h1>'+esc(sec.name)+'</h1><p>'+esc(djL&&sec.plainDJ?sec.plainDJ:sec.plain)+'</p></div>';
-        var lsn=(djL&&sec.lessonDJ)?sec.lessonDJ:sec.lesson; if(lsn) h+=lessonHTML(lsn);
+      if(isCover){ var djL=val("craft")==="dj", dpL=val("craft")==="djprod"; h+='<div class="sec-intro"><h1>'+esc(sec.name)+'</h1><p>'+esc(dpL&&sec.plainDP?sec.plainDP:(djL&&sec.plainDJ?sec.plainDJ:sec.plain))+'</p></div>';
+        var lsn=(dpL&&sec.lessonDP)?sec.lessonDP:((djL&&sec.lessonDJ)?sec.lessonDJ:sec.lesson); if(lsn) h+=lessonHTML(lsn);
         h+= (sec.id==="plan"?planCard():sectionBanner(sec)); }
       else { h+='<div class="block">'+renderBlock(blk, (bi===0?st-1:st))+'</div>'; }
       var sectionEnd = (bi===vb.length-1) && (st===sc-1);
