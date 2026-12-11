@@ -3477,15 +3477,137 @@
   },
   {
     "week": "2026-W50",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "cities": {
-      "Delhi": {
-        "Little Theatre Group (LTG) Auditorium": {
+      "Kolkata": {
+        "Nazrul Mancha": {
+          "shows": 1,
+          "price_min": 200,
+          "price_max": 200,
+          "next_date": "2026-12-11"
+        },
+        "Aquatica Ground": {
+          "shows": 2,
+          "price_min": 999,
+          "price_max": 999,
+          "next_date": "2026-12-12"
+        },
+        "Behala Sarat Sadan": {
+          "shows": 1,
+          "price_min": 100,
+          "price_max": 100,
+          "next_date": "2026-12-12"
+        },
+        "Someplace Else": {
+          "shows": 1,
+          "price_min": 500,
+          "price_max": 500,
+          "next_date": "2026-12-12"
+        },
+        "Venue To Be Announced": {
+          "shows": 3,
+          "price_min": 13,
+          "price_max": 499,
+          "next_date": "2026-12-13"
+        },
+        "Basanth Bahar (Dhaara Manch Baithaks)": {
+          "shows": 1,
+          "price_min": 400,
+          "price_max": 400,
+          "next_date": "2026-12-14"
+        },
+        "Uttam Mancha": {
+          "shows": 1,
+          "price_min": 200,
+          "price_max": 200,
+          "next_date": "2026-12-17"
+        },
+        "Kolkata Centre for Creativity": {
+          "shows": 1,
+          "price_min": 1000,
+          "price_max": 1000,
+          "next_date": "2026-12-17"
+        },
+        "The Ramakrishna Mission Institute of Culture": {
           "shows": 1,
           "price_min": 499,
           "price_max": 499,
-          "next_date": "2026-12-10"
+          "next_date": "2026-12-18"
         },
+        "Vivekananda Yuba Bharati Krirangan": {
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "2026-12-19"
+        },
+        "PC Chandra Garden": {
+          "shows": 1,
+          "price_min": 999,
+          "price_max": 999,
+          "next_date": "2026-12-24"
+        },
+        "Kala Mandir Auditorium": {
+          "shows": 2,
+          "price_min": 499,
+          "price_max": 799,
+          "next_date": "2026-12-25"
+        },
+        "GD Birla Sabhaghar": {
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "2027-01-09"
+        },
+        "Netaji In-Door Stadium": {
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "2027-01-30"
+        },
+        "Biswa Bangla Convention Centre": {
+          "shows": 1,
+          "price_min": 999,
+          "price_max": 999,
+          "next_date": "2027-03-27"
+        },
+        "Venue to be announced": {
+          "shows": 1,
+          "price_min": 999,
+          "price_max": 999,
+          "next_date": "2027-01-23"
+        },
+        "Venue TBC": {
+          "shows": 7,
+          "price_min": 299,
+          "price_max": 21000,
+          "next_date": "21 Nov Sat"
+        },
+        "King Edition": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "22 Nov Sun"
+        },
+        "Park Street": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "25 Dec Fri"
+        },
+        "The Calcutta Listening Club": {
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "29 Nov Sun"
+        },
+        "Dhono Dhanyo Auditorium": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-27"
+        }
+      },
+      "Delhi": {
         "The Quorum": {
           "shows": 1,
           "price_min": 11950,
@@ -3559,7 +3681,7 @@
           "next_date": "2027-05-22"
         },
         "Venue TBC": {
-          "shows": 37,
+          "shows": 38,
           "price_min": 250,
           "price_max": 200000,
           "next_date": "2026-12-12"
@@ -3569,6 +3691,12 @@
           "price_min": 999,
           "price_max": 3999,
           "next_date": "2026-12-25"
+        },
+        "Cosy Box": {
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 1499,
+          "next_date": "2026-12-26"
         },
         "Cosy Box,": {
           "shows": 1,
@@ -3582,10 +3710,10 @@
           "price_max": 600,
           "next_date": "21 Nov Sat"
         },
-        "Cosy Box": {
+        "Buen outdoor": {
           "shows": 1,
-          "price_min": 799,
-          "price_max": 1499,
+          "price_min": null,
+          "price_max": null,
           "next_date": "26 Dec Sat"
         },
         "Bad Bard": {
@@ -3654,6 +3782,12 @@
           "price_max": 999,
           "next_date": "30 Dec Wed"
         },
+        "MOLECULE IFC": {
+          "shows": 1,
+          "price_min": 3499,
+          "price_max": 3499,
+          "next_date": "31 Dec Thu"
+        },
         "International Trade Expo Centre Limited": {
           "shows": 1,
           "price_min": null,
@@ -3671,134 +3805,6 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-03-27"
-        }
-      },
-      "Kolkata": {
-        "GD Birla Sabhaghar": {
-          "shows": 2,
-          "price_min": 199,
-          "price_max": 499,
-          "next_date": "2026-12-10"
-        },
-        "Nazrul Mancha": {
-          "shows": 1,
-          "price_min": 200,
-          "price_max": 200,
-          "next_date": "2026-12-11"
-        },
-        "Aquatica Ground": {
-          "shows": 2,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "2026-12-12"
-        },
-        "Behala Sarat Sadan": {
-          "shows": 1,
-          "price_min": 100,
-          "price_max": 100,
-          "next_date": "2026-12-12"
-        },
-        "Someplace Else": {
-          "shows": 1,
-          "price_min": 500,
-          "price_max": 500,
-          "next_date": "2026-12-12"
-        },
-        "Venue To Be Announced": {
-          "shows": 3,
-          "price_min": 13,
-          "price_max": 499,
-          "next_date": "2026-12-13"
-        },
-        "Basanth Bahar (Dhaara Manch Baithaks)": {
-          "shows": 1,
-          "price_min": 400,
-          "price_max": 400,
-          "next_date": "2026-12-14"
-        },
-        "Uttam Mancha": {
-          "shows": 1,
-          "price_min": 200,
-          "price_max": 200,
-          "next_date": "2026-12-17"
-        },
-        "Kolkata Centre for Creativity": {
-          "shows": 1,
-          "price_min": 1000,
-          "price_max": 1000,
-          "next_date": "2026-12-17"
-        },
-        "The Ramakrishna Mission Institute of Culture": {
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "2026-12-18"
-        },
-        "Vivekananda Yuba Bharati Krirangan": {
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "2026-12-19"
-        },
-        "PC Chandra Garden": {
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "2026-12-24"
-        },
-        "Kala Mandir Auditorium": {
-          "shows": 2,
-          "price_min": 499,
-          "price_max": 799,
-          "next_date": "2026-12-25"
-        },
-        "Netaji In-Door Stadium": {
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "2027-01-30"
-        },
-        "Biswa Bangla Convention Centre": {
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "2027-03-27"
-        },
-        "Venue to be announced": {
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "2027-01-23"
-        },
-        "Venue TBC": {
-          "shows": 7,
-          "price_min": 299,
-          "price_max": 21000,
-          "next_date": "21 Nov Sat"
-        },
-        "King Edition": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "22 Nov Sun"
-        },
-        "Park Street": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "25 Dec Fri"
-        },
-        "The Calcutta Listening Club": {
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "29 Nov Sun"
-        },
-        "Dhono Dhanyo Auditorium": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-27"
         }
       },
       "New Chandigarh": {
@@ -3829,10 +3835,10 @@
           "next_date": "2027-01-23"
         },
         "Venue TBC": {
-          "shows": 60,
+          "shows": 59,
           "price_min": 80,
           "price_max": 200000,
-          "next_date": "2026-12-10"
+          "next_date": "2026-12-11"
         },
         "HOD CLUB": {
           "shows": 18,
@@ -4027,12 +4033,28 @@
           "next_date": null
         }
       },
+      "Manali": {
+        "Venue TBC": {
+          "shows": 1,
+          "price_min": 1499,
+          "price_max": 3499,
+          "next_date": "2026-12-11"
+        }
+      },
+      "Alibag": {
+        "Venue TBC": {
+          "shows": 1,
+          "price_min": 1500,
+          "price_max": 1500,
+          "next_date": "2026-12-12"
+        }
+      },
       "Hyderabad": {
         "Venue TBC": {
-          "shows": 10,
+          "shows": 9,
           "price_min": 49,
           "price_max": 45000,
-          "next_date": "2026-12-10"
+          "next_date": "2026-12-12"
         },
         "Ayaan & Tushara": {
           "shows": 1,
@@ -4053,22 +4075,6 @@
           "next_date": "2027-05-15"
         }
       },
-      "Manali": {
-        "Venue TBC": {
-          "shows": 1,
-          "price_min": 1499,
-          "price_max": 3499,
-          "next_date": "2026-12-11"
-        }
-      },
-      "Alibag": {
-        "Venue TBC": {
-          "shows": 1,
-          "price_min": 1500,
-          "price_max": 1500,
-          "next_date": "2026-12-12"
-        }
-      },
       "Pune": {
         "antisocial": {
           "shows": 1,
@@ -4077,9 +4083,9 @@
           "next_date": "2026-12-12"
         },
         "Venue TBC": {
-          "shows": 12,
+          "shows": 14,
           "price_min": 200,
-          "price_max": 2000,
+          "price_max": 50000,
           "next_date": "21 Nov Sat"
         },
         "Ballr -": {
@@ -4108,12 +4114,6 @@
           "price_max": 499,
           "next_date": "27 Dec Sun"
         },
-        "goSTOPS Jaipur, Civil Lines": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31"
-        },
         "Deep Smriti Auditorium": {
           "shows": 1,
           "price_min": null,
@@ -4131,7 +4131,7 @@
         "Venue TBC": {
           "shows": 2,
           "price_min": 3999,
-          "price_max": 47999,
+          "price_max": 199999,
           "next_date": "2026-12-18"
         }
       },
@@ -4310,12 +4310,6 @@
           "price_max": 1999,
           "next_date": "26 Dec Sat"
         },
-        "goSTOPS Lite Varanasi": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31"
-        },
         "DLW (BLW) Auditorium": {
           "shows": 1,
           "price_min": null,
@@ -4346,7 +4340,7 @@
           "price_max": 1499,
           "next_date": "31 Dec Thu"
         },
-        "goSTOPS Kasol": {
+        "goSTOPS PLUS Kasol, Manikaran Road | Bar and Hostel": {
           "shows": 1,
           "price_min": null,
           "price_max": null,
@@ -4427,32 +4421,8 @@
           "next_date": "2026-12-29"
         }
       },
-      "Madikeri": {
-        "goSTOPS Coorg": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31"
-        }
-      },
-      "Allampura": {
-        "goSTOPS PLUS Chikmagalur": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31"
-        }
-      },
       "Chondhi": {
         "goSTOPS Alibaug": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31"
-        }
-      },
-      "Nainital": {
-        "goSTOPS Nainital": {
           "shows": 1,
           "price_min": null,
           "price_max": null,
@@ -4469,30 +4439,6 @@
       },
       "Mussoorie": {
         "goSTOPS Mussoorie, Mall Road": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31"
-        }
-      },
-      "Bir": {
-        "goSTOPS Bir Landing Site": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31"
-        }
-      },
-      "Dharamshala": {
-        "goSTOPS McLeodganj, Bhagsu": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31"
-        }
-      },
-      "Ooty": {
-        "goSTOPS OOTY": {
           "shows": 1,
           "price_min": null,
           "price_max": null,
