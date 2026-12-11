@@ -201,3 +201,5 @@ from guides_content import GUIDES
 if __name__ == "__main__":
     for g in GUIDES:
         print("wrote guides/" + build(g) + "/")
+    # re-add the related-links blocks the rebuild just wiped
+    import add_related_links; add_related_links.main()

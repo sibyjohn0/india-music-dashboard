@@ -251,6 +251,7 @@ nav.js-primnav a{{font-size:22px!important;font-weight:700!important;padding:14p
   <h1>Upcoming concerts, festivals and tours in India, {datetime.date.today().year}</h1>
   <p class="lead">Every upcoming concert, festival and tour worth knowing about, in one place: dates, cities, venues and ticket links, from India's marquee festivals to the international acts touring here. Deduped from the ticketing platforms and updated daily.</p>
   <div class="stat">{c.get("festivals",0)} festivals · {c.get("tours",0)} tours · {c.get("international",0)} international acts · updated {updated}</div>
+  <p style="font-size:14px;margin-top:10px">Concerts by city: <a href="/venues/delhi/" style="color:var(--pink-text);font-weight:600">Delhi</a> · <a href="/venues/mumbai/" style="color:var(--pink-text);font-weight:600">Mumbai</a> · <a href="/venues/bengaluru/" style="color:var(--pink-text);font-weight:600">Bangalore</a> · <a href="/venues/hyderabad/" style="color:var(--pink-text);font-weight:600">Hyderabad</a> · <a href="/venues/pune/" style="color:var(--pink-text);font-weight:600">Pune</a> · <a href="/venues/goa/" style="color:var(--pink-text);font-weight:600">Goa</a>. Festival guides: <a href="/live/dgtl-india-2026/" style="color:var(--pink-text);font-weight:600">DGTL India 2026</a>. The data behind the scene: <a href="/deep-dive/" style="color:var(--pink-text);font-weight:600">Indian indie music data</a>.</p>
 
   <div class="cta" style="margin-top:24px">
     <h3>Running a festival or tour?</h3>

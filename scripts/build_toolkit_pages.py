@@ -62,6 +62,20 @@ TITLE_OVERRIDE = {
     "run-sheet-template": "Day Sheet / Run Sheet Template for Tour Managers (India)",
 }
 DESC_OVERRIDE = {
+    # SEO pass 11 Dec 2026: the auto-extracted first line was too short or off-topic for these.
+    "album-marketing-plan-template": "A free album marketing plan template for Indian artists: goals, audience, content, PR, playlist and ad plans week by week. Works for singles and EPs too.",
+    "contact-directory-template": "A free contact directory template for musicians in India: keep promoters, venues, press, curators, brands and collaborators in one sheet you can actually use.",
+    "genius-zone-task-audit": "A free task audit for artists: sort your weekly work into what only you can do and what to hand off, so more of your time goes into music.",
+    "industry-trends-questionnaire": "A free questionnaire for tracking India's music industry trends: who broke through, what drove it, and what it means for your next release and strategy.",
+    "isrc-upc-code-guide": "What ISRC and UPC codes are, how they differ, why they matter for getting paid, and how independent artists in India get both free through a distributor.",
+    "publicists-101-guide-india": "What music publicists do in India, what PR costs, when you actually need one, and how to find and judge a publicist before you pay for a campaign.",
+    "publishers-101-guide-india": "What music publishers do in India, how publishing royalties work, and when an independent songwriter needs a publisher versus registering with IPRS alone.",
+    "radio-formats-101-guide-india": "The radio formats in India explained: FM, community, college and online radio, what each one plays, and which ones are realistic for an independent artist.",
+    "talent-buyers-101-guide-india": "Who talent buyers are in India's live music scene, how they decide who to book, and how independent artists can build relationships that lead to paid slots.",
+    "tour-booking-guide-india": "How to book a tour in India as an independent artist: routing cities, pitching venues and promoters, deals and fees, and the paperwork to confirm each show.",
+    "tour-budget-template": "A free tour budget template for Indian musicians: travel, stay, crew, gear and per diems against fees and merch, so you know if a tour pays before you book it.",
+    "tour-itinerary-template": "A free tour itinerary template for bands and artists in India: travel, call times, venues, stays and contacts for every day, ready to share with the whole crew.",
+    "tour-managers-101-guide-india": "What a tour manager does, when an independent artist in India needs one, what they cost, and how to find and work with a good tour manager.",
     "stage-plots-input-list-guide": "What to put on a stage plot and input list for Indian venues, and why sending one in advance changes how a venue treats your band on load-in day.",
     "playlist-curators-101-guide-india": "How independent Indian playlist curators actually work, what makes them add a track, and how to pitch without sounding like a form email.",
     "run-sheet-template": "A free day sheet and run sheet template for touring in India: load-in, soundcheck, doors and set times in one sheet your tour manager and the venue can both follow.",
@@ -367,3 +381,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # re-add the related-links blocks the rebuild just wiped
+    import add_related_links; add_related_links.main()
