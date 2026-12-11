@@ -70,9 +70,8 @@ footer{display:flex;flex-direction:column;gap:12px;padding:26px 32px;border-top:
 .spotlight-section.is-empty{display:none}
 @media(min-width:1260px){.spotlight-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.spotlight-section{padding-left:16px;padding-right:16px}.spotlight-card{padding:16px 12px}}
 @media(min-width:601px) and (max-width:1259px){.spotlight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.swipe-hint{display:none;color:#FFD23F;font-weight:700}
 .all-title{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(19px,2.6vw,24px);font-weight:800;letter-spacing:-.4px;color:#241B2E;margin:0 0 14px}
-@media(max-width:600px){.spotlight-section{padding:22px 14px 24px}.spotlight-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:max(240px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 12px 10px;margin:0 -14px;scrollbar-width:none}.spotlight-grid::-webkit-scrollbar{display:none}.spotlight-card{scroll-snap-align:center}.swipe-hint{display:inline}}
+@media(max-width:600px){.spotlight-section{padding:22px 14px 24px}.spotlight-grid{grid-template-columns:1fr;gap:16px}.spotlight-grid .spotlight-card{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-areas:"img name" "img tags" "img links";column-gap:12px;row-gap:6px;align-items:start;padding:14px 12px 12px}.spotlight-grid .spotlight-card .chart-name{grid-area:name;font-size:15px}.spotlight-grid .spotlight-card .tag-row{grid-area:tags;margin:0}.spotlight-grid .spotlight-card .chart-note{display:none}.spotlight-grid .spotlight-card .chart-preview{grid-area:img;margin-top:0;width:84px;border-radius:8px}.spotlight-grid .spotlight-card .chart-preview .play-trigger{width:34px;height:34px;font-size:12px;box-shadow:2px 2px 0 #241B2E}.spotlight-grid .spotlight-card .artist-links{grid-area:links;padding-top:2px;gap:5px}.spotlight-grid .spotlight-card .artist-links a{height:30px;font-size:11px;padding:0 5px}.spotlight-grid .spotlight-card .chart-player{grid-column:1/-1;grid-row:4;margin-top:6px}.spotlight-grid .spotlight-card .city-tag,.spotlight-grid .spotlight-card .artist-tag{font-size:10px;padding:2px 7px}.spotlight-section:not(.expanded):not(.filtering) .spotlight-grid .spotlight-card:nth-child(n+6){display:none}.fresh-more{display:block;width:100%;margin-top:16px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:#241B2E;background:#FFD23F;border:2px solid #241B2E;border-radius:10px;padding:11px;box-shadow:3px 3px 0 #241B2E;cursor:pointer}.spotlight-section.expanded .fresh-more,.spotlight-section.filtering .fresh-more{display:none}}@media(max-width:360px){.spotlight-grid .spotlight-card{grid-template-columns:64px minmax(0,1fr)}.spotlight-grid .spotlight-card .chart-preview{width:64px}.spotlight-grid .spotlight-card .artist-links{flex-wrap:wrap}.spotlight-grid .spotlight-card .artist-links a{flex:0 0 auto;min-width:auto;font-size:10.5px;padding:0 7px}}@media(min-width:601px){.fresh-more{display:none}}
 
 @media(max-width:600px){.artist-flat-grid{grid-template-columns:1fr}}
 .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
@@ -142,7 +141,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
       <div class="spotlight-section">
     <div class="spotlight-eyebrow">Fresh 10 &middot; Just added</div>
     <h2 class="spotlight-title">The 10 newest artists on the page</h2>
-    <p class="spotlight-sub">Our latest features, newest first. This list moves every time we add someone.<span class="swipe-hint"> Swipe to see all 10&nbsp;&rarr;</span></p>
+    <p class="spotlight-sub">Our latest features, newest first. This list moves every time we add someone.</p>
     <div class="spotlight-grid">
         <article class="city-card spotlight-card" id="retardesh" data-city="across-india" data-genre="pop">
             <h3 class="chart-name" title="retardesh">retardesh</h3>
@@ -230,6 +229,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
           <a href="https://www.instagram.com/somaksinhalive/" target="_blank" rel="noopener">Instagram</a></div>
           </article>
     </div>
+    <button type="button" class="fresh-more" onclick="this.closest('.spotlight-section').classList.add('expanded')">Show all 10 &darr;</button>
   </div>
 
 <div class="artist-chart">
@@ -924,9 +924,8 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
       if (fresh) {
         var filtering = !!(q || activeCity || activeGenre);
         fresh.classList.toggle('is-empty', !fresh.querySelector('.spotlight-card:not(.is-hidden)'));
+        fresh.classList.toggle('filtering', filtering);
         fresh.querySelector('.spotlight-title').textContent = filtering ? 'Matches from the 10 newest artists' : 'The 10 newest artists on the page';
-        fresh.querySelector('.swipe-hint').hidden = filtering;
-        fresh.querySelector('.spotlight-grid').scrollLeft = 0;
       }
       count.textContent = (q || activeCity || activeGenre) ? ('Showing ' + shown + ' of ' + total) : (total + ' artists');
     }
@@ -952,6 +951,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
     if (location.hash) {
       var target = document.querySelector(location.hash + '.city-card');
       if (target) {
+        var band = target.closest('.spotlight-section'); if (band) band.classList.add('expanded');
         setTimeout(function(){ target.scrollIntoView({block:'center', inline:'center', behavior:'smooth'}); }, 50);
       }
     }

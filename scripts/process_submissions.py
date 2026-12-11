@@ -233,7 +233,9 @@ def update_spotlight(html, new_spotlight_cards_newest_last):
     """
     if not new_spotlight_cards_newest_last:
         return html, []
-    m = re.search(r'(<div class="spotlight-grid">\n)(.*?)(\n?    </div>\n  </div>)', html, re.S)
+    # The grid may be followed by the mobile "Show all 10" button before the
+    # section closes; allow it so the match never runs past the band.
+    m = re.search(r'(<div class="spotlight-grid">\n)(.*?)(\n?    </div>\n(?:    <button[^\n]*\n)?  </div>)', html, re.S)
     if not m:
         return html, []
     existing = re.findall(r'<article class="[^"]*spotlight-card[^"]*".*?</article>', m.group(2), re.S)
