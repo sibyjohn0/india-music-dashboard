@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-11T16:32:01.925679+00:00",
+  "generated_at": "2026-12-12T15:42:03.320763+00:00",
   "counts": {
     "festivals": 24,
     "tours": 21,
     "marquee": 14,
     "international": 9,
     "indian": 36,
-    "new_this_run": 8
+    "new_this_run": 0
   },
   "festivals": [
     {
@@ -326,33 +326,6 @@
       "origin": "indian"
     },
     {
-      "title": "Renault HIFAF Festival Pass",
-      "type": "festival",
-      "key": "renault hifaf festival pass",
-      "cities": [
-        "Manali"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-11",
-          "date_obj": "2026-12-11",
-          "city": "Manali",
-          "venue": "",
-          "time": "11:00 AM",
-          "price": "₹1,499–₹3,499",
-          "url": "https://www.skillboxes.com/events/renault-hifaf-sbsuxdlu",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-11",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
       "title": "ART CONNECT FEST",
       "type": "festival",
       "key": "art connect fest",
@@ -447,7 +420,7 @@
           "city": "Goa",
           "venue": "",
           "time": "07:00 AM",
-          "price": "₹5,000–₹12,500",
+          "price": "₹6,000–₹13,999",
           "url": "https://www.skillboxes.com/events/anam-cara-festival-2026-sboikjfv",
           "source": "skillboxes"
         }
@@ -579,6 +552,33 @@
       "origin": "indian"
     },
     {
+      "title": "GAIA 3 Day Festival Pass",
+      "type": "festival",
+      "key": "gaia 3 day festival pass",
+      "cities": [
+        "Hoshiarpur"
+      ],
+      "dates": [
+        {
+          "date": "2027-01-22",
+          "date_obj": "2027-01-22",
+          "city": "Hoshiarpur",
+          "venue": "",
+          "time": "11:00 AM",
+          "price": "from ₹7,999",
+          "url": "https://www.skillboxes.com/events/gaia-festival-2027-pass",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2027-01-22",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "Sunburn Arena Ft. Martin Garrix",
       "type": "festival",
       "key": "sunburn arena ft martin garrix",
@@ -607,44 +607,6 @@
     }
   ],
   "tours": [
-    {
-      "title": "Rainburn: Adrift in India Tour",
-      "type": "tour",
-      "key": "rainburn adrift in india tour",
-      "cities": [
-        "Goa",
-        "Guwahati"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-11",
-          "date_obj": "2026-12-11",
-          "city": "Goa",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "from ₹499",
-          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-goa-sbgunogk",
-          "source": "skillboxes"
-        },
-        {
-          "date": "2027-11-28",
-          "date_obj": "2027-11-28",
-          "city": "Guwahati",
-          "venue": "Guwahati",
-          "time": "08:00 PM",
-          "price": "",
-          "url": "https://www.skillboxes.com/events/thirty-seven-adrift-in-india-guwahati-sbgqdtrc",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-11",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
     {
       "title": "Casa Bacardí On Tour",
       "type": "tour",
@@ -1191,6 +1153,7 @@
         "Indore",
         "Jaipur",
         "Madanayakanahalli",
+        "Mohali",
         "Mumbai",
         "New Delhi"
       ],
@@ -1208,8 +1171,8 @@
         {
           "date": "2027-01-23",
           "date_obj": "2027-01-23",
-          "city": "",
-          "venue": "",
+          "city": "Mohali",
+          "venue": "DKG Landcorp",
           "time": "18:00",
           "price": "",
           "url": "https://thumpn.com/event/ZV3P85/arijit-singh-india-tour-chandigarh",
@@ -1398,6 +1361,33 @@
       "origin": "indian"
     },
     {
+      "title": "Aditya Rikhari's Meri Paro India Tour",
+      "type": "tour",
+      "key": "aditya rikhari s meri paro india tour",
+      "cities": [
+        "Bengaluru"
+      ],
+      "dates": [
+        {
+          "date": "2027-01-17",
+          "date_obj": "2027-01-17",
+          "city": "Bengaluru",
+          "venue": "Phoenix Market City, Whitefield",
+          "time": "",
+          "price": "from ₹999",
+          "url": "https://in.bookmyshow.com/events/aditya-rikhari-s-meri-paro-india-tour-bengaluru/et4rlb4gqg",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2027-01-17",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "Gorillaz The Mountain Tour 2027",
       "type": "tour",
       "key": "gorillaz the mountain tour",
@@ -1436,24 +1426,8 @@
       "origin": "international"
     }
   ],
-  "new_this_run": [
-    "ANAM CARA FESTIVAL 2026",
-    "Sunburn Festival",
-    "Vijay Antony Live In Concert",
-    "Sooraj Santhosh Live in Bangalore - Neram 19",
-    "Sunburn Arena Ft. The Chainsmokers",
-    "ARJUN KANUNGO LIVE IN CONCERT",
-    "Yohani Live in concert",
-    "Dhvani Bhanushali Live In Bengaluru"
-  ],
+  "new_this_run": [],
   "_all_keys": [
-    "casa bacard on tour",
-    "faheem abdullah the unbecoming india tour",
-    "home festival",
-    "arijit singh india tour",
-    "peter cat recording co",
-    "rainburn adrift in india tour",
-    "renault hifaf festival pass",
     "danza occulta india presents h ctor oaks",
     "khalid live in",
     "art connect fest",
@@ -1479,6 +1453,7 @@
     "u me festival x dynamo",
     "hentai cameraman live in",
     "karan kanchan s kitty party india tour",
+    "rainburn adrift in india tour",
     "benny dayal live in",
     "parvati shangri",
     "last minute india on tour",
@@ -1497,6 +1472,11 @@
     "sunburn arena ft martin garrix",
     "papon live in concert",
     "gorillaz the mountain tour",
+    "casa bacard on tour",
+    "faheem abdullah the unbecoming india tour",
+    "home festival",
+    "arijit singh india tour",
+    "peter cat recording co",
     "nh7 weekender",
     "echoes of earth",
     "magnetic fields festival",
