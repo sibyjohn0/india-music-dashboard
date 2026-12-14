@@ -40,7 +40,7 @@ def main():
 
     text = (
         f"Radar tracks independent Indian musicians, live venues, and upcoming shows "
-        f"across six cities, updated daily from public data. It currently tracks "
+        f"across India's main gig cities, updated daily from public data. It currently tracks "
         f"{n_artists} independent artists and {n_shows} upcoming shows across "
         f"{city_names}. It surfaces which artists are breaking out week over week "
         f"and what is actually playing live right now, not a static directory."

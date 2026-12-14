@@ -4,7 +4,7 @@ build_venues.py — Aggregate the ticketing-feed events into a per-venue dataset
 for the /venues/ SEO pages ("Live music venues in <city>").
 
 Curation layer over the existing event fetchers (no new scraping). For each of
-the six metros it lists the venues that actually host live music, each with its
+the ten cities it lists the venues that actually host live music, each with its
 upcoming gigs, price range and locality — the raw material for a venue page +
 MusicVenue schema, and the internal-linking loop with /live/.
 
@@ -18,7 +18,7 @@ DATA = os.path.join(HERE, "..", "data")
 OUT = os.path.join(DATA, "venues.json")
 TODAY = date.today()
 
-# The six metros + the localities/mislabels that roll up into each.
+# The ten gig cities + the localities/mislabels that roll up into each.
 METROS = {
     "Mumbai":    ["mumbai", "bombay", "navi mumbai", "thane", "mulund", "andheri",
                   "bandra", "lower parel", "worli", "ncpa", "juhu", "khar"],
@@ -31,6 +31,12 @@ METROS = {
     "Pune":      ["pune", "kalyani nagar", "koregaon", "viman nagar", "hinjewadi"],
     "Goa":       ["goa", "calangute", "anjuna", "vagator", "panjim", "panaji", "mapusa",
                   "candolim", "morjim", "assagao", "siolim", "baga"],
+    "Kolkata":   ["kolkata", "calcutta", "salt lake", "park street", "rajarhat"],
+    "Chennai":   ["chennai", "madras", "adyar", "nungambakkam", "besant nagar", "anna nagar",
+                  "velachery", "alwarpet", "kilpauk"],
+    "Jaipur":    ["jaipur"],
+    "Chandigarh": ["chandigarh", "mohali", "panchkula", "zirakpur",
+                   "sahibzada ajit singh nagar"],
 }
 # Longest-first so "navi mumbai" wins over "mumbai".
 METRO_LOOKUP = sorted(
@@ -38,10 +44,15 @@ METRO_LOOKUP = sorted(
     key=lambda p: -len(p[0]))
 
 SLUG = {"Mumbai": "mumbai", "Delhi": "delhi", "Bengaluru": "bengaluru",
-        "Hyderabad": "hyderabad", "Pune": "pune", "Goa": "goa"}
+        "Hyderabad": "hyderabad", "Pune": "pune", "Goa": "goa",
+        "Kolkata": "kolkata", "Chennai": "chennai", "Jaipur": "jaipur", "Chandigarh": "chandigarh"}
 
 JUNK_VENUE = re.compile(r"^\s*$|venue to be announced|to be announced|^tba$|"
-                        r"multiple venues|^online|^various", re.I)
+                        r"multiple venues|^online|^various|^edition\b|\bedition$", re.I)
+# Ticketed events that aren't live music (sports screenings, film fan parties).
+NOT_GIG = re.compile(r"\bscreening\b|fan party", re.I)
+# Alternate city names that shouldn't show as a venue's "area".
+CITY_ALIASES = {"bombay", "calcutta", "madras", "bangalore", "bengaluru", "new delhi"}
 
 # A venue name that is really just a city/locality (bad feed data) — not a venue.
 PLACE_ONLY = set(t for toks in METROS.values() for t in toks) | {
@@ -64,6 +75,11 @@ def norm_city(city, venue):
     return None
 
 
+MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+DOWS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
 def parse_date(raw):
     if not raw:
         return None
@@ -73,13 +89,37 @@ def parse_date(raw):
             return date(int(m[1]), int(m[2]), int(m[3])).isoformat()
         except ValueError:
             return None
+    # Skillboxes gives "22 Nov Sun" with no year: pick the year (last, this,
+    # next) whose weekday matches, nearest to today.
+    m = re.match(r"(\d{1,2})\s+([A-Za-z]{3})\w*\s+([A-Za-z]{3})", str(raw).strip())
+    if m and m[2].lower() in MONTHS and m[3].lower() in DOWS:
+        hits = []
+        for y in (TODAY.year - 1, TODAY.year, TODAY.year + 1):
+            try:
+                d = date(y, MONTHS[m[2].lower()], int(m[1]))
+            except ValueError:
+                continue
+            if d.weekday() == DOWS.index(m[3].lower()):
+                hits.append(d)
+        if hits:
+            return min(hits, key=lambda d: abs((d - TODAY).days)).isoformat()
     return None
+
+
+def venue_key(venue, metro):
+    """Collapse feed spellings of one room ("Watson's Chennai." / "Watsons.pub Chennai.")."""
+    k = re.sub(r"\.pub\b", "", venue.lower())
+    for tok in METROS[metro]:
+        k = re.sub(rf"\b{re.escape(tok)}\b", "", k)
+    k = re.sub(r"[^a-z0-9]+", "", k)
+    k = re.sub(r"s$", "", k)
+    return k or venue.lower()
 
 
 def area_of(venue, city):
     low = venue.lower()
     for a in sorted(AREA_WORDS, key=len, reverse=True):
-        if a not in ("goa",) and re.search(rf"\b{re.escape(a)}\b", low) and a != city.lower():
+        if a not in ("goa",) and a not in CITY_ALIASES and re.search(rf"\b{re.escape(a)}\b", low) and a != city.lower():
             return a.title()
     return ""
 
@@ -113,10 +153,13 @@ def build():
             metro = norm_city(e.get("city", ""), venue)
             if not metro:
                 continue
-            iso = parse_date(e.get("date"))
-            if iso and iso < TODAY.isoformat():
+            if NOT_GIG.search(e.get("name") or ""):
                 continue
-            key = (metro, venue)
+            iso = parse_date(e.get("date"))
+            # Undated rows can't be shown as upcoming (or carry Event schema).
+            if not iso or iso < TODAY.isoformat():
+                continue
+            key = (metro, venue_key(venue, metro))
             v = venues.setdefault(key, {"name": venue, "city": metro,
                                         "area": area_of(venue, metro), "gigs": []})
             v["gigs"].append({
@@ -160,7 +203,7 @@ def build():
     json.dump(out, open(OUT, "w"), indent=2, ensure_ascii=False)
     tot_v = sum(c["venue_count"] for c in out["cities"].values())
     tot_s = sum(c["show_count"] for c in out["cities"].values())
-    print(f"build_venues: {tot_v} venues, {tot_s} upcoming shows across {len(METROS)} metros")
+    print(f"build_venues: {tot_v} venues, {tot_s} upcoming shows across {len(METROS)} cities")
     for slug, c in out["cities"].items():
         print(f"  {c['name']:10} {c['venue_count']:3} venues, {c['show_count']:3} shows"
               f"  | top: {', '.join(v['name'][:22] for v in c['venues'][:3])}")

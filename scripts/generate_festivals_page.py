@@ -13,6 +13,19 @@ REPO = Path(__file__).resolve().parent.parent
 SRC = REPO / "data" / "festivals.json"
 OUT = REPO / "live" / "index.html"
 
+
+def _venue_cities():
+    """Cities with at least one upcoming show, busiest first (from data/venues.json)."""
+    import json as _j, os as _o
+    p = _o.path.join(_o.path.dirname(__file__), "..", "data", "venues.json")
+    try:
+        cities = _j.load(open(p))["cities"]
+    except Exception:
+        return [("mumbai", "Mumbai"), ("delhi", "Delhi"), ("bengaluru", "Bangalore")]
+    names = {"bengaluru": "Bangalore"}
+    return [(k, names.get(k, c["name"])) for k, c in
+            sorted(cities.items(), key=lambda kv: -kv[1]["show_count"]) if c["show_count"]]
+
 def esc(s): return html.escape(str(s or ""), quote=True)
 
 def fmt(iso):
@@ -154,6 +167,9 @@ def build():
     featured_html = "\n".join(featured_card(e) for e in MANUAL_FEATURED)
     schema, n_events = schema_events(festivals + tours)
 
+    _vc = _venue_cities()
+    city_links = "\n".join(f'    <a class="official" href="/venues/{k}/">Concerts in {n} →</a>' for k, n in _vc)
+    city_inline = " · ".join(f'<a href="/venues/{k}/" style="color:var(--pink-text);font-weight:600">{n}</a>' for k, n in _vc)
     page = f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -251,7 +267,7 @@ nav.js-primnav a{{font-size:22px!important;font-weight:700!important;padding:14p
   <h1>Upcoming concerts, festivals and tours in India, {datetime.date.today().year}</h1>
   <p class="lead">Every upcoming concert, festival and tour worth knowing about, in one place: dates, cities, venues and ticket links, from India's marquee festivals to the international acts touring here. Deduped from the ticketing platforms and updated daily.</p>
   <div class="stat">{c.get("festivals",0)} festivals · {c.get("tours",0)} tours · {c.get("international",0)} international acts · updated {updated}</div>
-  <p style="font-size:14px;margin-top:10px">Concerts by city: <a href="/venues/delhi/" style="color:var(--pink-text);font-weight:600">Delhi</a> · <a href="/venues/mumbai/" style="color:var(--pink-text);font-weight:600">Mumbai</a> · <a href="/venues/bengaluru/" style="color:var(--pink-text);font-weight:600">Bangalore</a> · <a href="/venues/hyderabad/" style="color:var(--pink-text);font-weight:600">Hyderabad</a> · <a href="/venues/pune/" style="color:var(--pink-text);font-weight:600">Pune</a> · <a href="/venues/goa/" style="color:var(--pink-text);font-weight:600">Goa</a>. Festival guides: <a href="/live/dgtl-india-2026/" style="color:var(--pink-text);font-weight:600">DGTL India 2026</a>. The data behind the scene: <a href="/deep-dive/" style="color:var(--pink-text);font-weight:600">Indian indie music data</a>.</p>
+  <p style="font-size:14px;margin-top:10px">Concerts by city: {city_inline}. Festival guides: <a href="/live/dgtl-india-2026/" style="color:var(--pink-text);font-weight:600">DGTL India 2026</a>. The data behind the scene: <a href="/deep-dive/" style="color:var(--pink-text);font-weight:600">Indian indie music data</a>.</p>
 
   <div class="cta" style="margin-top:24px">
     <h3>Running a festival or tour?</h3>
@@ -274,12 +290,7 @@ nav.js-primnav a{{font-size:22px!important;font-weight:700!important;padding:14p
   <h2 class="sec">Concerts by city</h2>
   <div class="seclead">Every upcoming show at the venues hosting them, city by city.</div>
   <div class="links" style="flex-wrap:wrap">
-    <a class="official" href="/venues/mumbai/">Concerts in Mumbai →</a>
-    <a class="official" href="/venues/delhi/">Concerts in Delhi →</a>
-    <a class="official" href="/venues/bengaluru/">Concerts in Bengaluru →</a>
-    <a class="official" href="/venues/hyderabad/">Concerts in Hyderabad →</a>
-    <a class="official" href="/venues/pune/">Concerts in Pune →</a>
-    <a class="official" href="/venues/goa/">Concerts in Goa →</a>
+{city_links}
   </div>
 
   <div class="cta">

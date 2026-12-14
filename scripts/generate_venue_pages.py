@@ -15,7 +15,7 @@ VDIR = REPO / "venues"
 def esc(s): return html.escape(str(s or ""), quote=True)
 
 # Real, city-specific color (matched from each city's scene guide, not generic
-# boilerplate) so the 6 venue pages read as distinct pages, not a name-swapped
+# boilerplate) so the venue pages read as distinct pages, not a name-swapped
 # template. Keeps the venues page and its scene guide saying the same true thing.
 FLAVOR = {
     "mumbai": "Mumbai's live circuit runs from tiny bar stages to full festival grounds.",
@@ -23,6 +23,10 @@ FLAVOR = {
     "bengaluru": "Bengaluru is known for intimate listening rooms as much as clubs, which suits songwriters and live bands.",
     "hyderabad": "Hyderabad's live rooms run from cafes and pubs to larger club stages, and the scene has expanded noticeably in the last few years.",
     "pune": "Pune's live scene is built on pubs, cafes and mid-size venues with a steady gig calendar, fed by a young, music-hungry student crowd.",
+    "kolkata": "Kolkata's live circuit leans on a long band and rock tradition, with pubs, cafes and auditoriums alongside newer club nights.",
+    "chennai": "Chennai's live scene runs across cafes, pubs and auditoriums, with independent bands playing next to Carnatic-rooted and film-music acts.",
+    "jaipur": "Jaipur's gigs run from rooftop cafes and pubs to festivals staged at heritage properties.",
+    "chandigarh": "The Tricity circuit covers Chandigarh, Mohali and Panchkula, where Punjabi pop and club nights share the calendar with indie gigs.",
     "goa": "Goa's live map is beach clubs, open-air and hilltop venues concentrated in the north, and it's strongly electronic.",
 }
 
@@ -103,8 +107,12 @@ BURGER = '''<button class="mnav-burger" aria-label="Menu" aria-expanded="false" 
 SCRIPTJS = '''<script>document.addEventListener('click',function(e){var a=e.target.closest('nav.js-primnav a');if(a)document.body.classList.remove('mnav-open');});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.body.classList.remove('mnav-open');});</script>'''
 
 SEARCH_NAME = {"bengaluru": "Bangalore"}
+# Cities added in Dec 2026 stay noindex until they have enough rooms to be a
+# real page; the original six are already indexed and ranking, so never gated.
+ORIGINAL = ("mumbai", "delhi", "bengaluru", "hyderabad", "pune", "goa")
+INDEX_MIN_VENUES = 3
 
-def head(title, desc, canonical, extra_ld=""):
+def head(title, desc, canonical, extra_ld="", noindex=False):
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -113,7 +121,7 @@ def head(title, desc, canonical, extra_ld=""):
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}" />
-  <link rel="canonical" href="{esc(canonical)}" />
+  <link rel="canonical" href="{esc(canonical)}" />{'<meta name="robots" content="noindex,follow" />' if noindex else ""}
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{esc(canonical)}" />
@@ -226,20 +234,23 @@ def build():
     <span class="go">Check back soon</span>
   </a>''') for slug, c in order)
     tot_v = sum(c["venue_count"] for c in cities.values())
+    top3 = [c["name"] for _, c in order[:3]]
+    busiest_txt = (f"Based on what's on the calendar right now, {top3[0]} has the most active rooms, "
+                   f"followed by {top3[1]} and {top3[2]}.")
     tot_s = sum(c["show_count"] for c in cities.values())
     hub_ld = f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"CollectionPage","name":"Live music venues in India","url":"https://indiemusicindia.com/venues/","isPartOf":{{"@type":"WebSite","name":"Indie Music India","url":"https://indiemusicindia.com/"}}}}</script>
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"https://indiemusicindia.com/"}},{{"@type":"ListItem","position":2,"name":"Venues","item":"https://indiemusicindia.com/venues/"}}]}}</script>
-  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{"@type":"Question","name":"What counts as a live music venue here?","acceptedAnswer":{{"@type":"Answer","text":"A room, bar, club or outdoor space with an actual independent or live show booked on its calendar right now. Venues with no upcoming date are not listed."}}}},{{"@type":"Question","name":"Which Indian cities have the most live music venues?","acceptedAnswer":{{"@type":"Answer","text":"Based on what is currently on the calendar, Delhi and Goa have the most active rooms, followed by Bengaluru. This shifts week to week as tours route differently."}}}},{{"@type":"Question","name":"How do I book a live music venue for my own show?","acceptedAnswer":{{"@type":"Answer","text":"Most venues on this list book directly, not through a platform, so the ticketing page's organiser contact is the fastest route in."}}}}]}}</script>'''
+  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{"@type":"Question","name":"What counts as a live music venue here?","acceptedAnswer":{{"@type":"Answer","text":"A room, bar, club or outdoor space with an actual independent or live show booked on its calendar right now. Venues with no upcoming date are not listed."}}}},{{"@type":"Question","name":"Which Indian cities have the most live music venues?","acceptedAnswer":{{"@type":"Answer","text":"{busiest_txt} This shifts week to week as tours route differently."}}}},{{"@type":"Question","name":"How do I book a live music venue for my own show?","acceptedAnswer":{{"@type":"Answer","text":"Most venues on this list book directly, not through a platform, so the ticketing page's organiser contact is the fastest route in."}}}}]}}</script>'''
     hub = head("Live Music Venues in India: Gig Venues by City, Shows & Tickets",
-               "Live music venues across India by city: the rooms hosting gigs in Mumbai, Delhi, Bengaluru, Hyderabad, Pune and Goa, with shows and tickets.",
+               "Live music venues across India by city: gigs, shows and tickets in Mumbai, Delhi, Bangalore, Kolkata, Chennai, Goa and more.",
                "https://indiemusicindia.com/venues/", hub_ld)
     hub += f'''
 <div class="page">
   <div class="crumb"><a href="/">Home</a> / Venues</div>
   <div class="eyebrow">Live music venues</div>
   <h1>Live Music Venues in India</h1>
-  <p class="lead">Every upcoming concert, gig and live show across India, city by city: the rooms hosting live music in each metro, ranked by what's on, with ticket links. Built from the ticketing feeds and updated daily.</p>
-  <p style="font-size:14px;color:var(--muted);max-width:640px;margin:14px 0 24px;line-height:1.7">A live music venue here means a real room with a show actually on its calendar right now, not a listing that might book music someday. We pull from public ticketing platforms daily and group by city, so you can see what's actually playing in Delhi, Mumbai, Bengaluru, Goa, Pune and Hyderabad without digging through six different apps.</p>
+  <p class="lead">Every upcoming concert, gig and live show across India, city by city: the rooms hosting live music in each city, ranked by what's on, with ticket links. Built from the ticketing feeds and updated daily.</p>
+  <p style="font-size:14px;color:var(--muted);max-width:640px;margin:14px 0 24px;line-height:1.7">A live music venue here means a real room with a show actually on its calendar right now, not a listing that might book music someday. We pull from public ticketing platforms daily and group by city, so you can see what's actually playing in Delhi, Mumbai, Bengaluru, Kolkata, Chennai, Goa, Pune, Hyderabad, Jaipur and Chandigarh without digging through a stack of ticketing apps.</p>
   <div class="stat">{tot_v} venues · {tot_s} upcoming shows · updated {updated}</div>
 
   <div class="cta" style="margin-top:24px">
@@ -257,7 +268,7 @@ def build():
     <h3 style="font-size:15px;font-weight:800;margin:16px 0 4px">What counts as a live music venue here?</h3>
     <p style="font-size:14px;color:var(--muted);line-height:1.7">A room, bar, club or outdoor space with an actual independent or live show booked on its calendar right now. We don't list venues with no upcoming date, since a venue that isn't currently booking a show isn't useful to an artist or a fan searching today.</p>
     <h3 style="font-size:15px;font-weight:800;margin:16px 0 4px">Which Indian cities have the most live music venues?</h3>
-    <p style="font-size:14px;color:var(--muted);line-height:1.7">Based on what's actually on the calendar right now, Delhi and Goa have the most active rooms, followed by Bengaluru. That shifts week to week as tours route differently, so the numbers above are live, not fixed.</p>
+    <p style="font-size:14px;color:var(--muted);line-height:1.7">{busiest_txt} That shifts week to week as tours route differently, so the numbers above are live, not fixed.</p>
     <h3 style="font-size:15px;font-weight:800;margin:16px 0 4px">How do I book a live music venue for my own show?</h3>
     <p style="font-size:14px;color:var(--muted);line-height:1.7">Most venues on this list book directly, not through a platform, so the ticketing page's organiser contact is your fastest route in. See which rooms keep showing up on <a href="/venues/bengaluru/">Bengaluru</a>, <a href="/venues/mumbai/">Mumbai</a> or <a href="/venues/delhi/">Delhi</a>'s pages, those are the ones actively booking live acts.</p>
   </section>
@@ -285,6 +296,8 @@ def build():
         event_items, epos = [], 0
         for v in venues:
             for g in v["gigs"]:
+                if not g.get("date"):
+                    continue
                 epos += 1
                 event_items.append('{"@type":"ListItem","position":%d,"item":%s}' % (epos, gig_event_schema(g, v["name"], c["name"])))
         events_ld = (('\n  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList",'
@@ -300,8 +313,9 @@ def build():
         disp = SEARCH_NAME.get(slug, c["name"])
         page = head(f"Upcoming Concerts in {disp}: Live Music, Gigs & Venues",
                     f"Upcoming concerts and live music in {disp}: who's playing, where, and how to get tickets. {count_line}",
-                    f"https://indiemusicindia.com/venues/{slug}/", city_ld)
-        # All six metros now have a scene guide to link back to.
+                    f"https://indiemusicindia.com/venues/{slug}/", city_ld,
+                    noindex=slug not in ORIGINAL and c["venue_count"] < INDEX_MIN_VENUES)
+        # The original six cities have a scene guide to link back to.
         scene_link = (f' New here? Read the <a href="/guides/independent-music-scene-{slug}/" '
                       f'style="color:var(--pink-text);font-weight:700">{esc(c["name"])} scene guide</a>.'
                       if slug in ("mumbai", "bengaluru", "delhi", "hyderabad", "pune", "goa") else "")
