@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-13T14:19:28.030980+00:00",
-  "snapshot_date": "2026-12-13",
+  "generated_at": "2026-12-14T15:28:12.068219+00:00",
+  "snapshot_date": "2026-12-14",
   "cities": {
     "Bangalore": {
-      "total_shows": 111,
+      "total_shows": 109,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -12,14 +12,6 @@
           "price_max": null,
           "next_date": "21 Dec Mon",
           "growth": 0
-        },
-        {
-          "name": "BudBee Restobar 104",
-          "shows": 2,
-          "price_min": 49,
-          "price_max": 49,
-          "next_date": "2026-12-13",
-          "growth": -3
         },
         {
           "name": "NICE Grounds",
@@ -35,22 +27,6 @@
           "price_min": null,
           "price_max": null,
           "next_date": "21 Nov Sat",
-          "growth": 0
-        },
-        {
-          "name": "Vapour Pub And Brewery,  Indiranagar",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-13",
-          "growth": 0
-        },
-        {
-          "name": "Drava",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-13",
           "growth": 0
         },
         {
@@ -267,7 +243,7 @@
           "price_min": 3999,
           "price_max": 3999,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Bhartiya Mall Of",
@@ -278,10 +254,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 57
+      "unlisted_shows": 59
     },
     "Mumbai": {
-      "total_shows": 48,
+      "total_shows": 47,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -305,7 +281,7 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "2026-12-19",
-          "growth": -1
+          "growth": 0
         },
         {
           "name": "antiSOCIAL,",
@@ -372,7 +348,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 35
+      "unlisted_shows": 34
     },
     "Whitefield, Bengaluru": {
       "total_shows": 1,
@@ -389,7 +365,7 @@
       "unlisted_shows": 0
     },
     "Goa": {
-      "total_shows": 38,
+      "total_shows": 39,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -414,6 +390,14 @@
           "price_max": 8000,
           "next_date": "26 Dec Sat",
           "growth": 0
+        },
+        {
+          "name": "Mayan Beach Club",
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 799,
+          "next_date": "26 Dec Sat",
+          "growth": null
         }
       ],
       "unlisted_shows": 35
@@ -538,6 +522,14 @@
           "growth": 0
         },
         {
+          "name": "Chica",
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 1499,
+          "next_date": "26 Dec Sat",
+          "growth": null
+        },
+        {
           "name": "Bad Bard",
           "shows": 1,
           "price_min": 299,
@@ -650,37 +642,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 40
-    },
-    "Jaipur": {
-      "total_shows": 12,
-      "venues": [
-        {
-          "name": "Jaipur",
-          "shows": 1,
-          "price_min": 349,
-          "price_max": 499,
-          "next_date": "27 Dec Sun",
-          "growth": 0
-        },
-        {
-          "name": "Deep Smriti Auditorium",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-01-31",
-          "growth": 0
-        },
-        {
-          "name": "JECC by Accor",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-02-07",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 9
+      "unlisted_shows": 39
     },
     "Hyderabad": {
       "total_shows": 11,
@@ -786,6 +748,36 @@
       ],
       "unlisted_shows": 2
     },
+    "Jaipur": {
+      "total_shows": 11,
+      "venues": [
+        {
+          "name": "Jaipur",
+          "shows": 1,
+          "price_min": 349,
+          "price_max": 499,
+          "next_date": "27 Dec Sun",
+          "growth": 0
+        },
+        {
+          "name": "Deep Smriti Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-31",
+          "growth": 0
+        },
+        {
+          "name": "JECC by Accor",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-07",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 8
+    },
     "Pune": {
       "total_shows": 16,
       "venues": [
@@ -858,7 +850,7 @@
       "unlisted_shows": 1
     },
     "Ahmedabad": {
-      "total_shows": 4,
+      "total_shows": 3,
       "venues": [
         {
           "name": "AHMEDABAD",
@@ -866,14 +858,6 @@
           "price_min": 349,
           "price_max": 349,
           "next_date": "25 Dec Fri",
-          "growth": 0
-        },
-        {
-          "name": "Pavitra Paapi",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-13",
           "growth": 0
         },
         {
@@ -917,13 +901,13 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-01-23",
-          "growth": null
+          "growth": 0
         }
       ],
       "unlisted_shows": 1
     },
     "Guwahati": {
-      "total_shows": 3,
+      "total_shows": 4,
       "venues": [
         {
           "name": "Guwahati",
@@ -942,7 +926,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 1
+      "unlisted_shows": 2
     },
     "Varanasi": {
       "total_shows": 3,
@@ -977,6 +961,36 @@
       ],
       "unlisted_shows": 0
     },
+    "Indore": {
+      "total_shows": 4,
+      "venues": [
+        {
+          "name": "Phoenix Pride Of India",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-16",
+          "growth": 0
+        },
+        {
+          "name": "Lata Mangeshkar Auditorium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-27",
+          "growth": 0
+        },
+        {
+          "name": "C21 ESTATE",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-05-01",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 1
+    },
     "Kasol": {
       "total_shows": 3,
       "venues": [
@@ -1009,20 +1023,6 @@
         }
       ],
       "unlisted_shows": 1
-    },
-    "Sahibzada Ajit Singh Nagar": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "The Homeland Opera",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-13",
-          "growth": null
-        }
-      ],
-      "unlisted_shows": 0
     },
     "Tharahunise": {
       "total_shows": 2,
@@ -1147,36 +1147,6 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2026-12-31",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
-    "Indore": {
-      "total_shows": 3,
-      "venues": [
-        {
-          "name": "Phoenix Pride Of India",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-01-16",
-          "growth": 0
-        },
-        {
-          "name": "Lata Mangeshkar Auditorium",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-03-27",
-          "growth": 0
-        },
-        {
-          "name": "C21 ESTATE",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-05-01",
           "growth": 0
         }
       ],
