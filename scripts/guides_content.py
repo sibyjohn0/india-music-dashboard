@@ -285,7 +285,7 @@ GUIDES = [
 },
 {
  "slug":"independent-music-scene-goa","cat":"Scene · Goa","hero":"green-room","cta_h":"Building something in Goa?",
- "title":"Live music in Goa: the independent scene, venues and gigs (2026)",
+ "title":"Live music in Goa: the Goa indie scene, venues and gigs (2026)",
  "desc":"Live music in Goa beyond the festivals: the venues, the season, the scene's sound, and how independent artists get booked there.",
  "lead":"Goa's scene is unlike anywhere else in India: electronic-first, festival-driven, international, and highly seasonal. Here's how it actually works.",
  "tldr":"Goa is India's electronic and festival capital, built on beach clubs, psytrance roots and a season (roughly November to March) that draws international DJs and big crowds. If you make electronic music especially, it's a real market. See the <a href=\"/venues/goa/\">Goa venues list</a>, track shows on the <a href=\"/live/\">festivals and tours calendar</a>, and get releases to the <a href=\"/reviewers/\">curators</a> who cover the scene.",
