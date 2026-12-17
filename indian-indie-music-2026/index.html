@@ -74,7 +74,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
 <style>
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:10px;margin:22px 0}
 .tile{border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--surface)}
@@ -129,263 +129,226 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--pink-text);min-h
 .pred .ev-h{font-size:12px!important;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)!important;margin:4px 0 6px!important}
 .pred ul.ev{margin:0 0 12px 18px!important;font-size:15px!important}
 .pred ul.ev li{margin-bottom:6px}
-/* ---- 2026 issue: magazine layout ---- */
+/* ---- 2026 issue: editorial layout (white paper, ink, one pink accent) ---- */
 .page{max-width:none!important;padding:0!important}
-.mag{--cx:max(20px,calc((100vw - 1180px)/2));--ink:#241B2E;--cream:#FFF7EE;--pink:#FF4D8D;--violet:#8B5CF6;--mint:#1FCF9E;--yellow:#FFD23F;--orange:#FF9130;--d:'Bricolage Grotesque',var(--font-d),sans-serif}
-.mag h1,.mag h2,.mag h3{font-family:var(--d)!important;letter-spacing:-.02em}
-.mag a:focus-visible,.mag summary:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+html,body{background:#fff!important}
+.mag{--ink:#16111C;--pink:#FF4D8D;--pinkt:#D81B60;--rule:#16111C;--hair:#D9D4DE;--grey:#6E6676;--d:'Bricolage Grotesque',var(--font-d),sans-serif;--s:'Newsreader',Georgia,serif;--m:var(--font-m),ui-monospace,monospace;
+  --cx:max(20px,calc((100vw - 1200px)/2));background:#fff;color:var(--ink)}
+.mag h1,.mag h2,.mag h3{font-family:var(--d)!important;color:var(--ink)!important}
+.mag p{color:var(--ink)!important}
+.mag a:focus-visible,.mag summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 html{scroll-padding-top:80px}
 .wrap{padding-left:var(--cx);padding-right:var(--cx)}
-.cond{font-stretch:75%;font-variation-settings:"wdth" 75}
+.col{max-width:680px;margin-left:auto;margin-right:auto}
+.kick{font-family:var(--m);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pinkt);margin:0 0 12px}
+.serif,.mag .body p{font-family:var(--s);font-size:20px!important;line-height:1.6!important;font-weight:400}
+.mag .body p{margin:0 0 20px!important}
+.mag .body a,.tail a,.dek a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
+.cap{font-family:var(--m);font-size:11.5px;letter-spacing:.04em;color:var(--grey)!important;margin-top:12px!important;line-height:1.5}
 
-/* cover */
-.cv{background:var(--pink);border-bottom:4px solid var(--ink);position:relative;overflow:hidden}
-.cv-mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px;padding-top:22px;padding-bottom:12px;border-bottom:3px solid var(--ink)}
-.cv-mast b{font-family:var(--d);font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1;text-align:center}
-.cv-mast span{font-size:13px;font-weight:600}
-.cv-mast span:last-child{text-align:right}
-.cv .crumb{margin:14px 0 0;font-size:13px;color:var(--ink)!important}.cv .crumb *{color:var(--ink)!important}.cv .crumb a{color:var(--ink)!important}
-.cv-h{font-weight:800!important;font-size:clamp(58px,11.6vw,190px)!important;line-height:.84!important;letter-spacing:-.018em!important;margin:18px 0 0!important;max-width:12.5ch}
-.cv-h em{font-style:normal;color:#fff!important;-webkit-text-stroke:0}
-.cv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:26px}
-.cv-dek{font-size:clamp(18px,1.7vw,22px)!important;line-height:1.45!important;max-width:40ch;margin:0!important;font-weight:500}
-.cv-by{font-size:13.5px!important;margin:12px 0 0!important}.cv-by a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.cv-sticker{justify-self:end;align-self:start;width:190px;aspect-ratio:1;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-content:center;text-align:center;transform:rotate(-9deg);box-shadow:6px 6px 0 var(--ink);text-decoration:none;color:var(--ink)}
-.cv-sticker b{font-family:var(--d);font-weight:800;font-size:56px;line-height:.9;letter-spacing:-.04em;display:block}
-.cv-sticker span{font-size:14px;font-weight:700;line-height:1.2;padding:0 26px}
-.cv > .wrap{position:relative}
-@media(min-width:981px){.cv-sticker{position:absolute;right:var(--cx);top:300px;width:250px!important}.cv-sticker b{font-size:74px!important}.cv-sticker span{font-size:16px!important}}
-@media(min-width:981px) and (max-width:1220px){.cv-sticker{right:calc(var(--cx) + 14px)!important}}
-.cv-lines{list-style:none;margin:34px 0 0!important;padding:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
-.cv-lines li{margin:0!important;border-right:2px solid var(--ink)}
-.cv-lines li:last-child{border-right:0}
-.cv-lines a{display:block;padding:16px 18px 24px;text-decoration:none;color:var(--ink);height:100%}
-.cv-lines li:first-child a{padding-left:0}
-.cv-lines a:hover{background:rgba(255,255,255,.18)}
-.cv-lines b{display:block;font-family:var(--d);font-weight:800;font-size:clamp(40px,4.6vw,66px);line-height:.9;letter-spacing:-.05em}
-.cv-lines span{display:block;font-size:14.5px;line-height:1.35;margin-top:8px;font-weight:600;max-width:24ch}
+/* cover: duotone collage of featured artists */
+.cv{position:relative;background:var(--ink);overflow:hidden;min-height:min(86vh,820px);display:flex;align-items:flex-end}
+.cv-art{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-auto-rows:1fr;background:var(--pink)}
+.cv-art img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25);mix-blend-mode:multiply;display:block;max-width:none}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,17,28,.8) 0,rgba(22,17,28,.55) 50%,rgba(22,17,28,0) 75%),linear-gradient(180deg,rgba(22,17,28,.1) 0%,rgba(22,17,28,.3) 40%,rgba(22,17,28,.94) 82%)}
+.cv-in{position:relative;z-index:1;width:100%;padding-top:120px;padding-bottom:44px}
+.cv .crumb{font-family:var(--m);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 18px}
+.cv .crumb,.cv .crumb a,.cv .crumb *{color:#fff!important;opacity:.9}
+.mag .cv-h{color:#fff!important;font-weight:800!important;text-transform:uppercase;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(52px,9.4vw,150px)!important;line-height:.86!important;letter-spacing:-.01em!important;margin:0!important;max-width:14ch}
+.mag .cv-h span{color:var(--pink)!important}
+.cv-tag{display:inline-block;background:var(--pink);color:var(--ink);font-family:var(--m);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;margin-bottom:18px}
 
-/* contents + letter */
-.toc{background:var(--ink);color:var(--cream)}
-.toc ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0!important;padding:0!important}
-.toc li{margin:0!important;border-left:1px solid rgba(255,247,238,.25)}
-.toc li:first-child{border-left:0}
-.toc a{display:block;padding:16px 18px;color:var(--cream)!important;text-decoration:none;font-size:14px;line-height:1.35}
-.toc li:first-child a{padding-left:0}
-.toc a span{color:#E9E2F2}
-.toc a b{display:block;font-family:var(--d);font-weight:800;font-size:19px;color:var(--yellow);letter-spacing:-.01em}
-.toc a:hover span{text-decoration:underline}
-.letter{background:var(--cream);padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;border-bottom:3px solid var(--ink)}
-.letter h2{font-weight:800!important;font-size:clamp(30px,3.4vw,44px)!important;line-height:1!important;margin:0!important}
-.letter-body{columns:2 300px;column-gap:40px}
-.letter-body p{font-size:17px!important;line-height:1.65!important;margin:0 0 14px!important;break-inside:avoid-column}
-.letter-body p:first-child::first-letter{font-family:var(--d);font-weight:800;float:left;font-size:84px;line-height:.78;margin:6px 10px 0 0;color:var(--pink)}
-.letter-sig{font-family:var(--d);font-weight:800;font-size:20px!important}
+/* dek + contents */
+.dek{padding-top:34px;padding-bottom:30px;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.mag .dek p.lede{font-family:var(--s);font-size:clamp(21px,2vw,26px)!important;line-height:1.4!important;margin:0!important}
+.by{font-family:var(--m);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 0!important}
+.by b{color:var(--pinkt)}
+.toc ol{list-style:none;margin:0!important;padding:0!important;counter-reset:t}
+.toc li{margin:0!important;border-top:1px solid var(--hair)}
+.toc li:first-child{border-top:2px solid var(--ink)}
+.toc a{display:flex;gap:12px;align-items:baseline;padding:9px 0;text-decoration:none;color:var(--ink);font-family:var(--d);font-weight:700;font-size:17px}
+.toc a i{font-style:normal;font-family:var(--m);font-weight:700;font-size:11.5px;color:var(--pinkt);min-width:58px;letter-spacing:.06em;text-transform:uppercase}
+.toc a:hover span{text-decoration:underline;text-decoration-color:var(--pink)}
 
-/* side openers */
-.opener{padding-top:72px;padding-bottom:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end;border-bottom:3px solid var(--ink)}
-.op-side{font-family:var(--d);font-weight:800;font-size:clamp(110px,17vw,230px);line-height:.72;letter-spacing:-.06em;color:var(--pink)}
-.opener h2{font-weight:800!important;font-size:clamp(36px,5.6vw,76px)!important;line-height:.92!important;letter-spacing:-.04em!important;margin:0 0 8px!important}
-.opener p{font-size:17px!important;max-width:56ch;margin:0!important}
-.opener small{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
+/* letter */
+.letter{padding-top:56px;padding-bottom:24px}
+.letter .body p:first-child::first-letter{font-family:var(--d);font-weight:800;float:left;font-size:86px;line-height:.8;margin:6px 12px 0 0;color:var(--pink)}
+.sig{font-family:var(--m)!important;font-size:12px!important;letter-spacing:.06em;text-transform:uppercase}
+
+/* section heads, Verge style: thick rule, bold / light */
+.sh{margin-top:72px;border-top:5px solid var(--pink);padding-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.mag .sh h2{font-weight:800!important;font-size:clamp(30px,3.4vw,44px)!important;letter-spacing:-.025em!important;margin:0!important;line-height:1.05!important}
+.sh span{font-family:var(--d);font-weight:400;font-size:clamp(22px,2.4vw,30px);color:var(--grey);letter-spacing:-.01em}
+.sh span::before{content:"/ ";color:var(--pink)}
 
 /* stories */
-.st{padding-top:64px;padding-bottom:72px;border-bottom:3px solid var(--ink)}
-.st-k{font-weight:700;font-size:14px;margin:0 0 12px!important;display:flex;gap:10px;align-items:center}
-.st-k i{font-style:normal;display:inline-block;background:var(--ink);color:var(--cream);border-radius:4px;padding:2px 8px;font-size:12.5px}
-.st h3{font-weight:800!important;font-size:clamp(34px,4.6vw,62px)!important;line-height:.95!important;letter-spacing:-.04em!important;margin:0 0 18px!important;max-width:16ch}
-.st p{font-size:17px!important;line-height:1.62!important;max-width:58ch;margin:0 0 14px!important}
-.mag > .opener{background:var(--cream)}
-.st a{color:var(--pink-text,#C2185B);font-weight:700}
-.st .note{font-size:13px!important;color:#5d5268!important;margin-top:14px!important}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.st{padding-top:56px;padding-bottom:16px}
+.st + .st{border-top:1px solid var(--hair);margin-top:40px}
+.mag .st h3,.mag .bet h3{font-weight:700!important;font-size:clamp(32px,3.6vw,48px)!important;line-height:1.02!important;letter-spacing:-.03em!important;margin:0 0 22px!important}
+.fig{margin-top:34px}
+.mag .kick{color:var(--pinkt)!important}
+.mag p.cap{font-family:var(--m)!important;font-size:11.5px!important;line-height:1.5!important;color:var(--grey)!important}
+.mag .body p.sig{font-family:var(--m)!important;font-size:12px!important}
+.mag .dark p.cap{color:#fff!important}
+.wide{max-width:1000px;margin-left:auto;margin-right:auto}
 
-/* A1 dark: lollipops */
-.st-dark{background:var(--ink)}
-.st-dark h3,.st-dark p,.st-dark .st-k{color:var(--cream)!important}
-.st-dark .st-k i{background:var(--yellow);color:var(--ink)}
-.st-dark .note{color:#bdb3c9!important}
-.st-dark a{color:var(--yellow)}
-.split{margin:26px 0 0;max-width:460px}
-.split-row{display:grid;grid-template-columns:110px 1fr 52px;gap:12px;align-items:center;margin:8px 0;color:var(--cream);font-size:14px;font-weight:600}
-.split-row s{display:block;height:22px;border-radius:0 4px 4px 0;text-decoration:none}
-.split-row b{font-family:var(--d);font-size:22px;text-align:right}
-.lolli{list-style:none;margin:6px 0 0!important;padding:0!important}
-.lolli li{display:grid;grid-template-columns:92px 1fr 62px;align-items:center;gap:12px;margin:0!important;padding:9px 0;border-bottom:1px solid rgba(255,247,238,.14);color:var(--cream);font-size:15px;font-weight:600}
-.lolli .ln{position:relative;height:22px}
-.lolli .ln::before{content:"";position:absolute;left:0;right:calc(100% - var(--x));top:10px;height:2px;background:#6f6480}
-.lolli .ln::after{content:"";position:absolute;left:calc(var(--x) - 9px);top:2px;width:18px;height:18px;border-radius:50%;background:#9b90a8;border:2px solid var(--ink)}
-.lolli li.hi{color:var(--pink)}
-.lolli li.hi .ln::before{background:var(--pink)}
-.lolli li.hi .ln::after{background:var(--pink)}
+/* A1 breakouts */
+.brk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;margin-top:8px}
+.brk a{text-decoration:none;color:var(--ink);display:block}
+.brk .th{aspect-ratio:16/9;overflow:hidden;background:#eee;position:relative}
+.brk img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.brk a:hover img{transform:scale(1.03)}
+.brk b{display:block;font-family:var(--d);font-weight:700;font-size:20px;letter-spacing:-.02em;margin-top:10px;line-height:1.15}
+.brk small{display:block;font-family:var(--m);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--grey);margin-top:4px}
+.brk small em{font-style:normal;color:var(--pinkt);font-weight:700}
+.lolli{list-style:none;margin:0!important;padding:0!important;border-top:2px solid var(--ink)}
+.lolli li{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:14px;margin:0!important;padding:8px 0;border-bottom:1px solid var(--hair);font-family:var(--d);font-weight:600;font-size:16px}
+.lolli .ln{position:relative;height:18px}
+.lolli .ln::before{content:"";position:absolute;left:0;width:var(--x);top:8px;height:2px;background:#BDB6C4}
+.lolli .ln::after{content:"";position:absolute;left:calc(var(--x) - 7px);top:2px;width:14px;height:14px;border-radius:50%;background:#BDB6C4}
+.lolli li.hi{color:var(--pinkt)}
+.lolli li.hi .ln::before,.lolli li.hi .ln::after{background:var(--pink)}
 .lolli b{text-align:right;font-variant-numeric:tabular-nums}
-.lolli-cap{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#d9d0e4;margin-bottom:6px}
-.lolli-cap i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ftitle{font-family:var(--d);font-weight:700;font-size:17px;margin:0 0 4px}
+.flegend{font-family:var(--m);font-size:11.5px;letter-spacing:.04em;color:var(--grey);margin:0 0 10px;display:flex;gap:16px;flex-wrap:wrap}
+.flegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pull{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair);padding:18px 0;margin:30px 0 0}
+.pull strong{font-family:var(--d);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(72px,8vw,112px);line-height:.85;letter-spacing:-.02em;color:var(--pink)}
+.pull p{font-family:var(--s);font-size:19px!important;line-height:1.45!important;margin:0!important}
 
 /* A2 waffles */
-.st-folk{background:var(--cream)}
-.waffles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:34px}
+.waffles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px}
 .waf{margin:0}
-.waf-g{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;aspect-ratio:1;max-width:220px}
-.waf-g i{border-radius:2px;background:#E8E1EE}
-.waf-g i.on{background:var(--mint)}
+.waf-g{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;aspect-ratio:1}
+.waf-g i{background:#ECE8EF}
+.waf-g i.on{background:var(--pink)}
 .waf.hindi .waf-g i.on{background:var(--ink)}
-.waf figcaption{display:flex;justify-content:space-between;align-items:baseline;max-width:220px;margin-top:10px;font-weight:700;font-size:15px}
-.waf figcaption b{font-family:var(--d);font-size:30px;letter-spacing:-.03em}
-.waf.hindi figcaption b{color:var(--pink-text,#C2185B)}
+.waf figcaption{margin-top:8px;font-family:var(--d);font-weight:700;font-size:14px;line-height:1.2}
+.waf figcaption b{display:block;font-size:24px;letter-spacing:-.02em}
 
-/* A3 cities as type */
-.st-gigs{background:var(--yellow)}
-.st-gigs a{color:var(--ink)!important;text-decoration:underline}
-.cities{list-style:none;margin:0!important;padding:0!important}
-.cities li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0!important;border-bottom:2px solid var(--ink);padding:4px 0 2px}
-.cities li span{font-family:var(--d);font-weight:800;letter-spacing:-.045em;line-height:.95;font-size:calc(20px + var(--w) * clamp(26px,7.4vw,98px))}
-.cities li b{font-family:var(--d);font-size:clamp(18px,2vw,26px);font-weight:800;font-variant-numeric:tabular-nums}
-.months6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:22px;max-width:520px}
-.months6 div{border:2px solid var(--ink);border-radius:6px;padding:8px 2px;text-align:center;font-size:11.5px;overflow-wrap:anywhere;line-height:1.25;background:#fff;font-weight:600}
-.months6 div.on{background:var(--ink);color:var(--yellow)}
-.months6 b{display:block;font-size:13px}
+/* A3 dark spread, city names as type */
+.dark{background:var(--ink);margin-top:56px;padding-top:64px;padding-bottom:64px}
+.dark .kick{color:var(--pink)}
+.mag .dark h3,.mag .dark p,.dark .cap{color:#fff!important}
+.dark .cap{opacity:.7}
+.dark .body a{color:#fff}
+.dark-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.cities{list-style:none;margin:0!important;padding:0!important;border-top:2px solid #fff}
+.cities li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0!important;border-bottom:1px solid rgba(255,255,255,.25);padding:2px 0}
+.cities li span{font-family:var(--d);font-weight:800;text-transform:uppercase;font-stretch:75%;font-variation-settings:"wdth" 75;letter-spacing:-.005em;line-height:.95;color:#fff;font-size:calc(18px + var(--w) * clamp(30px,8vw,120px))}
+.cities li:first-child span{color:var(--pink)}
+.cities li b{font-family:var(--m);font-size:14px;color:#fff;font-weight:700}
+.months6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.3);margin-top:26px}
+.months6 div{padding:10px 4px 0;font-family:var(--m);font-size:11px;letter-spacing:.03em;color:#fff;text-transform:uppercase;overflow-wrap:anywhere;line-height:1.35}
+.months6 div b{display:block;color:rgba(255,255,255,.6);font-weight:400}
+.months6 div.on{color:var(--pink);font-weight:700}
 
-/* A4 ticket */
-.st-ticket{background:#FFE1EC}
-.ticket{display:grid;grid-template-columns:minmax(0,1fr) 170px;margin-top:30px;max-width:860px;filter:drop-shadow(8px 8px 0 var(--ink))}
-.tk-main,.tk-stub{background:var(--cream);border:3px solid var(--ink)}
-.tk-main{border-right:3px dashed var(--ink);border-radius:18px 0 0 18px;padding:26px 30px;position:relative}
-.tk-stub{border-left:0;border-radius:0 18px 18px 0;display:grid;place-content:center;text-align:center;padding:16px;font-weight:700;font-size:14px}
-.tk-stub b{display:block;font-family:var(--d);font-size:44px;line-height:1;letter-spacing:-.04em;color:var(--pink-text,#C2185B)}
-.tk-main small{font-weight:700;font-size:13px;display:block}
-.tk-main strong{display:block;font-family:var(--d);font-weight:800;font-size:clamp(76px,12vw,150px);line-height:.85;letter-spacing:-.06em;margin:8px 0 6px}
-.tk-main p{margin:0!important;font-size:16px!important;font-weight:600}
-.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px;max-width:860px}
-.band4{border:2px solid var(--ink);border-radius:10px;padding:14px;background:#fff;position:relative;overflow:hidden}
-.band4 s{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:var(--c);text-decoration:none}
-.band4 b,.band4 span{position:relative;display:block}
-.band4 b{font-family:var(--d);font-size:34px;line-height:1;letter-spacing:-.03em}
-.band4 span{font-size:13.5px;font-weight:700;margin-top:4px}
-.band4{min-height:150px}
+/* A4 price */
+.price{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:end;border-top:2px solid var(--ink);padding-top:18px}
+.price strong{font-family:var(--d);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(110px,15vw,220px);line-height:.8;letter-spacing:-.02em}
+.price strong small{display:block;font-family:var(--m);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--pinkt);margin-bottom:12px;font-stretch:100%}
+.pbar{display:flex;height:46px;gap:2px}
+.pbar span{display:flex;align-items:center;padding-left:8px;font-family:var(--m);font-weight:700;font-size:12px;color:#fff;overflow:hidden;white-space:nowrap}
+.plegend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.plegend div{border-top:3px solid var(--c);padding-top:6px;font-family:var(--d);font-size:14px;font-weight:600;line-height:1.25}
+.plegend b{display:block;font-size:24px;letter-spacing:-.02em}
 
 /* A5 versus */
-.st-vs{background:#fff}
-.vs2{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:30px;border:3px solid var(--ink);border-radius:14px;overflow:hidden}
-.vs2 > div{padding:26px 28px}
-.vs-yt{background:#D2F6EC}.vs-sp{background:#EDE4FF}
-.vs-mid{background:var(--ink);color:var(--yellow);display:grid;place-content:center;font-family:var(--d);font-weight:800;font-size:22px}
-.vs2 h4{font-family:var(--d);font-weight:800;font-size:22px;margin:0 0 14px;letter-spacing:-.02em}
-.vs-big{display:flex;gap:28px;flex-wrap:wrap}
-.vs-big div b{display:block;font-family:var(--d);font-weight:800;font-size:clamp(44px,5vw,64px);line-height:.9;letter-spacing:-.05em}
-.vs-big div span{font-size:13.5px;font-weight:600}
-.vs-sp .bx-row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 70px}
-.vs-sp .bx-name{white-space:normal;line-height:1.2}
-.vs-sp .bx-val{white-space:nowrap}
-.vs2 p{font-size:15px!important;margin:16px 0 0!important}
+.vs2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs2 > div{padding:20px 0 6px}
+.vs2 > div + div{border-left:1px solid var(--hair);padding-left:32px}
+.vs2 > div:first-child{padding-right:32px}
+.vs2 h4{font-family:var(--m);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pinkt);margin:0 0 14px}
+.vs-big{display:flex;gap:30px;flex-wrap:wrap}
+.vs-big div b{display:block;font-family:var(--d);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(56px,6vw,84px);line-height:.85}
+.vs-big div:first-child b{color:var(--pink)}
+.vs-big div span{font-family:var(--d);font-size:14px;font-weight:600}
+.vs2 p{font-family:var(--s);font-size:17px!important;line-height:1.5!important;margin:16px 0 0!important}
+.mag .bx-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 72px;font-family:var(--d)}
+.mag .bx-name{white-space:normal;line-height:1.2}
+.mag .bx-val{white-space:nowrap}
+.mag .bx-bar{border-radius:0!important}
 
-/* side B bento */
-.st-b{background:#EDE4FF}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:8px}
-.tl{border:3px solid var(--ink);border-radius:14px;padding:22px 22px 20px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
-.tl h3{font-size:clamp(20px,1.9vw,24px)!important;line-height:1.12!important;margin:0 0 10px!important;max-width:none!important;letter-spacing:-.02em!important}
-.tl .n{font-family:var(--d);font-weight:800;font-size:clamp(64px,7vw,104px);line-height:.85;letter-spacing:-.06em;display:block;margin-bottom:10px}
-.tl p{font-size:15px!important;line-height:1.5!important}
-.tl-1{grid-column:span 4;grid-row:span 2;background:var(--pink)}
-.tl-1 .n{font-size:clamp(110px,15vw,210px)}
-.tl-2{grid-column:span 2;background:var(--ink)}.tl-2 h3,.tl-2 p,.tl-2 .n{color:var(--cream)!important}
-.tl-3{grid-column:span 2;background:var(--yellow)}
-.tl-4{grid-column:span 3}
-.tl-5{grid-column:span 3;background:#D2F6EC}
-.tl-6{grid-column:span 6;background:var(--cream);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;align-items:center}
-.rank{list-style:none;margin:16px 0 0!important;padding:0!important;counter-reset:r}
-.rank li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 0;border-top:2px solid var(--ink);font-size:17px;font-weight:700;margin:0!important}
-.rank li b{font-family:var(--d);font-size:22px}
-.tl .bx-name{color:var(--ink)}
-.tl-2 .stk{margin-top:6px}
-.tl-2 .leg{color:var(--cream)}
-.dots20{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:6px}
-.dots20 i{display:block;aspect-ratio:1;border-radius:50%;background:#E6E0EC}
-.dots20 i.on{background:var(--violet)}
+/* side B: numbered survey rows */
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:32px;padding:26px 0;border-bottom:1px solid var(--hair);align-items:start}
+.row strong{font-family:var(--d);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(72px,7.4vw,104px);line-height:.82;letter-spacing:-.01em}
+.row:first-child strong{color:var(--pink)}
+.mag .row h3{font-family:var(--d)!important;font-weight:700!important;font-size:24px!important;line-height:1.15!important;letter-spacing:-.02em!important;margin:0 0 8px!important}
+.row p{font-family:var(--s);font-size:17px!important;line-height:1.5!important;margin:0!important}
+.row .stk{height:30px;border-radius:0}
+.row .leg{font-family:var(--d);font-size:13px}
+.dots20{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.dots20 i{display:block;aspect-ratio:1;border-radius:50%;background:#ECE8EF}
+.dots20 i.on{background:var(--pink)}
 
-/* side C ledger */
-.st-c{background:var(--ink);padding-bottom:40px}
-.st-c .opener{border-color:var(--cream)}
-.st-c .opener h2,.st-c .opener p,.st-c .opener small{color:var(--cream)!important}
-.st-c .op-side{color:var(--yellow)}
+/* side C: Billboard-style numbered list */
 .ledger{list-style:none;margin:0!important;padding:0!important}
-.bet{display:grid;grid-template-columns:120px minmax(0,6fr) minmax(0,5fr);gap:32px;padding:34px 0;border-bottom:1px solid rgba(255,247,238,.25);margin:0!important;color:var(--cream)}
-.bet-n{font-family:var(--d);font-weight:800;font-size:96px;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px var(--cream)}
-.bet:nth-child(4n+1) .bet-n{-webkit-text-stroke-color:var(--pink)}
-.bet:nth-child(4n+2) .bet-n{-webkit-text-stroke-color:var(--yellow)}
-.bet:nth-child(4n+3) .bet-n{-webkit-text-stroke-color:var(--mint)}
-.bet:nth-child(4n+4) .bet-n{-webkit-text-stroke-color:#B79CFF}
-.bet h3{color:var(--cream)!important;font-weight:800!important;font-size:clamp(24px,2.6vw,34px)!important;line-height:1.05!important;margin:0 0 10px!important;letter-spacing:-.03em!important}
-.bet p{color:#E9E2F2!important;font-size:16px!important;line-height:1.55!important;margin:0 0 6px!important}
-.bet details{margin-top:8px;font-size:15px;color:#E9E2F2}
-.bet summary{cursor:pointer;font-weight:700;color:var(--yellow);min-height:40px;display:flex;align-items:center}
+.bet{margin:0!important;padding:0 0 34px!important}
+.bet-hd{display:grid;grid-template-columns:auto 1px minmax(0,1fr);gap:24px;align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:20px 0;margin-bottom:22px}
+.bet-hd i{background:var(--ink);align-self:stretch}
+.bet-n{font-family:var(--d);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:64px;line-height:.8;min-width:40px}
+.mag .bet h3{margin:0!important;font-size:clamp(24px,2.6vw,34px)!important}
+.bet-b{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}
+.bet-b p{font-family:var(--s);font-size:18px!important;line-height:1.55!important;margin:0 0 10px!important}
+.bet details{font-family:var(--s);font-size:17px;line-height:1.55}
+.bet summary{cursor:pointer;font-family:var(--m);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pinkt);min-height:40px;display:flex;align-items:center}
 .bet ul{margin:4px 0 0 18px!important;padding:0}
-.bet li{margin-bottom:8px;line-height:1.5}
-.bet a{color:var(--yellow)}
-.slip{background:var(--cream);color:var(--ink);border-radius:10px;padding:18px 20px;align-self:start;position:relative}
-.slip::before{content:"";position:absolute;left:12px;right:12px;top:-6px;height:12px;background:radial-gradient(circle at 6px 0,transparent 6px,var(--cream) 6.5px) 0 0/14px 12px repeat-x}
-.slip small{display:block;font-weight:800;font-size:13px;color:var(--pink-text,#C2185B);margin-bottom:6px}
-.slip p{color:var(--ink)!important;font-size:15px!important;margin:0!important;line-height:1.5!important}
+.bet li{margin-bottom:8px}
+.bet details a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink)}
+.slip{border-left:4px solid var(--pink);padding:2px 0 2px 18px;align-self:start}
+.slip small{display:block;font-family:var(--m);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pinkt);margin-bottom:6px}
+.mag .slip p{font-family:var(--d);font-size:16px!important;line-height:1.45!important;margin:0!important;font-weight:600}
 .slip .gauge{margin:14px 0 0}
-.slip .g-labels{color:var(--ink)}
+.slip .g-track{border:0;background:#ECE8EF;height:8px;border-radius:0}
+.slip .g-fill{background:var(--ink);border-radius:0}
+.slip .g-target{background:var(--pink);width:4px}
+.slip .g-dot{background:var(--ink);border-radius:0}
+.slip .g-labels{font-family:var(--d)}
 
-/* closing */
-.st-do{background:var(--yellow)}
-.dos5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:10px}
-.dos5 div{border-top:3px solid var(--ink);padding:16px 0 22px}
-.do-h{font-weight:800!important;font-size:clamp(34px,4.6vw,62px)!important;line-height:.95!important;letter-spacing:-.04em!important;margin:0 0 18px!important;max-width:16ch}
-.dos5 h3{font-family:var(--d);font-weight:800;font-size:22px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
-.dos5 p{font-size:16px!important;line-height:1.55!important;margin:0!important}
-.dos5 a{color:var(--ink)!important;text-decoration:underline;font-weight:700}
-.tail{padding-top:56px;padding-bottom:40px;max-width:820px;margin:0 auto}
-.tail h2{line-height:1.1!important;font-weight:800!important;font-size:28px!important;margin:30px 0 10px!important}
-.tail ul{margin:0 0 14px 20px;font-size:15px;line-height:1.6}
-.tail h3{font-size:17px;margin:18px 0 6px}
-.tail p{font-size:15.5px;line-height:1.6}
-.tail a{color:var(--pink-text,#C2185B);font-weight:700}
+/* liner notes */
+.dos5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:2px solid var(--ink)}
+.dos5 div{border-bottom:1px solid var(--hair);padding:18px 0 20px}
+.mag .dos5 h3{font-family:var(--d)!important;font-weight:700!important;font-size:22px!important;letter-spacing:-.02em!important;margin:0 0 6px!important;line-height:1.15!important}
+.dos5 p{font-family:var(--s);font-size:17px!important;line-height:1.55!important;margin:0!important}
+.dos5 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.tail{padding-top:72px;padding-bottom:48px}
+.mag .tail h2{font-weight:800!important;font-size:28px!important;line-height:1.1!important;margin:34px 0 12px!important;letter-spacing:-.02em!important}
+.tail ul{margin:0 0 14px 20px;font-family:var(--s);font-size:17px;line-height:1.6}
+.tail h3{font-size:18px!important;margin:18px 0 6px!important}
+.tail p{font-family:var(--s);font-size:17px!important;line-height:1.6!important}
 
 @media(max-width:980px){
-  .two,.letter{grid-template-columns:1fr;gap:26px}
-  .cv-lines{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cv-lines li:nth-child(2){border-right:0}
-  .cv-lines li:nth-child(-n+2){border-bottom:2px solid var(--ink)}
-  .cv-lines li:nth-child(3) a{padding-left:0}
-  .toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .toc li:nth-child(3){border-left:0}.toc li:nth-child(3) a{padding-left:0}
-  .waffles{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tl-1,.tl-6{grid-column:span 2;grid-row:auto}
-  .tl-2,.tl-3,.tl-4,.tl-5{grid-column:span 1}
-  .tl-6{grid-template-columns:1fr;gap:10px}
-  .bet{grid-template-columns:72px minmax(0,1fr);gap:18px}
-  .bet-n{font-size:64px}
-  .slip{grid-column:2}
+  .dek,.dark-grid{grid-template-columns:1fr;gap:26px}
+  .waffles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cv-art{grid-template-columns:repeat(6,1fr)}
+  .row{grid-template-columns:140px minmax(0,1fr);gap:20px}
+  .row > :last-child{grid-column:2}
+  .bet-b{grid-template-columns:1fr;gap:18px}
 }
 @media(max-width:640px){
-  .cv-mast{grid-template-columns:1fr;gap:4px;text-align:left}
-  .cv-mast b,.cv-mast span:last-child{text-align:left}
-  .cv-row{grid-template-columns:1fr;gap:20px}
-  .cv-sticker{justify-self:start;width:150px;transform:rotate(-6deg)}
-  .cv-sticker b{font-size:44px}.cv-sticker span{font-size:12.5px;padding:0 18px}
-  .cv-lines a{padding:14px 12px 18px}
-  .opener{grid-template-columns:1fr;gap:6px;padding-top:52px}
-  .op-side{font-size:96px}
-  .st{padding-top:48px;padding-bottom:52px}
-  .waffles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ticket{grid-template-columns:1fr;filter:drop-shadow(5px 5px 0 var(--ink))}
-  .tk-main{border-right:3px solid var(--ink);border-bottom:3px dashed var(--ink);border-radius:18px 18px 0 0}
-  .tk-stub{border-left:3px solid var(--ink);border-top:0;border-radius:0 0 18px 18px}
-  .bands{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cv{min-height:620px}
+  .by{padding-right:64px}
+  .cv-art{grid-template-columns:repeat(4,1fr)}
+  .serif,.mag .body p{font-size:18px!important}
+  .brk{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .brk b{font-size:16px}
+  .lolli li{grid-template-columns:84px 1fr 52px;gap:8px;font-size:14px}
+  .pull{grid-template-columns:1fr;gap:6px}
+  .price{grid-template-columns:1fr;gap:14px}
+  .plegend{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pbar span{font-size:0}
   .vs2{grid-template-columns:1fr}
-  .vs-mid{padding:8px!important}
-  .bento{grid-template-columns:1fr}
-  .tl-1,.tl-2,.tl-3,.tl-4,.tl-5,.tl-6{grid-column:auto}
-  .bet{grid-template-columns:1fr;gap:10px}
-  .slip{grid-column:auto}
-  .lolli li{grid-template-columns:80px 1fr 52px;gap:8px}
+  .vs2 > div + div{border-left:0;border-top:1px solid var(--hair);padding-left:0}
+  .vs2 > div:first-child{padding-right:0}
   .months6{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cities li span{font-size:calc(18px + var(--w) * 46px)}
+  .row{grid-template-columns:1fr;gap:10px}
+  .row > :last-child{grid-column:auto}
+  .bet-hd{gap:14px}.bet-n{font-size:48px}
+  .dos5{grid-template-columns:1fr}
+  .cities li span{font-size:calc(16px + var(--w) * 52px)}
 }
+@media(prefers-reduced-motion:reduce){.brk img{transition:none}}
 </style>
 </head>
 <body>
@@ -406,124 +369,96 @@ html{scroll-padding-top:80px}
 <div class="page">
 <div class="mag">
   <section class="cv">
-    <div class="wrap">
-      <div class="cv-mast"><span>Indie Music India</span><b>The 2026 Issue</b><span>Data as of 13 December 2026</span></div>
-      <div class="crumb"><a href="/">Home</a> › <a href="/answers/">Answers</a> › What we learned in 2026</div>
-      <h1 class="cv-h cond">What we learned about Indian indie music in <em>2026</em></h1>
-      <div class="cv-row">
-        <div>
-          <p class="cv-dek">What our trackers saw in the second half of the year, what artists told us when they asked for help, and eight bets on 2027 that we will grade next December.</p>
-          <p class="cv-by">By <a href="/about/">Siby John</a>, ex-YouTube India music marketing.</p>
-        </div>
-        <a class="cv-sticker" href="#c"><b>8 bets</b><span>on 2027, graded next December</span></a>
-      </div>
-      <ol class="cv-lines"><li><a href="#a1"><b>58%</b><span>of the year&#x27;s biggest new uploads came from South Indian searches</span></a></li><li><a href="#a4"><b>₹999</b><span>the median price of a gig ticket</span></a></li><li><a href="#b"><b>90%</b><span>of artists say getting heard is the hard part</span></a></li><li><a href="#a3"><b>5 of 6</b><span>months, Bangalore listed the most gigs</span></a></li></ol>
+    <div class="cv-art" aria-hidden="true"><img src="https://i.scdn.co/image/ab67616100005174e4c3d771eada824601a33a9e" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174916e8037a9dc23c24758d56d" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab676161000051745b6328b27299d39403233666" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517495ae1644a6cd01d084d110a5" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab676161000051744b0be3a75f58f679908698fa" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab676161000051745bce0ac97ce631889f4054e5" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517435dd710c4d1c0d1ecc75c68f" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174327cc3b6132358f74e842e77" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517413561353fe4a36c4b5b36e5c" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174e0d07310e55018b63e175b68" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174db01e2de1f4b4221e5b2d80e" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab676161000051749a46edb3b48563250b439e08" alt="" loading="eager" decoding="async"><img src="https://i.scdn.co/image/ab676161000051740c222a114975742f44414b40" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174cad3596ba56f2ff6a630fede" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517424ffc770a95522dd9ab186d1" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174c1a6c14c8b466f9bc2485c88" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174e9421a7672dee9e223c9fdcf" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051748480630b031800d4f5075299" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174a051dd8945578b36cf0fbc7e" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517471fb9600ed2f146b826d3a02" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174ca61234507903e0f0cf0958e" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517474b42371b6f876df0f1ca10a" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174629222f3642f433a880e12c3" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174246e89c1ca8ac44844b2f2b7" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174f670ea9cd7e46ffd95b5e68c" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517436f8e6ae74434e2706e5e7b2" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174f05b164d87ca069df596895a" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051740caa71d9ba1e728c37c0859f" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051742b8c9f5cab244e3333e4383c" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051749ee81724b26be4ebc8c529d7" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517477ae25164af136cc823cf703" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174bb20bb670c3f6a16dc3308c6" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051748ac9de80cb9feac5f5863085" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174b0ead307d74326cb30f70b5a" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174f6a383b2cebba5162db2296e" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051746ea91e026e10676d6e757af1" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517471e7c8f6c7c8df0ba069f1b9" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051741e1307c59afb3f52710577fa" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174ffcc73da06535b6faeeb54c8" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517428f6c3e7e2064701b9826761" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051741aac8e5e9f331f0212d4eb0c" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab6761610000517407df78e7b3467765c0ea26fe" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174fe3c159b81adaa6eb7ba3ebc" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051741893124da2ef61575bfa2475" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174f97f709b33b1870585fba0a1" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051748178ccaf3c6af7f985ec7660" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab67616100005174bb083dcd898a0536431e3a0c" alt="" loading="lazy" decoding="async"><img src="https://i.scdn.co/image/ab676161000051748c0ad9031a2b79915019b22c" alt="" loading="lazy" decoding="async"></div>
+    <div class="cv-in wrap">
+      <div class="crumb"><a href="/">Home</a> / <a href="/answers/">Answers</a> / What we learned in 2026</div>
+      <span class="cv-tag">The 2026 issue</span>
+      <h1 class="cv-h">What we learned about Indian indie music in <span>2026</span></h1>
     </div>
   </section>
-  <div class="toc wrap" role="navigation" aria-label="In this issue"><ol>
-    <li><a href="#a"><b>Side A</b><span>What the data showed: five stories</span></a></li>
-    <li><a href="#b"><b>Side B</b><span>What artists told us</span></a></li>
-    <li><a href="#c"><b>Side C</b><span>Eight bets on 2027</span></a></li>
-    <li><a href="#do"><b>Liner notes</b><span>What to do with all this</span></a></li>
-  </ol></div>
-  <section class="letter wrap">
-    <h2>Why we wrote this down</h2>
-    <div class="letter-body">
-      <p>Every day this year, Indie Music India watched new music go up on YouTube in nine languages, logged Spotify playlists run by independent curators, and pulled gig listings from four ticketing sites. Artists also wrote in, through a form to get featured and a longer one asking for help with their careers.</p>
-      <p>Put together, that is a useful picture of the scene from the ground. Not the charts, not the festivals everyone already talks about, but the uploads, rooms and problems most artists actually live with.</p>
-      <p>So here is what it showed us. Some of it is small samples, and we say so where it matters. Then come eight predictions for 2027, each with a number we can check. Next December we grade them in public.</p>
-      <p class="letter-sig">Siby John</p>
-    </div>
-  </section>
-  <div class="opener wrap" id="a"><span class="op-side" aria-hidden="true">A</span><div><small>Side A</small><h2>What the data showed</h2><p>Five stories from our trackers: a daily YouTube radar in nine languages, a Spotify playlist tracker, and gig listings from four ticketing sites.</p></div></div>
-  <section class="st st-dark wrap" id="a1"><div class="two">
+  <div class="dek wrap">
     <div>
-      <p class="st-k"><i>A1</i>Who broke through</p>
-      <h3>South Indian searches surfaced the big new uploads</h3>
+      <p class="lede">What our trackers saw in the second half of the year, what artists told us when they asked for help, and eight bets on 2027 that we will grade next December.</p>
+      <p class="by">By <b><a href="/about/" style="color:inherit;text-decoration:none">Siby John</a></b>, ex-YouTube India music marketing / Data as of 13 December 2026</p>
+    </div>
+    <div class="toc" role="navigation" aria-label="In this issue"><ol>
+      <li><a href="#a"><i>Side A</i><span>What the data showed</span></a></li>
+      <li><a href="#b"><i>Side B</i><span>What artists told us</span></a></li>
+      <li><a href="#c"><i>Side C</i><span>Eight bets on 2027</span></a></li>
+      <li><a href="#do"><i>Notes</i><span>What to do with all this</span></a></li>
+    </ol></div>
+  </div>
+  <section class="letter wrap"><div class="col body">
+      <p>Every day this year, Indie Music India watched new music go up on YouTube in nine languages, logged Spotify playlists run by independent curators, and pulled gig listings from four ticketing sites. Artists also wrote in, through a form to get featured and a longer one asking for help with their careers. The faces on the cover are some of them.</p>
+      <p>Put together, that is a picture of the scene from the ground. Not the charts, not the festivals everyone already talks about, but the uploads, rooms and problems most artists actually live with. Some of it rests on small samples, and we say so where it matters. Then come eight predictions for 2027, each with a number we can check. Next December we grade them in public.</p>
+      <p class="sig">Siby John, Mumbai</p>
+  </div></section>
+  <div class="wrap" id="a"><div class="sh"><h2>Side A</h2><span>What the data showed</span></div></div>
+  <section class="st wrap" id="a1">
+    <div class="col"><p class="kick">Side A / 01 / Who broke through</p><h3>South Indian searches surfaced the big new uploads</h3></div>
+    <div class="col body">
       <p>Channels from our Telugu, Malayalam, Kannada and Tamil searches took 58% of the top spots on our monthly lists of the biggest new uploads. Those are four of the nine languages we search, so an even split would be about 44%.</p>
-      <p>The names included Malayalam artists Aksomaniac and Dabzee, Telugu folk channels like Radha Folks and Jaanu Folks, and Kannada folk singers like Balu Belagundi and Gaibu Gani. English-language rap showed up too: Rare.78 in August and November, Krish Rao in November.</p>
-      <div class="split" role="img" aria-label="South Indian searches: 58% of top spots against 44% expected">
-        <div class="split-row"><span>Expected</span><s style="width:44%;background:#6f6480"></s><b>44%</b></div>
-        <div class="split-row"><span>Actual</span><s style="width:58%;background:var(--pink)"></s><b>58%</b></div>
-      </div>
+      <p>The names included Malayalam artists Aksomaniac and Dabzee, Kannada folk singers like Balu Belagundi and Gaibu Gani, and Telugu folk channels like Radha Folks and Jaanu Folks. English-language rap broke through too: Rare.78 in August and November, Krish Rao in November.</p>
     </div>
-    <figure style="margin:0">
-      <figcaption class="lolli-cap"><span style="color:#fff;font-weight:700;width:100%">Typical views per upload, by language</span><span><i style="background:var(--pink)"></i>South Indian languages</span><span><i style="background:#9b90a8"></i>Other languages</span></figcaption>
-      <ul class="lolli"><li class=""><span>English</span><span class="ln" style="--x:100%"></span><b>3,026</b></li><li class="hi"><span>Telugu</span><span class="ln" style="--x:84%"></span><b>2,531</b></li><li class="hi"><span>Kannada</span><span class="ln" style="--x:66%"></span><b>2,006</b></li><li class=""><span>Bengali</span><span class="ln" style="--x:62%"></span><b>1,864</b></li><li class="hi"><span>Malayalam</span><span class="ln" style="--x:56%"></span><b>1,702</b></li><li class="hi"><span>Tamil</span><span class="ln" style="--x:56%"></span><b>1,696</b></li><li class=""><span>Marathi</span><span class="ln" style="--x:55%"></span><b>1,664</b></li><li class=""><span>Hindi</span><span class="ln" style="--x:55%"></span><b>1,659</b></li><li class=""><span>Punjabi</span><span class="ln" style="--x:46%"></span><b>1,394</b></li></ul>
-      <p class="note">Median views per music upload on our radar since mid-August. Some top channels are labels or networks rather than single artists, so read this as a lean, not proof.</p>
-    </figure>
-  </div></section>
-  <section class="st st-folk wrap" id="a2">
-    <p class="st-k"><i>A2</i>The sound of the regions</p>
-    <div class="two">
-      <h3>Outside Hindi, folk is everywhere</h3>
-      <div>
-        <p>Of the uploads our radar picked, 9% of Hindi ones were folk or acoustic. In every regional language it was 22 to 31%. Some of that folk lands under hip hop in our tagging, which tells you how close the two have become.</p>
-        <p class="note">The radar caps each genre's share of picks per language, so compare languages, not absolute shares. Each square is 1%.</p>
-      </div>
+    <div class="wide fig"><div class="brk"><a href="https://www.youtube.com/watch?v=HKvY_EjuGvY" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/HKvY_EjuGvY/hqdefault.jpg" alt="Krish Rao on YouTube" loading="lazy"></div><b>Krish Rao</b><small><em>English</em> / 2,838,549 views</small></a><a href="https://www.youtube.com/watch?v=yOVlEOV2KFs" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/yOVlEOV2KFs/hqdefault.jpg" alt="Rare.78 on YouTube" loading="lazy"></div><b>Rare.78</b><small><em>English</em> / 1,230,546 views</small></a><a href="https://www.youtube.com/watch?v=NpXsDno-oCI" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/NpXsDno-oCI/hqdefault.jpg" alt="Dabzee on YouTube" loading="lazy"></div><b>Dabzee</b><small><em>Malayalam</em> / 952,127 views</small></a><a href="https://www.youtube.com/watch?v=eCTUCqD8wyM" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/eCTUCqD8wyM/hqdefault.jpg" alt="Aksomaniac on YouTube" loading="lazy"></div><b>Aksomaniac</b><small><em>Malayalam</em> / 2,496,410 views</small></a><a href="https://www.youtube.com/watch?v=VCZGefh48rM" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/VCZGefh48rM/hqdefault.jpg" alt="Balu Belagundi on YouTube" loading="lazy"></div><b>Balu Belagundi</b><small><em>Kannada</em> / 1,220,947 views</small></a><a href="https://www.youtube.com/watch?v=NBvspX4rJdk" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/NBvspX4rJdk/hqdefault.jpg" alt="Gaibu Gani on YouTube" loading="lazy"></div><b>Gaibu Gani</b><small><em>Kannada</em> / 318,075 views</small></a></div><p class="cap">Each act's most-viewed upload on our radar this year. Tap to watch on YouTube.</p></div>
+    <div class="col">
+      <div class="pull"><strong>58%</strong><p>of the top new-upload spots went to South Indian searches. An even split would have been 44%.</p></div>
+      <figure class="fig"><p class="ftitle">Typical views per upload, by language</p><p class="flegend"><span><i style="background:var(--pink)"></i>South Indian</span><span><i style="background:#BDB6C4"></i>Other</span></p><ul class="lolli"><li class=""><span>English</span><span class="ln" style="--x:100%"></span><b>3,026</b></li><li class="hi"><span>Telugu</span><span class="ln" style="--x:84%"></span><b>2,531</b></li><li class="hi"><span>Kannada</span><span class="ln" style="--x:66%"></span><b>2,006</b></li><li class=""><span>Bengali</span><span class="ln" style="--x:62%"></span><b>1,864</b></li><li class="hi"><span>Malayalam</span><span class="ln" style="--x:56%"></span><b>1,702</b></li><li class="hi"><span>Tamil</span><span class="ln" style="--x:56%"></span><b>1,696</b></li><li class=""><span>Marathi</span><span class="ln" style="--x:55%"></span><b>1,664</b></li><li class=""><span>Hindi</span><span class="ln" style="--x:55%"></span><b>1,659</b></li><li class=""><span>Punjabi</span><span class="ln" style="--x:46%"></span><b>1,394</b></li></ul>
+      <p class="cap">Median views per music upload on our radar since mid-August. Some top channels are labels or networks, so read this as a lean, not proof.</p></figure>
     </div>
-    <div class="waffles"><figure class="waf"><div class="waf-g" role="img" aria-label="Bengali: 31% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><span>Bengali</span><b>31%</b></figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Tamil: 30% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><span>Tamil</span><b>30%</b></figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Punjabi: 29% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><span>Punjabi</span><b>29%</b></figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Telugu: 29% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><span>Telugu</span><b>29%</b></figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Malayalam: 24% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><span>Malayalam</span><b>24%</b></figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Marathi: 24% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><span>Marathi</span><b>24%</b></figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Kannada: 22% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><span>Kannada</span><b>22%</b></figcaption></figure><figure class="waf hindi"><div class="waf-g" role="img" aria-label="Hindi: 9% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><span>Hindi</span><b>9%</b></figcaption></figure></div>
-    <details class="more"><summary>See the genre mix across all languages</summary><div class="bx"><div class="bx-row" title="Untagged indie: 24% of uploads"><span class="bx-name">Untagged indie</span><span class="bx-track"><span class="bx-bar" style="width:100%"></span></span><span class="bx-val">24%</span></div><div class="bx-row" title="Folk / Acoustic: 20% of uploads"><span class="bx-name">Folk / Acoustic</span><span class="bx-track"><span class="bx-bar" style="width:83%"></span></span><span class="bx-val">20%</span></div><div class="bx-row" title="Hip Hop / Rap: 18% of uploads"><span class="bx-name">Hip Hop / Rap</span><span class="bx-track"><span class="bx-bar" style="width:73%"></span></span><span class="bx-val">18%</span></div><div class="bx-row" title="R&amp;B / Soul: 11% of uploads"><span class="bx-name">R&amp;B / Soul</span><span class="bx-track"><span class="bx-bar" style="width:46%"></span></span><span class="bx-val">11%</span></div><div class="bx-row" title="Electronic: 9% of uploads"><span class="bx-name">Electronic</span><span class="bx-track"><span class="bx-bar" style="width:37%"></span></span><span class="bx-val">9%</span></div><div class="bx-row" title="Classical/Fusion: 7% of uploads"><span class="bx-name">Classical/Fusion</span><span class="bx-track"><span class="bx-bar" style="width:30%"></span></span><span class="bx-val">7%</span></div><div class="bx-row" title="Lo-Fi: 7% of uploads"><span class="bx-name">Lo-Fi</span><span class="bx-track"><span class="bx-bar" style="width:30%"></span></span><span class="bx-val">7%</span></div></div><p class="bx-note">"Untagged indie" is what the tagger uses when nothing else matches.</p></details>
   </section>
-  <section class="st st-gigs wrap" id="a3"><div class="two">
+  <section class="st wrap" id="a2">
+    <div class="col"><p class="kick">Side A / 02 / The sound of the regions</p><h3>Outside Hindi, folk is everywhere</h3></div>
+    <div class="col body"><p>Of the uploads our radar picked, 9% of Hindi ones were folk or acoustic. In every regional language it was 22 to 31%. Some of that folk lands under hip hop in our tagging, which tells you how close the two have become.</p></div>
+    <div class="wide fig"><div class="waffles"><figure class="waf"><div class="waf-g" role="img" aria-label="Bengali: 31% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><b>31%</b>Bengali</figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Tamil: 30% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><b>30%</b>Tamil</figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Telugu: 29% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><b>29%</b>Telugu</figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Punjabi: 29% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><b>29%</b>Punjabi</figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Marathi: 24% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><b>24%</b>Marathi</figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Malayalam: 24% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><b>24%</b>Malayalam</figcaption></figure><figure class="waf"><div class="waf-g" role="img" aria-label="Kannada: 22% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><b>22%</b>Kannada</figcaption></figure><figure class="waf hindi"><div class="waf-g" role="img" aria-label="Hindi: 9% folk or acoustic"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><figcaption><b>9%</b>Hindi</figcaption></figure></div>
+    <p class="cap">Share of the radar's picks tagged folk or acoustic; each square is 1%. The radar caps each genre's share per language, so compare languages, not absolute shares.</p></div>
+    <div class="col"><details class="more"><summary>See the genre mix across all languages</summary><div class="bx"><div class="bx-row" title="Untagged indie: 24% of uploads"><span class="bx-name">Untagged indie</span><span class="bx-track"><span class="bx-bar" style="width:100%"></span></span><span class="bx-val">24%</span></div><div class="bx-row" title="Folk / Acoustic: 20% of uploads"><span class="bx-name">Folk / Acoustic</span><span class="bx-track"><span class="bx-bar" style="width:83%"></span></span><span class="bx-val">20%</span></div><div class="bx-row" title="Hip Hop / Rap: 18% of uploads"><span class="bx-name">Hip Hop / Rap</span><span class="bx-track"><span class="bx-bar" style="width:73%"></span></span><span class="bx-val">18%</span></div><div class="bx-row" title="R&amp;B / Soul: 11% of uploads"><span class="bx-name">R&amp;B / Soul</span><span class="bx-track"><span class="bx-bar" style="width:46%"></span></span><span class="bx-val">11%</span></div><div class="bx-row" title="Electronic: 9% of uploads"><span class="bx-name">Electronic</span><span class="bx-track"><span class="bx-bar" style="width:37%"></span></span><span class="bx-val">9%</span></div><div class="bx-row" title="Classical/Fusion: 7% of uploads"><span class="bx-name">Classical/Fusion</span><span class="bx-track"><span class="bx-bar" style="width:30%"></span></span><span class="bx-val">7%</span></div><div class="bx-row" title="Lo-Fi: 7% of uploads"><span class="bx-name">Lo-Fi</span><span class="bx-track"><span class="bx-bar" style="width:30%"></span></span><span class="bx-val">7%</span></div></div><p class="bx-note">"Untagged indie" is what the tagger uses when nothing else matches.</p></details></div>
+  </section>
+  <section class="dark wrap" id="a3"><div class="dark-grid">
     <div>
-      <p class="st-k"><i>A3</i>Where the gigs are</p>
-      <h3>Bangalore listed the most gigs, again and again</h3>
-      <p>Bangalore topped our gig listings in 5 of the 6 full months we tracked and holds 30% of the upcoming shows in our latest snapshot. The lead depends on the ticketing site, so read the order, not the exact shares.</p>
+      <p class="kick">Side A / 03 / Where the gigs are</p>
+      <h3 style="font-weight:700;font-size:clamp(32px,3.6vw,48px);line-height:1.02;letter-spacing:-.03em;margin:0 0 22px">Bangalore listed the most gigs, again and again</h3>
+      <div class="body"><p>Bangalore topped our gig listings in 5 of the 6 full months we tracked, and holds 30% of the upcoming shows in our latest snapshot. The lead depends on the ticketing site, so read the order, not the exact shares. Browse <a href="/venues/">concerts by city</a>.</p></div>
       <div class="months6" role="img" aria-label="City with the most listings each month"><div class="on"><b>Jun</b>Bangalore</div><div class="on"><b>Jul</b>Bangalore</div><div class="on"><b>Aug</b>Bangalore</div><div class=""><b>Sep</b>Mumbai</div><div class="on"><b>Oct</b>Bangalore</div><div class="on"><b>Nov</b>Bangalore</div></div>
-      <p class="note">Top city per month, June to November. Browse <a href="/venues/">concerts by city</a>.</p>
     </div>
-    <figure style="margin:0" aria-label="Share of upcoming shows by city">
-      <ul class="cities"><li><span style="--w:1.00">Bangalore</span><b>30%</b></li><li><span style="--w:0.53">Delhi</span><b>16%</b></li><li><span style="--w:0.43">Mumbai</span><b>13%</b></li><li><span style="--w:0.33">Goa</span><b>10%</b></li><li><span style="--w:0.13">Pune</span><b>4%</b></li><li><span style="--w:0.10">Kolkata</span><b>3%</b></li><li><span style="--w:0.10">Jaipur</span><b>3%</b></li><li><span style="--w:0.10">Hyderabad</span><b>3%</b></li></ul>
-      <p class="note">Share of upcoming shows, ticketing listings on 13 December 2026, suburbs counted in their city. Type size follows the share.</p>
-    </figure>
+    <figure style="margin:0"><ul class="cities" aria-label="Share of upcoming shows by city"><li><span style="--w:1.00">Bangalore</span><b>30%</b></li><li><span style="--w:0.53">Delhi</span><b>16%</b></li><li><span style="--w:0.43">Mumbai</span><b>13%</b></li><li><span style="--w:0.33">Goa</span><b>10%</b></li><li><span style="--w:0.13">Pune</span><b>4%</b></li><li><span style="--w:0.10">Kolkata</span><b>3%</b></li><li><span style="--w:0.10">Jaipur</span><b>3%</b></li><li><span style="--w:0.10">Hyderabad</span><b>3%</b></li></ul>
+      <p class="cap">Share of upcoming shows in ticketing listings on 13 December 2026, suburbs counted in their city. Type size follows the share.</p></figure>
   </div></section>
-  <section class="st st-ticket wrap" id="a4">
-    <p class="st-k"><i>A4</i>The price of a night out</p>
-    <h3>Most gigs cost less than ₹1,000</h3>
-    <p>Festivals are the premium layer. The scene runs on small rooms at small prices: 31% of listings start at ₹499 or less.</p>
-    <div class="ticket" role="img" aria-label="Median ticket ₹999; 59% of gigs under ₹1,000">
-      <div class="tk-main"><small>Admit one: the median gig in India, 2026</small><strong>₹999</strong><p>Cheapest ticket in each listing, across Skillbox, District and BookMyShow.</p></div>
-      <div class="tk-stub"><b>59%</b>under ₹1,000</div>
+  <section class="st wrap" id="a4">
+    <div class="col"><p class="kick">Side A / 04 / The price of a night out</p><h3>Most gigs cost less than ₹1,000</h3></div>
+    <div class="col body"><p>Festivals are the premium layer. The scene runs on small rooms at small prices: 59% of priced listings cost under ₹1,000, and 31% start at ₹499 or less.</p></div>
+    <div class="col fig">
+      <div class="price"><strong><small>Median ticket, 2026</small>₹999</strong>
+        <div><div class="pbar" role="img" aria-label="Ticket price bands"><span style="width:31%;background:#FF9EC0" title="₹499 or less: 31%"></span><span style="width:27%;background:#FF4D8D" title="₹500 to ₹999: 27%"></span><span style="width:21%;background:#B0124E" title="₹1,000 to ₹1,999: 21%"></span><span style="width:20%;background:#16111C" title="₹2,000+: 20%"></span></div>
+        <div class="plegend"><div style="--c:#FF9EC0"><b>31%</b>₹499 or less</div><div style="--c:#FF4D8D"><b>27%</b>₹500 to ₹999</div><div style="--c:#B0124E"><b>21%</b>₹1,000 to ₹1,999</div><div style="--c:#16111C"><b>20%</b>₹2,000+</div></div></div>
+      </div>
+      <p class="cap">Cheapest ticket in each listing, from Skillbox, District and BookMyShow. thumpN does not list prices.</p>
     </div>
-    <div class="bands"><div class="band4" style="--h:55%;--c:#FFB3CF"><s></s><b>31%</b><span>₹499 or less</span></div><div class="band4" style="--h:48%;--c:#FF4D8D"><s></s><b>27%</b><span>₹500 to ₹999</span></div><div class="band4" style="--h:37%;--c:#C2185B"><s></s><b>21%</b><span>₹1,000 to ₹1,999</span></div><div class="band4" style="--h:35%;--c:#6E0F37"><s></s><b>20%</b><span>₹2,000+</span></div></div>
-    <p class="note">Share of priced listings in each band. thumpN does not list prices.</p>
   </section>
-  <section class="st st-vs wrap" id="a5">
-    <p class="st-k"><i>A5</i>The blind spot</p>
-    <h3>YouTube loves South Indian indie. Spotify curators barely know it</h3>
-    <div class="vs2">
-      <div class="vs-yt"><h4>On YouTube</h4>
-        <div class="vs-big"><div><b>1,926</b><span>typical views, South Indian uploads</span></div><div><b>1,522</b><span>typical views, Hindi and Punjabi</span></div></div>
+  <section class="st wrap" id="a5">
+    <div class="col"><p class="kick">Side A / 05 / The blind spot</p><h3>YouTube loves South Indian indie. Spotify curators barely know it</h3></div>
+    <div class="col fig"><div class="vs2">
+      <div><h4>On YouTube</h4><div class="vs-big"><div><b>1,926</b><span>typical views, South Indian uploads</span></div><div><b>1,522</b><span>Hindi and Punjabi</span></div></div>
         <p>Telugu alone had 23% more different channels on our radar than Hindi.</p></div>
-      <div class="vs-mid" aria-hidden="true">vs</div>
-      <div class="vs-sp"><h4>On Spotify</h4>
-        <div class="bx"><div class="bx-row" title="Hindi: 56%"><span class="bx-name">Hindi</span><span class="bx-track"><span class="bx-bar" style="width:56%;background:var(--violet,#8B5CF6)"></span></span><span class="bx-val">56%</span></div><div class="bx-row" title="Punjabi: 25%"><span class="bx-name">Punjabi</span><span class="bx-track"><span class="bx-bar" style="width:25%;background:var(--violet,#8B5CF6)"></span></span><span class="bx-val">25%</span></div><div class="bx-row" title="Tamil: 21%"><span class="bx-name">Tamil</span><span class="bx-track"><span class="bx-bar" style="width:21%;background:var(--violet,#8B5CF6)"></span></span><span class="bx-val">21%</span></div><div class="bx-row" title="Telugu, Kannada, Malayalam: 5%"><span class="bx-name">Telugu, Kannada, Malayalam</span><span class="bx-track"><span class="bx-bar" style="width:5%;background:var(--pink,#FF4D8D)"></span></span><span class="bx-val">5%</span></div></div>
-        <p>Share of the Indian indie playlists with 1,000+ followers we found, by language. Kannada has none.</p></div>
-    </div>
-    <p class="note">A playlist can carry more than one language tag, so shares do not add to 100%. See the <a href="/playlists/">full playlist list</a>.</p>
+      <div><h4>On Spotify</h4><div class="bx"><div class="bx-row" title="Hindi: 56%"><span class="bx-name">Hindi</span><span class="bx-track"><span class="bx-bar" style="width:56%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">56%</span></div><div class="bx-row" title="Punjabi: 25%"><span class="bx-name">Punjabi</span><span class="bx-track"><span class="bx-bar" style="width:25%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">25%</span></div><div class="bx-row" title="Tamil: 21%"><span class="bx-name">Tamil</span><span class="bx-track"><span class="bx-bar" style="width:21%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">21%</span></div><div class="bx-row" title="Telugu, Kannada, Malayalam: under 5%"><span class="bx-name">Telugu, Kannada, Malayalam</span><span class="bx-track"><span class="bx-bar" style="width:5%;background:var(--pink,#FF4D8D)"></span></span><span class="bx-val">under 5%</span></div></div>
+        <p>Share of Indian indie playlists with 1,000+ followers we found, by language. Kannada has none. See the <a href="/playlists/" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink)">full playlist list</a>.</p></div>
+    </div><p class="cap">A playlist can carry more than one language tag, so shares do not add to 100%.</p></div>
   </section>
-  <section class="st st-b wrap" id="b">
-    <div class="opener" style="padding-top:0;margin-bottom:28px"><span class="op-side" aria-hidden="true">B</span><div><small>Side B</small><h2>What artists told us</h2><p>From our music submission form and our programme intake form. The samples are small, so read these as themes, not statistics.</p></div></div>
-    <div class="bento">
-      <div class="tl tl-1" id="b1"><span class="n">90%</span><h3>say getting heard is their biggest problem</h3><p>Next on the list, from artists who asked us for help:</p><ol class="rank"><li><span>Live shows</span><b>55%</b></li><li><span>Branding and identity</span><b>55%</b></li><li><span>Money and royalties</span><b>55%</b></li><li><span>Releasing consistently</span><b>50%</b></li><li><span>Knowing what next</span><b>35%</b></li></ol></div>
-      <div class="tl tl-2" id="b2"><span class="n">55%</span><h3>earn nothing from music yet</h3><p>Every one of them wants a full-time career. Another 30% earn under ₹10,000 a month; 15% earn more or prefer not to say.</p></div>
-      <div class="tl tl-3"><span class="n">85%</span><h3>are starting out or under 1,000 monthly listeners</h3></div>
-      <div class="tl tl-4" id="b3"><h3>45% have paid for PR or playlist pitching, mostly with small audiences</h3><div class="bx"><div class="bx-row" title="Distribution: 70%"><span class="bx-name">Distribution</span><span class="bx-track"><span class="bx-bar" style="width:70%;background:var(--violet,#8B5CF6)"></span></span><span class="bx-val">70%</span></div><div class="bx-row" title="Artwork or branding: 50%"><span class="bx-name">Artwork or branding</span><span class="bx-track"><span class="bx-bar" style="width:50%;background:var(--violet,#8B5CF6)"></span></span><span class="bx-val">50%</span></div><div class="bx-row" title="PR or playlist pitching: 45%"><span class="bx-name">PR or playlist pitching</span><span class="bx-track"><span class="bx-bar" style="width:45%;background:var(--pink,#FF4D8D)"></span></span><span class="bx-val">45%</span></div><div class="bx-row" title="Paid ads: 45%"><span class="bx-name">Paid ads</span><span class="bx-track"><span class="bx-bar" style="width:45%;background:var(--pink,#FF4D8D)"></span></span><span class="bx-val">45%</span></div><div class="bx-row" title="A music video: 35%"><span class="bx-name">A music video</span><span class="bx-track"><span class="bx-bar" style="width:35%;background:var(--violet,#8B5CF6)"></span></span><span class="bx-val">35%</span></div><div class="bx-row" title="Manager or consultant: 15%"><span class="bx-name">Manager or consultant</span><span class="bx-track"><span class="bx-bar" style="width:15%;background:var(--violet,#8B5CF6)"></span></span><span class="bx-val">15%</span></div></div><p class="note">Pink: promotion spend. 55% can put under ₹15,000 a month into their music.</p></div>
-      <div class="tl tl-5" id="b4"><h3>45% call themselves indie pop</h3><div class="dots20" role="img" aria-label="45% of submissions"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="note" style="margin-top:8px!important">Each dot is 1% of submissions.</p><p>25% of bios describe a blend or fusion. When many artists sound the same on paper, a clear one-line position stands out.</p></div>
-      <div class="tl tl-6" id="b5"><div><span class="n" style="font-size:clamp(56px,6vw,88px)">60%</span><h3>of submissions are in Hindi</h3></div><div><div class="stk"><span title="Hindi: 60%" style="width:60%;background:#FF4D8D;color:#241B2E">60%</span><span title="English: 15%" style="width:15%;background:#7C3AED;color:#fff">15%</span><span title="Punjabi: 15%" style="width:15%;background:#FF9130;color:#241B2E">15%</span><span title="Telugu, Tamil, Malayalam: under 5%" style="width:5%;background:#1FCF9E;color:#241B2E"></span><span title="Other: under 10%" style="width:5%;background:#C9C1D2;color:#241B2E"></span></div><div class="leg"><span><i style="background:#FF4D8D"></i>Hindi <b>60%</b></span><span><i style="background:#7C3AED"></i>English <b>15%</b></span><span><i style="background:#FF9130"></i>Punjabi <b>15%</b></span><span><i style="background:#1FCF9E"></i>Telugu, Tamil, Malayalam <b>under 5%</b></span><span><i style="background:#C9C1D2"></i>Other <b>under 10%</b></span></div><p style="margin-top:12px!important">None came in Kannada, even though Kannada uploads did well on our radar. 60% of intake artists found us through Google, so we reach people searching in English and Hindi, and need to do better for everyone else.</p></div></div>
-    </div>
+  <section class="wrap" id="b">
+    <div class="sh"><h2>Side B</h2><span>What artists told us</span></div>
+    <div class="col" style="max-width:none"><p class="cap" style="margin:10px 0 26px!important;max-width:680px">From our music submission form and our programme intake form. The samples are small, so read these as themes, not statistics.</p></div>
+    <div class="rows"><div class="row" id="b1"><strong>90%</strong><div><h3>say getting heard is their biggest problem</h3><p>From artists who asked us for help. Next came live shows, branding and money (55% each), then releasing consistently (50%).</p></div><div><div class="bx"><div class="bx-row" title="Live shows: 55%"><span class="bx-name">Live shows</span><span class="bx-track"><span class="bx-bar" style="width:55%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">55%</span></div><div class="bx-row" title="Branding and identity: 55%"><span class="bx-name">Branding and identity</span><span class="bx-track"><span class="bx-bar" style="width:55%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">55%</span></div><div class="bx-row" title="Money and royalties: 55%"><span class="bx-name">Money and royalties</span><span class="bx-track"><span class="bx-bar" style="width:55%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">55%</span></div><div class="bx-row" title="Releasing consistently: 50%"><span class="bx-name">Releasing consistently</span><span class="bx-track"><span class="bx-bar" style="width:50%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">50%</span></div><div class="bx-row" title="Knowing what next: 35%"><span class="bx-name">Knowing what next</span><span class="bx-track"><span class="bx-bar" style="width:35%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">35%</span></div></div></div></div><div class="row" id="b2"><strong>55%</strong><div><h3>earn nothing from music yet</h3><p>Every one of them wants a full-time career. 85% are just starting out or under 1,000 monthly listeners.</p></div><div><div class="stk"><span title="Nothing yet: 55%" style="width:55%;background:#16111C;color:#fff">55%</span><span title="Under ₹10,000: 30%" style="width:30%;background:#FF4D8D;color:#241B2E">30%</span><span title="More, or prefer not to say: 15%" style="width:15%;background:#C9C1D2;color:#241B2E">15%</span></div><div class="leg"><span><i style="background:#16111C"></i>Nothing yet <b>55%</b></span><span><i style="background:#FF4D8D"></i>Under ₹10,000 <b>30%</b></span><span><i style="background:#C9C1D2"></i>More, or prefer not to say <b>15%</b></span></div></div></div><div class="row" id="b3"><strong>45%</strong><div><h3>have paid for PR or playlist pitching</h3><p>Mostly with small audiences. 55% can put under ₹15,000 a month into their music, so pitching and ads are the spends to time carefully.</p></div><div><div class="bx"><div class="bx-row" title="Distribution: 70%"><span class="bx-name">Distribution</span><span class="bx-track"><span class="bx-bar" style="width:70%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">70%</span></div><div class="bx-row" title="Artwork or branding: 50%"><span class="bx-name">Artwork or branding</span><span class="bx-track"><span class="bx-bar" style="width:50%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">50%</span></div><div class="bx-row" title="PR or playlist pitching: 45%"><span class="bx-name">PR or playlist pitching</span><span class="bx-track"><span class="bx-bar" style="width:45%;background:var(--pink,#FF4D8D)"></span></span><span class="bx-val">45%</span></div><div class="bx-row" title="Paid ads: 45%"><span class="bx-name">Paid ads</span><span class="bx-track"><span class="bx-bar" style="width:45%;background:var(--pink,#FF4D8D)"></span></span><span class="bx-val">45%</span></div><div class="bx-row" title="A music video: 35%"><span class="bx-name">A music video</span><span class="bx-track"><span class="bx-bar" style="width:35%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">35%</span></div><div class="bx-row" title="Manager or consultant: 15%"><span class="bx-name">Manager or consultant</span><span class="bx-track"><span class="bx-bar" style="width:15%;background:var(--ink,#241B2E)"></span></span><span class="bx-val">15%</span></div></div></div></div><div class="row" id="b4"><strong>45%</strong><div><h3>call themselves indie pop</h3><p>25% of bios describe a blend or fusion. When many artists sound the same on paper, a clear one-line position is what stands out.</p></div><div><div class="dots20" role="img" aria-label="45% of submissions"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="cap">Each dot is 1% of submissions.</p></div></div><div class="row" id="b5"><strong>60%</strong><div><h3>of submissions are in Hindi</h3><p>None came in Kannada, even though Kannada uploads did well on our radar. 60% of intake artists found us through Google, so we reach people searching in English and Hindi.</p></div><div><div class="stk"><span title="Hindi: 60%" style="width:60%;background:#FF4D8D;color:#241B2E">60%</span><span title="English: 15%" style="width:15%;background:#16111C;color:#fff">15%</span><span title="Punjabi: 15%" style="width:15%;background:#6E6676;color:#fff">15%</span><span title="Telugu, Tamil, Malayalam: under 5%" style="width:5%;background:#B0124E;color:#fff"></span><span title="Other: under 10%" style="width:5%;background:#C9C1D2;color:#241B2E"></span></div><div class="leg"><span><i style="background:#FF4D8D"></i>Hindi <b>60%</b></span><span><i style="background:#16111C"></i>English <b>15%</b></span><span><i style="background:#6E6676"></i>Punjabi <b>15%</b></span><span><i style="background:#B0124E"></i>Telugu, Tamil, Malayalam <b>under 5%</b></span><span><i style="background:#C9C1D2"></i>Other <b>under 10%</b></span></div></div></div></div>
   </section>
-  <section class="st st-c wrap" id="c">
-    <div class="opener" style="padding-top:0;margin-bottom:8px"><span class="op-side" aria-hidden="true">C</span><div><small>Side C</small><h2>Eight bets on 2027</h2><p>Each one has a number we can check. Where there is a gauge, purple is today and the pink line is where we expect to be.</p></div></div>
-    <ol class="ledger"><li class="bet" id="c1"><span class="bet-n" aria-hidden="true">1</span><div><h3>South Indian indie gets the Spotify curators it is missing</h3><p>On YouTube, our South Indian language searches surface a lot of what does well. On Spotify, there are almost no big curators for them.</p><details><summary>The evidence</summary><ul><li>Channels from our Telugu, Malayalam, Kannada and Tamil searches took 58% of the top spots on our monthly biggest-new-uploads lists. Those are 4 of the 9 languages we search, so you would expect about 44%. Some are labels or networks rather than single artists, so treat this as a lean, not proof.</li><li>A typical South Indian upload on our radar got 1,926 views, against 1,522 for Hindi and Punjabi.</li><li>Telugu had 23% more different channels on our radar than Hindi.</li><li>“Telugu folk songs” alone is searched 18,100 times a month in India.</li><li>Yet Kannada has no indie playlist with 1,000+ followers in our tracker, and Telugu and Malayalam have only a handful.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>Running the same Spotify searches as today, Telugu, Kannada and Malayalam playlists make up at least 8% of the indie playlists with 1,000+ followers we find (today: under 5%), and Kannada has at least one.</p><div class="gauge"><div class="g-track"><span class="g-fill" style="width:42%"></span><span class="g-target" style="left:67%"></span></div><div class="g-labels"><span><i class="g-dot"></i>Today: <b>under 5%</b></span><span><i class="g-line"></i>2027 target: <b>8%</b></span></div></div></div></li><li class="bet" id="c2"><span class="bet-n" aria-hidden="true">2</span><div><h3>Kannada rap keeps rising while Hindi rap cools</h3><p>Folk is the bigger regional audience. Kannada rap is the one search we track still climbing to new highs.</p><details><summary>The evidence</summary><ul><li>Of the uploads our radar picks, folk and acoustic is 22 to 31% in every regional language, against 9% in Hindi. The radar caps each genre's share of picks, so read that as a relative signal.</li><li>South Indian folk songs are searched about 24,080 times a month in India; South Indian rap about 3,200.</li><li>Searches for Kannada rap songs (1,000 a month on average) are at a 12-month high. Hindi rap (1,300 a month) has slipped to about 60% of its peak; Tamil and Malayalam rap sit in between.</li><li>Telugu folk channels like Radha Folks and Jaanu Folks made our lists while our genre tagger filed most of their uploads under hip hop. The line between the two is already thin.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>On Semrush, average monthly searches for “kannada rap songs” are above 1,000 in December 2027, and “hindi rap songs” are at or below 1,300.</p></div></li><li class="bet" id="c3"><span class="bet-n" aria-hidden="true">3</span><div><h3>Each release gets a smaller slice of attention</h3><p>In our sample, the typical new upload is getting fewer views.</p><details><summary>The evidence</summary><ul><li>The typical new music upload on our radar earned 882 views a day in September and 790 in November, a 10% drop.</li><li>The monthly median for uploads on the radar fell 28% between August and November, from 5,003 to 3,578 views.</li><li>We read that as more music competing for the same listening time. It is why we tell artists to plan each release rather than drop more of them.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>The radar&#x27;s monthly median for November 2027 is under 3,000 views.</p><div class="gauge"><div class="g-track"><span class="g-fill" style="width:60%"></span><span class="g-target" style="left:50%"></span></div><div class="g-labels"><span><i class="g-dot"></i>Today: <b>3,578 views</b></span><span><i class="g-line"></i>2027 target, lower is the goal: <b>3,000 views</b></span></div></div></div></li><li class="bet" id="c4"><span class="bet-n" aria-hidden="true">4</span><div><h3>Bangalore keeps listing the most gigs, Delhi keeps searching for them</h3><p>Bangalore leads on listings. Delhi leads on searches.</p><details><summary>The evidence</summary><ul><li>Bangalore listed the most gigs in 5 of the 6 full months we tracked, and has 30% of the shows in our latest snapshot.</li><li>The lead depends on the ticketing site: 29% of Skillbox's listings are in Bangalore, District has Mumbai and Bangalore level, and BookMyShow's listings lean to Bangalore and Mumbai.</li><li>“Concerts in Delhi” is searched 8,100 times a month, against 5,400 for Bangalore. Delhi NCR is a far bigger market, so the gap is no surprise, but it means more people are looking than Delhi's listings serve.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>Bangalore has the most gigs in our combined listings in at least 10 of 12 months of 2027.</p></div></li><li class="bet" id="c5"><span class="bet-n" aria-hidden="true">5</span><div><h3>More gigs happen outside the big eight cities</h3><p>Today it is a small share. We expect it to grow.</p><details><summary>The evidence</summary><ul><li>20% of shows in our latest snapshot were outside Bangalore, Delhi, Mumbai, Goa, Kolkata, Pune, Hyderabad and Chennai, spread across smaller cities and towns from Jaipur and Kochi to Kasol, Bir and Mandawa.</li><li>On thumpN, which lists smaller independent nights, 62% of shows are outside the big eight.</li><li>This is one snapshot, and our listings got better at small towns during the year, so treat it as a baseline, not a trend.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>Shows outside the big eight reach at least 30% of our listings (today: 20%), on the same ticketing sites.</p><div class="gauge"><div class="g-track"><span class="g-fill" style="width:40%"></span><span class="g-target" style="left:60%"></span></div><div class="g-labels"><span><i class="g-dot"></i>Today: <b>20%</b></span><span><i class="g-line"></i>2027 target: <b>30%</b></span></div></div></div></li><li class="bet" id="c6"><span class="bet-n" aria-hidden="true">6</span><div><h3>The sub-₹1,000 ticket stays the norm</h3><p>Festivals are the premium layer. Most shows are small rooms at small prices.</p><details><summary>The evidence</summary><ul><li>The median entry ticket in our listings is ₹999.</li><li>59% of priced listings cost ₹999 or less, and 31% cost ₹499 or less. Prices come from Skillbox, District and BookMyShow; thumpN does not list prices.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>The median entry price across our listings stays at ₹999 or below.</p></div></li><li class="bet" id="c7"><span class="bet-n" aria-hidden="true">7</span><div><h3>Licensing shapes where festivals happen</h3><p>One big move in 2026, and licensing questions at a yearly high. Expect more promoters to plan around permissions.</p><details><summary>The evidence</summary><ul><li>DGTL India moved its planned Mumbai date to Goa amid licensing uncertainty in Maharashtra.</li><li>The rules are in flux: PPL re-registered as a copyright society in June 2026.</li><li>Searches for “PPL license” (3,600 a month) and “IPRS license” (2,400) both hit their 12-month high in the latest month.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>At least one more festival on our /live/ tracker publicly changes city, venue or dates in 2027 and cites licensing or permissions.</p></div></li><li class="bet" id="c8"><span class="bet-n" aria-hidden="true">8</span><div><h3>Distribution gets less free and more rupee</h3><p>Two of the big distributors already point this way.</p><details><summary>The evidence</summary><ul><li>Amuse no longer has a free plan. TuneCore bills Indian artists in rupees, from ₹1,599 a year plus GST.</li><li>Indian searchers look for “TuneCore India” five times as often as “DistroKid India” (1,300 against 260 a month).</li><li>Compare the options in our <a href="/guides/best-music-distributor-india/">distributor guide</a>.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>At least one more distributor we review launches rupee pricing for India or removes a free tier in 2027.</p></div></li></ol>
+  <section class="wrap" id="c">
+    <div class="sh"><h2>Side C</h2><span>Eight bets on 2027</span></div>
+    <p class="cap" style="margin:10px 0 30px!important;max-width:680px">Each has a number we can check in December 2027. On the gauges, dark is today and the pink line is where we expect to be.</p>
+    <ol class="ledger"><li class="bet" id="c1"><div class="bet-hd"><span class="bet-n">1</span><i></i><h3>South Indian indie gets the Spotify curators it is missing</h3></div><div class="bet-b"><div><p>On YouTube, our South Indian language searches surface a lot of what does well. On Spotify, there are almost no big curators for them.</p><details><summary>The evidence</summary><ul><li>Channels from our Telugu, Malayalam, Kannada and Tamil searches took 58% of the top spots on our monthly biggest-new-uploads lists. Those are 4 of the 9 languages we search, so you would expect about 44%. Some are labels or networks rather than single artists, so treat this as a lean, not proof.</li><li>A typical South Indian upload on our radar got 1,926 views, against 1,522 for Hindi and Punjabi.</li><li>Telugu had 23% more different channels on our radar than Hindi.</li><li>“Telugu folk songs” alone is searched 18,100 times a month in India.</li><li>Yet Kannada has no indie playlist with 1,000+ followers in our tracker, and Telugu and Malayalam have only a handful.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>Running the same Spotify searches as today, Telugu, Kannada and Malayalam playlists make up at least 8% of the indie playlists with 1,000+ followers we find (today: under 5%), and Kannada has at least one.</p><div class="gauge"><div class="g-track"><span class="g-fill" style="width:42%"></span><span class="g-target" style="left:67%"></span></div><div class="g-labels"><span><i class="g-dot"></i>Today: <b>under 5%</b></span><span><i class="g-line"></i>2027 target: <b>8%</b></span></div></div></div></div></li><li class="bet" id="c2"><div class="bet-hd"><span class="bet-n">2</span><i></i><h3>Kannada rap keeps rising while Hindi rap cools</h3></div><div class="bet-b"><div><p>Folk is the bigger regional audience. Kannada rap is the one search we track still climbing to new highs.</p><details><summary>The evidence</summary><ul><li>Of the uploads our radar picks, folk and acoustic is 22 to 31% in every regional language, against 9% in Hindi. The radar caps each genre's share of picks, so read that as a relative signal.</li><li>South Indian folk songs are searched about 24,080 times a month in India; South Indian rap about 3,200.</li><li>Searches for Kannada rap songs (1,000 a month on average) are at a 12-month high. Hindi rap (1,300 a month) has slipped to about 60% of its peak; Tamil and Malayalam rap sit in between.</li><li>Telugu folk channels like Radha Folks and Jaanu Folks made our lists while our genre tagger filed most of their uploads under hip hop. The line between the two is already thin.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>On Semrush, average monthly searches for “kannada rap songs” are above 1,000 in December 2027, and “hindi rap songs” are at or below 1,300.</p></div></div></li><li class="bet" id="c3"><div class="bet-hd"><span class="bet-n">3</span><i></i><h3>Each release gets a smaller slice of attention</h3></div><div class="bet-b"><div><p>In our sample, the typical new upload is getting fewer views.</p><details><summary>The evidence</summary><ul><li>The typical new music upload on our radar earned 882 views a day in September and 790 in November, a 10% drop.</li><li>The monthly median for uploads on the radar fell 28% between August and November, from 5,003 to 3,578 views.</li><li>We read that as more music competing for the same listening time. It is why we tell artists to plan each release rather than drop more of them.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>The radar&#x27;s monthly median for November 2027 is under 3,000 views.</p><div class="gauge"><div class="g-track"><span class="g-fill" style="width:60%"></span><span class="g-target" style="left:50%"></span></div><div class="g-labels"><span><i class="g-dot"></i>Today: <b>3,578 views</b></span><span><i class="g-line"></i>2027 target, lower is the goal: <b>3,000 views</b></span></div></div></div></div></li><li class="bet" id="c4"><div class="bet-hd"><span class="bet-n">4</span><i></i><h3>Bangalore keeps listing the most gigs, Delhi keeps searching for them</h3></div><div class="bet-b"><div><p>Bangalore leads on listings. Delhi leads on searches.</p><details><summary>The evidence</summary><ul><li>Bangalore listed the most gigs in 5 of the 6 full months we tracked, and has 30% of the shows in our latest snapshot.</li><li>The lead depends on the ticketing site: 29% of Skillbox's listings are in Bangalore, District has Mumbai and Bangalore level, and BookMyShow's listings lean to Bangalore and Mumbai.</li><li>“Concerts in Delhi” is searched 8,100 times a month, against 5,400 for Bangalore. Delhi NCR is a far bigger market, so the gap is no surprise, but it means more people are looking than Delhi's listings serve.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>Bangalore has the most gigs in our combined listings in at least 10 of 12 months of 2027.</p></div></div></li><li class="bet" id="c5"><div class="bet-hd"><span class="bet-n">5</span><i></i><h3>More gigs happen outside the big eight cities</h3></div><div class="bet-b"><div><p>Today it is a small share. We expect it to grow.</p><details><summary>The evidence</summary><ul><li>20% of shows in our latest snapshot were outside Bangalore, Delhi, Mumbai, Goa, Kolkata, Pune, Hyderabad and Chennai, spread across smaller cities and towns from Jaipur and Kochi to Kasol, Bir and Mandawa.</li><li>On thumpN, which lists smaller independent nights, 62% of shows are outside the big eight.</li><li>This is one snapshot, and our listings got better at small towns during the year, so treat it as a baseline, not a trend.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>Shows outside the big eight reach at least 30% of our listings (today: 20%), on the same ticketing sites.</p><div class="gauge"><div class="g-track"><span class="g-fill" style="width:40%"></span><span class="g-target" style="left:60%"></span></div><div class="g-labels"><span><i class="g-dot"></i>Today: <b>20%</b></span><span><i class="g-line"></i>2027 target: <b>30%</b></span></div></div></div></div></li><li class="bet" id="c6"><div class="bet-hd"><span class="bet-n">6</span><i></i><h3>The sub-₹1,000 ticket stays the norm</h3></div><div class="bet-b"><div><p>Festivals are the premium layer. Most shows are small rooms at small prices.</p><details><summary>The evidence</summary><ul><li>The median entry ticket in our listings is ₹999.</li><li>59% of priced listings cost ₹999 or less, and 31% cost ₹499 or less. Prices come from Skillbox, District and BookMyShow; thumpN does not list prices.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>The median entry price across our listings stays at ₹999 or below.</p></div></div></li><li class="bet" id="c7"><div class="bet-hd"><span class="bet-n">7</span><i></i><h3>Licensing shapes where festivals happen</h3></div><div class="bet-b"><div><p>One big move in 2026, and licensing questions at a yearly high. Expect more promoters to plan around permissions.</p><details><summary>The evidence</summary><ul><li>DGTL India moved its planned Mumbai date to Goa amid licensing uncertainty in Maharashtra.</li><li>The rules are in flux: PPL re-registered as a copyright society in June 2026.</li><li>Searches for “PPL license” (3,600 a month) and “IPRS license” (2,400) both hit their 12-month high in the latest month.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>At least one more festival on our /live/ tracker publicly changes city, venue or dates in 2027 and cites licensing or permissions.</p></div></div></li><li class="bet" id="c8"><div class="bet-hd"><span class="bet-n">8</span><i></i><h3>Distribution gets less free and more rupee</h3></div><div class="bet-b"><div><p>Two of the big distributors already point this way.</p><details><summary>The evidence</summary><ul><li>Amuse no longer has a free plan. TuneCore bills Indian artists in rupees, from ₹1,599 a year plus GST.</li><li>Indian searchers look for “TuneCore India” five times as often as “DistroKid India” (1,300 against 260 a month).</li><li>Compare the options in our <a href="/guides/best-music-distributor-india/">distributor guide</a>.</li></ul></details></div><div class="slip"><small>How we will grade it, December 2027</small><p>At least one more distributor we review launches rupee pricing for India or removes a free tier in 2027.</p></div></div></li></ol>
   </section>
-  <section class="st st-do wrap" id="do">
-    <p class="st-k"><i>Liner notes</i></p>
-    <h2 class="do-h">What this means if you make music</h2>
-    <div class="dos5"><div><h3>Singing in Telugu, Kannada or Malayalam?</h3><p>Your language does well on YouTube and has little competition for Spotify playlist space. Pitch the few curators there are. <a href="/playlists/">Find curators by language</a>.</p></div><div><h3>Get your position clear before you pay for promotion</h3><p>45% of intake artists had paid for PR or playlist pitching, mostly with small audiences. Our <a href="/guides/artist-branding-and-positioning-india/">branding and positioning guide</a> is free.</p></div><div><h3>Plan each release</h3><p>With the typical upload getting fewer views, one well-planned release beats four rushed ones. Start with the <a href="/guides/12-week-release-plan-india/">12-week release plan</a>.</p></div><div><h3>Play Bangalore, and look at Delhi</h3><p>Bangalore has the most listed gigs; Delhi has the most people searching for them. Browse <a href="/live/">upcoming concerts across India</a>.</p></div><div><h3>Price your own shows for the room</h3><p>Most shows cost under ₹1,000. A full small room beats an empty big one.</p></div></div>
+  <section class="wrap" id="do">
+    <div class="sh"><h2>Liner notes</h2><span>What this means if you make music</span></div>
+    <div class="dos5" style="margin-top:26px"><div><h3>Singing in Telugu, Kannada or Malayalam?</h3><p>Your language does well on YouTube and has little competition for Spotify playlist space. Pitch the few curators there are. <a href="/playlists/">Find curators by language</a>.</p></div><div><h3>Get your position clear before you pay for promotion</h3><p>45% of intake artists had paid for PR or playlist pitching, mostly with small audiences. Our <a href="/guides/artist-branding-and-positioning-india/">branding and positioning guide</a> is free.</p></div><div><h3>Plan each release</h3><p>With the typical upload getting fewer views, one well-planned release beats four rushed ones. Start with the <a href="/guides/12-week-release-plan-india/">12-week release plan</a>.</p></div><div><h3>Play Bangalore, and look at Delhi</h3><p>Bangalore has the most listed gigs; Delhi has the most people searching for them. Browse <a href="/live/">upcoming concerts across India</a>.</p></div><div><h3>Price your own shows for the room</h3><p>Most shows cost under ₹1,000. A full small room beats an empty big one.</p></div><div><h3>Get featured</h3><p>Released music of your own? <a href="/submit/">Send it in</a>. Every featured artist is on <a href="/artists/">our artists page</a>.</p></div></div>
   </section>
-  <div class="tail wrap">
+  <div class="tail wrap"><div class="col">
 <h2 id="method">How we got these numbers</h2>
 <ul>
 <li><b>Artists and genres:</b> a daily YouTube radar of new indie music uploads in nine languages (Hindi, English, Punjabi, Tamil, Telugu, Kannada, Malayalam, Marathi, Bengali), summarised monthly from June 2026; music-only filtering and the language charts start in mid-August. The radar picks a fixed number of uploads per language a day with a cap per genre. The monthly lists rank the uploads with the most new views, so they favour the biggest new releases; we count each channel once.</li>
@@ -531,6 +466,7 @@ html{scroll-padding-top:80px}
 <li><b>Search demand:</b> monthly Google searches in India from Semrush, checked on 11 December 2026. "At a 12-month high" means the latest month was the busiest of the past year.</li>
 <li><b>Gigs:</b> upcoming shows from four Indian ticketing sites (Skillbox, District, BookMyShow and thumpN); prices use the cheapest ticket in each listing (thumpN does not list prices). Coverage of smaller towns improved during the year.</li>
 <li><b>Artist forms:</b> shares from our "Submit your music" form and our programme intake form, August to December 2026. Only percentages are shown; nothing identifies anyone.</li>
+<li><b>Images:</b> the cover shows artwork from artists featured on Indie Music India; the breakout thumbnails link to each video on YouTube.</li>
 <li><b>Industry events:</b> verified individually and linked where we wrote them up, like the <a href="/live/dgtl-india-2026/">DGTL India 2026 recap</a>.</li>
 </ul>
 <p>We will publish a scorecard in December 2027 grading each prediction against its number, right or wrong.</p>
@@ -545,7 +481,7 @@ html{scroll-padding-top:80px}
 <p>From Indie Music India's own trackers (a daily YouTube radar in nine languages, a Spotify playlist tracker, gig listings from four Indian ticketing sites), Semrush search data, and our artist submission and programme intake forms. The method notes above the questions explain each one.</p>
   <div class="g-softcta">Want your own 2027 plan built on this kind of data? That is what <a href="/programme/">the programme</a> does: founder-led, one month to start, and it never takes a cut of your music.</div>
   <div class="g-updated">Data as of 13 December 2026. Part of <a href="/answers/" style="color:var(--pink-text)">Answers</a> by Indie Music India.</div>
-  </div>
+  </div></div>
 </div>
 </div>
 <footer>

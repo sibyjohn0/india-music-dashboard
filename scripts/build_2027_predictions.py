@@ -221,7 +221,7 @@ def gauge(today, target, lo, hi, fmt, label_today="Today", label_target="2027 ta
             f'<span><i class="g-line"></i>{label_target}: <b>{fmt(target)}</b></span></div></div>')
 
 
-CSS = """<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&display=swap" rel="stylesheet" />
+CSS = """<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
 <style>
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:10px;margin:22px 0}
 .tile{border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--surface)}
@@ -276,263 +276,226 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--pink-text);min-h
 .pred .ev-h{font-size:12px!important;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)!important;margin:4px 0 6px!important}
 .pred ul.ev{margin:0 0 12px 18px!important;font-size:15px!important}
 .pred ul.ev li{margin-bottom:6px}
-/* ---- 2026 issue: magazine layout ---- */
+/* ---- 2026 issue: editorial layout (white paper, ink, one pink accent) ---- */
 .page{max-width:none!important;padding:0!important}
-.mag{--cx:max(20px,calc((100vw - 1180px)/2));--ink:#241B2E;--cream:#FFF7EE;--pink:#FF4D8D;--violet:#8B5CF6;--mint:#1FCF9E;--yellow:#FFD23F;--orange:#FF9130;--d:'Bricolage Grotesque',var(--font-d),sans-serif}
-.mag h1,.mag h2,.mag h3{font-family:var(--d)!important;letter-spacing:-.02em}
-.mag a:focus-visible,.mag summary:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+html,body{background:#fff!important}
+.mag{--ink:#16111C;--pink:#FF4D8D;--pinkt:#D81B60;--rule:#16111C;--hair:#D9D4DE;--grey:#6E6676;--d:'Bricolage Grotesque',var(--font-d),sans-serif;--s:'Newsreader',Georgia,serif;--m:var(--font-m),ui-monospace,monospace;
+  --cx:max(20px,calc((100vw - 1200px)/2));background:#fff;color:var(--ink)}
+.mag h1,.mag h2,.mag h3{font-family:var(--d)!important;color:var(--ink)!important}
+.mag p{color:var(--ink)!important}
+.mag a:focus-visible,.mag summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 html{scroll-padding-top:80px}
 .wrap{padding-left:var(--cx);padding-right:var(--cx)}
-.cond{font-stretch:75%;font-variation-settings:"wdth" 75}
+.col{max-width:680px;margin-left:auto;margin-right:auto}
+.kick{font-family:var(--m);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pinkt);margin:0 0 12px}
+.serif,.mag .body p{font-family:var(--s);font-size:20px!important;line-height:1.6!important;font-weight:400}
+.mag .body p{margin:0 0 20px!important}
+.mag .body a,.tail a,.dek a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
+.cap{font-family:var(--m);font-size:11.5px;letter-spacing:.04em;color:var(--grey)!important;margin-top:12px!important;line-height:1.5}
 
-/* cover */
-.cv{background:var(--pink);border-bottom:4px solid var(--ink);position:relative;overflow:hidden}
-.cv-mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px;padding-top:22px;padding-bottom:12px;border-bottom:3px solid var(--ink)}
-.cv-mast b{font-family:var(--d);font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1;text-align:center}
-.cv-mast span{font-size:13px;font-weight:600}
-.cv-mast span:last-child{text-align:right}
-.cv .crumb{margin:14px 0 0;font-size:13px;color:var(--ink)!important}.cv .crumb *{color:var(--ink)!important}.cv .crumb a{color:var(--ink)!important}
-.cv-h{font-weight:800!important;font-size:clamp(58px,11.6vw,190px)!important;line-height:.84!important;letter-spacing:-.018em!important;margin:18px 0 0!important;max-width:12.5ch}
-.cv-h em{font-style:normal;color:#fff!important;-webkit-text-stroke:0}
-.cv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:26px}
-.cv-dek{font-size:clamp(18px,1.7vw,22px)!important;line-height:1.45!important;max-width:40ch;margin:0!important;font-weight:500}
-.cv-by{font-size:13.5px!important;margin:12px 0 0!important}.cv-by a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.cv-sticker{justify-self:end;align-self:start;width:190px;aspect-ratio:1;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-content:center;text-align:center;transform:rotate(-9deg);box-shadow:6px 6px 0 var(--ink);text-decoration:none;color:var(--ink)}
-.cv-sticker b{font-family:var(--d);font-weight:800;font-size:56px;line-height:.9;letter-spacing:-.04em;display:block}
-.cv-sticker span{font-size:14px;font-weight:700;line-height:1.2;padding:0 26px}
-.cv > .wrap{position:relative}
-@media(min-width:981px){.cv-sticker{position:absolute;right:var(--cx);top:300px;width:250px!important}.cv-sticker b{font-size:74px!important}.cv-sticker span{font-size:16px!important}}
-@media(min-width:981px) and (max-width:1220px){.cv-sticker{right:calc(var(--cx) + 14px)!important}}
-.cv-lines{list-style:none;margin:34px 0 0!important;padding:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
-.cv-lines li{margin:0!important;border-right:2px solid var(--ink)}
-.cv-lines li:last-child{border-right:0}
-.cv-lines a{display:block;padding:16px 18px 24px;text-decoration:none;color:var(--ink);height:100%}
-.cv-lines li:first-child a{padding-left:0}
-.cv-lines a:hover{background:rgba(255,255,255,.18)}
-.cv-lines b{display:block;font-family:var(--d);font-weight:800;font-size:clamp(40px,4.6vw,66px);line-height:.9;letter-spacing:-.05em}
-.cv-lines span{display:block;font-size:14.5px;line-height:1.35;margin-top:8px;font-weight:600;max-width:24ch}
+/* cover: duotone collage of featured artists */
+.cv{position:relative;background:var(--ink);overflow:hidden;min-height:min(86vh,820px);display:flex;align-items:flex-end}
+.cv-art{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-auto-rows:1fr;background:var(--pink)}
+.cv-art img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25);mix-blend-mode:multiply;display:block;max-width:none}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,17,28,.8) 0,rgba(22,17,28,.55) 50%,rgba(22,17,28,0) 75%),linear-gradient(180deg,rgba(22,17,28,.1) 0%,rgba(22,17,28,.3) 40%,rgba(22,17,28,.94) 82%)}
+.cv-in{position:relative;z-index:1;width:100%;padding-top:120px;padding-bottom:44px}
+.cv .crumb{font-family:var(--m);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 18px}
+.cv .crumb,.cv .crumb a,.cv .crumb *{color:#fff!important;opacity:.9}
+.mag .cv-h{color:#fff!important;font-weight:800!important;text-transform:uppercase;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(52px,9.4vw,150px)!important;line-height:.86!important;letter-spacing:-.01em!important;margin:0!important;max-width:14ch}
+.mag .cv-h span{color:var(--pink)!important}
+.cv-tag{display:inline-block;background:var(--pink);color:var(--ink);font-family:var(--m);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;margin-bottom:18px}
 
-/* contents + letter */
-.toc{background:var(--ink);color:var(--cream)}
-.toc ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0!important;padding:0!important}
-.toc li{margin:0!important;border-left:1px solid rgba(255,247,238,.25)}
-.toc li:first-child{border-left:0}
-.toc a{display:block;padding:16px 18px;color:var(--cream)!important;text-decoration:none;font-size:14px;line-height:1.35}
-.toc li:first-child a{padding-left:0}
-.toc a span{color:#E9E2F2}
-.toc a b{display:block;font-family:var(--d);font-weight:800;font-size:19px;color:var(--yellow);letter-spacing:-.01em}
-.toc a:hover span{text-decoration:underline}
-.letter{background:var(--cream);padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;border-bottom:3px solid var(--ink)}
-.letter h2{font-weight:800!important;font-size:clamp(30px,3.4vw,44px)!important;line-height:1!important;margin:0!important}
-.letter-body{columns:2 300px;column-gap:40px}
-.letter-body p{font-size:17px!important;line-height:1.65!important;margin:0 0 14px!important;break-inside:avoid-column}
-.letter-body p:first-child::first-letter{font-family:var(--d);font-weight:800;float:left;font-size:84px;line-height:.78;margin:6px 10px 0 0;color:var(--pink)}
-.letter-sig{font-family:var(--d);font-weight:800;font-size:20px!important}
+/* dek + contents */
+.dek{padding-top:34px;padding-bottom:30px;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.mag .dek p.lede{font-family:var(--s);font-size:clamp(21px,2vw,26px)!important;line-height:1.4!important;margin:0!important}
+.by{font-family:var(--m);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 0!important}
+.by b{color:var(--pinkt)}
+.toc ol{list-style:none;margin:0!important;padding:0!important;counter-reset:t}
+.toc li{margin:0!important;border-top:1px solid var(--hair)}
+.toc li:first-child{border-top:2px solid var(--ink)}
+.toc a{display:flex;gap:12px;align-items:baseline;padding:9px 0;text-decoration:none;color:var(--ink);font-family:var(--d);font-weight:700;font-size:17px}
+.toc a i{font-style:normal;font-family:var(--m);font-weight:700;font-size:11.5px;color:var(--pinkt);min-width:58px;letter-spacing:.06em;text-transform:uppercase}
+.toc a:hover span{text-decoration:underline;text-decoration-color:var(--pink)}
 
-/* side openers */
-.opener{padding-top:72px;padding-bottom:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end;border-bottom:3px solid var(--ink)}
-.op-side{font-family:var(--d);font-weight:800;font-size:clamp(110px,17vw,230px);line-height:.72;letter-spacing:-.06em;color:var(--pink)}
-.opener h2{font-weight:800!important;font-size:clamp(36px,5.6vw,76px)!important;line-height:.92!important;letter-spacing:-.04em!important;margin:0 0 8px!important}
-.opener p{font-size:17px!important;max-width:56ch;margin:0!important}
-.opener small{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
+/* letter */
+.letter{padding-top:56px;padding-bottom:24px}
+.letter .body p:first-child::first-letter{font-family:var(--d);font-weight:800;float:left;font-size:86px;line-height:.8;margin:6px 12px 0 0;color:var(--pink)}
+.sig{font-family:var(--m)!important;font-size:12px!important;letter-spacing:.06em;text-transform:uppercase}
+
+/* section heads, Verge style: thick rule, bold / light */
+.sh{margin-top:72px;border-top:5px solid var(--pink);padding-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.mag .sh h2{font-weight:800!important;font-size:clamp(30px,3.4vw,44px)!important;letter-spacing:-.025em!important;margin:0!important;line-height:1.05!important}
+.sh span{font-family:var(--d);font-weight:400;font-size:clamp(22px,2.4vw,30px);color:var(--grey);letter-spacing:-.01em}
+.sh span::before{content:"/ ";color:var(--pink)}
 
 /* stories */
-.st{padding-top:64px;padding-bottom:72px;border-bottom:3px solid var(--ink)}
-.st-k{font-weight:700;font-size:14px;margin:0 0 12px!important;display:flex;gap:10px;align-items:center}
-.st-k i{font-style:normal;display:inline-block;background:var(--ink);color:var(--cream);border-radius:4px;padding:2px 8px;font-size:12.5px}
-.st h3{font-weight:800!important;font-size:clamp(34px,4.6vw,62px)!important;line-height:.95!important;letter-spacing:-.04em!important;margin:0 0 18px!important;max-width:16ch}
-.st p{font-size:17px!important;line-height:1.62!important;max-width:58ch;margin:0 0 14px!important}
-.mag > .opener{background:var(--cream)}
-.st a{color:var(--pink-text,#C2185B);font-weight:700}
-.st .note{font-size:13px!important;color:#5d5268!important;margin-top:14px!important}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.st{padding-top:56px;padding-bottom:16px}
+.st + .st{border-top:1px solid var(--hair);margin-top:40px}
+.mag .st h3,.mag .bet h3{font-weight:700!important;font-size:clamp(32px,3.6vw,48px)!important;line-height:1.02!important;letter-spacing:-.03em!important;margin:0 0 22px!important}
+.fig{margin-top:34px}
+.mag .kick{color:var(--pinkt)!important}
+.mag p.cap{font-family:var(--m)!important;font-size:11.5px!important;line-height:1.5!important;color:var(--grey)!important}
+.mag .body p.sig{font-family:var(--m)!important;font-size:12px!important}
+.mag .dark p.cap{color:#fff!important}
+.wide{max-width:1000px;margin-left:auto;margin-right:auto}
 
-/* A1 dark: lollipops */
-.st-dark{background:var(--ink)}
-.st-dark h3,.st-dark p,.st-dark .st-k{color:var(--cream)!important}
-.st-dark .st-k i{background:var(--yellow);color:var(--ink)}
-.st-dark .note{color:#bdb3c9!important}
-.st-dark a{color:var(--yellow)}
-.split{margin:26px 0 0;max-width:460px}
-.split-row{display:grid;grid-template-columns:110px 1fr 52px;gap:12px;align-items:center;margin:8px 0;color:var(--cream);font-size:14px;font-weight:600}
-.split-row s{display:block;height:22px;border-radius:0 4px 4px 0;text-decoration:none}
-.split-row b{font-family:var(--d);font-size:22px;text-align:right}
-.lolli{list-style:none;margin:6px 0 0!important;padding:0!important}
-.lolli li{display:grid;grid-template-columns:92px 1fr 62px;align-items:center;gap:12px;margin:0!important;padding:9px 0;border-bottom:1px solid rgba(255,247,238,.14);color:var(--cream);font-size:15px;font-weight:600}
-.lolli .ln{position:relative;height:22px}
-.lolli .ln::before{content:"";position:absolute;left:0;right:calc(100% - var(--x));top:10px;height:2px;background:#6f6480}
-.lolli .ln::after{content:"";position:absolute;left:calc(var(--x) - 9px);top:2px;width:18px;height:18px;border-radius:50%;background:#9b90a8;border:2px solid var(--ink)}
-.lolli li.hi{color:var(--pink)}
-.lolli li.hi .ln::before{background:var(--pink)}
-.lolli li.hi .ln::after{background:var(--pink)}
+/* A1 breakouts */
+.brk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;margin-top:8px}
+.brk a{text-decoration:none;color:var(--ink);display:block}
+.brk .th{aspect-ratio:16/9;overflow:hidden;background:#eee;position:relative}
+.brk img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.brk a:hover img{transform:scale(1.03)}
+.brk b{display:block;font-family:var(--d);font-weight:700;font-size:20px;letter-spacing:-.02em;margin-top:10px;line-height:1.15}
+.brk small{display:block;font-family:var(--m);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--grey);margin-top:4px}
+.brk small em{font-style:normal;color:var(--pinkt);font-weight:700}
+.lolli{list-style:none;margin:0!important;padding:0!important;border-top:2px solid var(--ink)}
+.lolli li{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:14px;margin:0!important;padding:8px 0;border-bottom:1px solid var(--hair);font-family:var(--d);font-weight:600;font-size:16px}
+.lolli .ln{position:relative;height:18px}
+.lolli .ln::before{content:"";position:absolute;left:0;width:var(--x);top:8px;height:2px;background:#BDB6C4}
+.lolli .ln::after{content:"";position:absolute;left:calc(var(--x) - 7px);top:2px;width:14px;height:14px;border-radius:50%;background:#BDB6C4}
+.lolli li.hi{color:var(--pinkt)}
+.lolli li.hi .ln::before,.lolli li.hi .ln::after{background:var(--pink)}
 .lolli b{text-align:right;font-variant-numeric:tabular-nums}
-.lolli-cap{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#d9d0e4;margin-bottom:6px}
-.lolli-cap i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ftitle{font-family:var(--d);font-weight:700;font-size:17px;margin:0 0 4px}
+.flegend{font-family:var(--m);font-size:11.5px;letter-spacing:.04em;color:var(--grey);margin:0 0 10px;display:flex;gap:16px;flex-wrap:wrap}
+.flegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pull{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair);padding:18px 0;margin:30px 0 0}
+.pull strong{font-family:var(--d);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(72px,8vw,112px);line-height:.85;letter-spacing:-.02em;color:var(--pink)}
+.pull p{font-family:var(--s);font-size:19px!important;line-height:1.45!important;margin:0!important}
 
 /* A2 waffles */
-.st-folk{background:var(--cream)}
-.waffles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:34px}
+.waffles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px}
 .waf{margin:0}
-.waf-g{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;aspect-ratio:1;max-width:220px}
-.waf-g i{border-radius:2px;background:#E8E1EE}
-.waf-g i.on{background:var(--mint)}
+.waf-g{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;aspect-ratio:1}
+.waf-g i{background:#ECE8EF}
+.waf-g i.on{background:var(--pink)}
 .waf.hindi .waf-g i.on{background:var(--ink)}
-.waf figcaption{display:flex;justify-content:space-between;align-items:baseline;max-width:220px;margin-top:10px;font-weight:700;font-size:15px}
-.waf figcaption b{font-family:var(--d);font-size:30px;letter-spacing:-.03em}
-.waf.hindi figcaption b{color:var(--pink-text,#C2185B)}
+.waf figcaption{margin-top:8px;font-family:var(--d);font-weight:700;font-size:14px;line-height:1.2}
+.waf figcaption b{display:block;font-size:24px;letter-spacing:-.02em}
 
-/* A3 cities as type */
-.st-gigs{background:var(--yellow)}
-.st-gigs a{color:var(--ink)!important;text-decoration:underline}
-.cities{list-style:none;margin:0!important;padding:0!important}
-.cities li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0!important;border-bottom:2px solid var(--ink);padding:4px 0 2px}
-.cities li span{font-family:var(--d);font-weight:800;letter-spacing:-.045em;line-height:.95;font-size:calc(20px + var(--w) * clamp(26px,7.4vw,98px))}
-.cities li b{font-family:var(--d);font-size:clamp(18px,2vw,26px);font-weight:800;font-variant-numeric:tabular-nums}
-.months6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:22px;max-width:520px}
-.months6 div{border:2px solid var(--ink);border-radius:6px;padding:8px 2px;text-align:center;font-size:11.5px;overflow-wrap:anywhere;line-height:1.25;background:#fff;font-weight:600}
-.months6 div.on{background:var(--ink);color:var(--yellow)}
-.months6 b{display:block;font-size:13px}
+/* A3 dark spread, city names as type */
+.dark{background:var(--ink);margin-top:56px;padding-top:64px;padding-bottom:64px}
+.dark .kick{color:var(--pink)}
+.mag .dark h3,.mag .dark p,.dark .cap{color:#fff!important}
+.dark .cap{opacity:.7}
+.dark .body a{color:#fff}
+.dark-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.cities{list-style:none;margin:0!important;padding:0!important;border-top:2px solid #fff}
+.cities li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0!important;border-bottom:1px solid rgba(255,255,255,.25);padding:2px 0}
+.cities li span{font-family:var(--d);font-weight:800;text-transform:uppercase;font-stretch:75%;font-variation-settings:"wdth" 75;letter-spacing:-.005em;line-height:.95;color:#fff;font-size:calc(18px + var(--w) * clamp(30px,8vw,120px))}
+.cities li:first-child span{color:var(--pink)}
+.cities li b{font-family:var(--m);font-size:14px;color:#fff;font-weight:700}
+.months6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.3);margin-top:26px}
+.months6 div{padding:10px 4px 0;font-family:var(--m);font-size:11px;letter-spacing:.03em;color:#fff;text-transform:uppercase;overflow-wrap:anywhere;line-height:1.35}
+.months6 div b{display:block;color:rgba(255,255,255,.6);font-weight:400}
+.months6 div.on{color:var(--pink);font-weight:700}
 
-/* A4 ticket */
-.st-ticket{background:#FFE1EC}
-.ticket{display:grid;grid-template-columns:minmax(0,1fr) 170px;margin-top:30px;max-width:860px;filter:drop-shadow(8px 8px 0 var(--ink))}
-.tk-main,.tk-stub{background:var(--cream);border:3px solid var(--ink)}
-.tk-main{border-right:3px dashed var(--ink);border-radius:18px 0 0 18px;padding:26px 30px;position:relative}
-.tk-stub{border-left:0;border-radius:0 18px 18px 0;display:grid;place-content:center;text-align:center;padding:16px;font-weight:700;font-size:14px}
-.tk-stub b{display:block;font-family:var(--d);font-size:44px;line-height:1;letter-spacing:-.04em;color:var(--pink-text,#C2185B)}
-.tk-main small{font-weight:700;font-size:13px;display:block}
-.tk-main strong{display:block;font-family:var(--d);font-weight:800;font-size:clamp(76px,12vw,150px);line-height:.85;letter-spacing:-.06em;margin:8px 0 6px}
-.tk-main p{margin:0!important;font-size:16px!important;font-weight:600}
-.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px;max-width:860px}
-.band4{border:2px solid var(--ink);border-radius:10px;padding:14px;background:#fff;position:relative;overflow:hidden}
-.band4 s{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:var(--c);text-decoration:none}
-.band4 b,.band4 span{position:relative;display:block}
-.band4 b{font-family:var(--d);font-size:34px;line-height:1;letter-spacing:-.03em}
-.band4 span{font-size:13.5px;font-weight:700;margin-top:4px}
-.band4{min-height:150px}
+/* A4 price */
+.price{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:end;border-top:2px solid var(--ink);padding-top:18px}
+.price strong{font-family:var(--d);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(110px,15vw,220px);line-height:.8;letter-spacing:-.02em}
+.price strong small{display:block;font-family:var(--m);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--pinkt);margin-bottom:12px;font-stretch:100%}
+.pbar{display:flex;height:46px;gap:2px}
+.pbar span{display:flex;align-items:center;padding-left:8px;font-family:var(--m);font-weight:700;font-size:12px;color:#fff;overflow:hidden;white-space:nowrap}
+.plegend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.plegend div{border-top:3px solid var(--c);padding-top:6px;font-family:var(--d);font-size:14px;font-weight:600;line-height:1.25}
+.plegend b{display:block;font-size:24px;letter-spacing:-.02em}
 
 /* A5 versus */
-.st-vs{background:#fff}
-.vs2{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:30px;border:3px solid var(--ink);border-radius:14px;overflow:hidden}
-.vs2 > div{padding:26px 28px}
-.vs-yt{background:#D2F6EC}.vs-sp{background:#EDE4FF}
-.vs-mid{background:var(--ink);color:var(--yellow);display:grid;place-content:center;font-family:var(--d);font-weight:800;font-size:22px}
-.vs2 h4{font-family:var(--d);font-weight:800;font-size:22px;margin:0 0 14px;letter-spacing:-.02em}
-.vs-big{display:flex;gap:28px;flex-wrap:wrap}
-.vs-big div b{display:block;font-family:var(--d);font-weight:800;font-size:clamp(44px,5vw,64px);line-height:.9;letter-spacing:-.05em}
-.vs-big div span{font-size:13.5px;font-weight:600}
-.vs-sp .bx-row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 70px}
-.vs-sp .bx-name{white-space:normal;line-height:1.2}
-.vs-sp .bx-val{white-space:nowrap}
-.vs2 p{font-size:15px!important;margin:16px 0 0!important}
+.vs2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs2 > div{padding:20px 0 6px}
+.vs2 > div + div{border-left:1px solid var(--hair);padding-left:32px}
+.vs2 > div:first-child{padding-right:32px}
+.vs2 h4{font-family:var(--m);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pinkt);margin:0 0 14px}
+.vs-big{display:flex;gap:30px;flex-wrap:wrap}
+.vs-big div b{display:block;font-family:var(--d);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(56px,6vw,84px);line-height:.85}
+.vs-big div:first-child b{color:var(--pink)}
+.vs-big div span{font-family:var(--d);font-size:14px;font-weight:600}
+.vs2 p{font-family:var(--s);font-size:17px!important;line-height:1.5!important;margin:16px 0 0!important}
+.mag .bx-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 72px;font-family:var(--d)}
+.mag .bx-name{white-space:normal;line-height:1.2}
+.mag .bx-val{white-space:nowrap}
+.mag .bx-bar{border-radius:0!important}
 
-/* side B bento */
-.st-b{background:#EDE4FF}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:8px}
-.tl{border:3px solid var(--ink);border-radius:14px;padding:22px 22px 20px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
-.tl h3{font-size:clamp(20px,1.9vw,24px)!important;line-height:1.12!important;margin:0 0 10px!important;max-width:none!important;letter-spacing:-.02em!important}
-.tl .n{font-family:var(--d);font-weight:800;font-size:clamp(64px,7vw,104px);line-height:.85;letter-spacing:-.06em;display:block;margin-bottom:10px}
-.tl p{font-size:15px!important;line-height:1.5!important}
-.tl-1{grid-column:span 4;grid-row:span 2;background:var(--pink)}
-.tl-1 .n{font-size:clamp(110px,15vw,210px)}
-.tl-2{grid-column:span 2;background:var(--ink)}.tl-2 h3,.tl-2 p,.tl-2 .n{color:var(--cream)!important}
-.tl-3{grid-column:span 2;background:var(--yellow)}
-.tl-4{grid-column:span 3}
-.tl-5{grid-column:span 3;background:#D2F6EC}
-.tl-6{grid-column:span 6;background:var(--cream);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;align-items:center}
-.rank{list-style:none;margin:16px 0 0!important;padding:0!important;counter-reset:r}
-.rank li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 0;border-top:2px solid var(--ink);font-size:17px;font-weight:700;margin:0!important}
-.rank li b{font-family:var(--d);font-size:22px}
-.tl .bx-name{color:var(--ink)}
-.tl-2 .stk{margin-top:6px}
-.tl-2 .leg{color:var(--cream)}
-.dots20{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:6px}
-.dots20 i{display:block;aspect-ratio:1;border-radius:50%;background:#E6E0EC}
-.dots20 i.on{background:var(--violet)}
+/* side B: numbered survey rows */
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:32px;padding:26px 0;border-bottom:1px solid var(--hair);align-items:start}
+.row strong{font-family:var(--d);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:clamp(72px,7.4vw,104px);line-height:.82;letter-spacing:-.01em}
+.row:first-child strong{color:var(--pink)}
+.mag .row h3{font-family:var(--d)!important;font-weight:700!important;font-size:24px!important;line-height:1.15!important;letter-spacing:-.02em!important;margin:0 0 8px!important}
+.row p{font-family:var(--s);font-size:17px!important;line-height:1.5!important;margin:0!important}
+.row .stk{height:30px;border-radius:0}
+.row .leg{font-family:var(--d);font-size:13px}
+.dots20{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.dots20 i{display:block;aspect-ratio:1;border-radius:50%;background:#ECE8EF}
+.dots20 i.on{background:var(--pink)}
 
-/* side C ledger */
-.st-c{background:var(--ink);padding-bottom:40px}
-.st-c .opener{border-color:var(--cream)}
-.st-c .opener h2,.st-c .opener p,.st-c .opener small{color:var(--cream)!important}
-.st-c .op-side{color:var(--yellow)}
+/* side C: Billboard-style numbered list */
 .ledger{list-style:none;margin:0!important;padding:0!important}
-.bet{display:grid;grid-template-columns:120px minmax(0,6fr) minmax(0,5fr);gap:32px;padding:34px 0;border-bottom:1px solid rgba(255,247,238,.25);margin:0!important;color:var(--cream)}
-.bet-n{font-family:var(--d);font-weight:800;font-size:96px;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px var(--cream)}
-.bet:nth-child(4n+1) .bet-n{-webkit-text-stroke-color:var(--pink)}
-.bet:nth-child(4n+2) .bet-n{-webkit-text-stroke-color:var(--yellow)}
-.bet:nth-child(4n+3) .bet-n{-webkit-text-stroke-color:var(--mint)}
-.bet:nth-child(4n+4) .bet-n{-webkit-text-stroke-color:#B79CFF}
-.bet h3{color:var(--cream)!important;font-weight:800!important;font-size:clamp(24px,2.6vw,34px)!important;line-height:1.05!important;margin:0 0 10px!important;letter-spacing:-.03em!important}
-.bet p{color:#E9E2F2!important;font-size:16px!important;line-height:1.55!important;margin:0 0 6px!important}
-.bet details{margin-top:8px;font-size:15px;color:#E9E2F2}
-.bet summary{cursor:pointer;font-weight:700;color:var(--yellow);min-height:40px;display:flex;align-items:center}
+.bet{margin:0!important;padding:0 0 34px!important}
+.bet-hd{display:grid;grid-template-columns:auto 1px minmax(0,1fr);gap:24px;align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:20px 0;margin-bottom:22px}
+.bet-hd i{background:var(--ink);align-self:stretch}
+.bet-n{font-family:var(--d);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:64px;line-height:.8;min-width:40px}
+.mag .bet h3{margin:0!important;font-size:clamp(24px,2.6vw,34px)!important}
+.bet-b{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}
+.bet-b p{font-family:var(--s);font-size:18px!important;line-height:1.55!important;margin:0 0 10px!important}
+.bet details{font-family:var(--s);font-size:17px;line-height:1.55}
+.bet summary{cursor:pointer;font-family:var(--m);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pinkt);min-height:40px;display:flex;align-items:center}
 .bet ul{margin:4px 0 0 18px!important;padding:0}
-.bet li{margin-bottom:8px;line-height:1.5}
-.bet a{color:var(--yellow)}
-.slip{background:var(--cream);color:var(--ink);border-radius:10px;padding:18px 20px;align-self:start;position:relative}
-.slip::before{content:"";position:absolute;left:12px;right:12px;top:-6px;height:12px;background:radial-gradient(circle at 6px 0,transparent 6px,var(--cream) 6.5px) 0 0/14px 12px repeat-x}
-.slip small{display:block;font-weight:800;font-size:13px;color:var(--pink-text,#C2185B);margin-bottom:6px}
-.slip p{color:var(--ink)!important;font-size:15px!important;margin:0!important;line-height:1.5!important}
+.bet li{margin-bottom:8px}
+.bet details a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink)}
+.slip{border-left:4px solid var(--pink);padding:2px 0 2px 18px;align-self:start}
+.slip small{display:block;font-family:var(--m);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pinkt);margin-bottom:6px}
+.mag .slip p{font-family:var(--d);font-size:16px!important;line-height:1.45!important;margin:0!important;font-weight:600}
 .slip .gauge{margin:14px 0 0}
-.slip .g-labels{color:var(--ink)}
+.slip .g-track{border:0;background:#ECE8EF;height:8px;border-radius:0}
+.slip .g-fill{background:var(--ink);border-radius:0}
+.slip .g-target{background:var(--pink);width:4px}
+.slip .g-dot{background:var(--ink);border-radius:0}
+.slip .g-labels{font-family:var(--d)}
 
-/* closing */
-.st-do{background:var(--yellow)}
-.dos5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:10px}
-.dos5 div{border-top:3px solid var(--ink);padding:16px 0 22px}
-.do-h{font-weight:800!important;font-size:clamp(34px,4.6vw,62px)!important;line-height:.95!important;letter-spacing:-.04em!important;margin:0 0 18px!important;max-width:16ch}
-.dos5 h3{font-family:var(--d);font-weight:800;font-size:22px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
-.dos5 p{font-size:16px!important;line-height:1.55!important;margin:0!important}
-.dos5 a{color:var(--ink)!important;text-decoration:underline;font-weight:700}
-.tail{padding-top:56px;padding-bottom:40px;max-width:820px;margin:0 auto}
-.tail h2{line-height:1.1!important;font-weight:800!important;font-size:28px!important;margin:30px 0 10px!important}
-.tail ul{margin:0 0 14px 20px;font-size:15px;line-height:1.6}
-.tail h3{font-size:17px;margin:18px 0 6px}
-.tail p{font-size:15.5px;line-height:1.6}
-.tail a{color:var(--pink-text,#C2185B);font-weight:700}
+/* liner notes */
+.dos5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:2px solid var(--ink)}
+.dos5 div{border-bottom:1px solid var(--hair);padding:18px 0 20px}
+.mag .dos5 h3{font-family:var(--d)!important;font-weight:700!important;font-size:22px!important;letter-spacing:-.02em!important;margin:0 0 6px!important;line-height:1.15!important}
+.dos5 p{font-family:var(--s);font-size:17px!important;line-height:1.55!important;margin:0!important}
+.dos5 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.tail{padding-top:72px;padding-bottom:48px}
+.mag .tail h2{font-weight:800!important;font-size:28px!important;line-height:1.1!important;margin:34px 0 12px!important;letter-spacing:-.02em!important}
+.tail ul{margin:0 0 14px 20px;font-family:var(--s);font-size:17px;line-height:1.6}
+.tail h3{font-size:18px!important;margin:18px 0 6px!important}
+.tail p{font-family:var(--s);font-size:17px!important;line-height:1.6!important}
 
 @media(max-width:980px){
-  .two,.letter{grid-template-columns:1fr;gap:26px}
-  .cv-lines{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cv-lines li:nth-child(2){border-right:0}
-  .cv-lines li:nth-child(-n+2){border-bottom:2px solid var(--ink)}
-  .cv-lines li:nth-child(3) a{padding-left:0}
-  .toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .toc li:nth-child(3){border-left:0}.toc li:nth-child(3) a{padding-left:0}
-  .waffles{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tl-1,.tl-6{grid-column:span 2;grid-row:auto}
-  .tl-2,.tl-3,.tl-4,.tl-5{grid-column:span 1}
-  .tl-6{grid-template-columns:1fr;gap:10px}
-  .bet{grid-template-columns:72px minmax(0,1fr);gap:18px}
-  .bet-n{font-size:64px}
-  .slip{grid-column:2}
+  .dek,.dark-grid{grid-template-columns:1fr;gap:26px}
+  .waffles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cv-art{grid-template-columns:repeat(6,1fr)}
+  .row{grid-template-columns:140px minmax(0,1fr);gap:20px}
+  .row > :last-child{grid-column:2}
+  .bet-b{grid-template-columns:1fr;gap:18px}
 }
 @media(max-width:640px){
-  .cv-mast{grid-template-columns:1fr;gap:4px;text-align:left}
-  .cv-mast b,.cv-mast span:last-child{text-align:left}
-  .cv-row{grid-template-columns:1fr;gap:20px}
-  .cv-sticker{justify-self:start;width:150px;transform:rotate(-6deg)}
-  .cv-sticker b{font-size:44px}.cv-sticker span{font-size:12.5px;padding:0 18px}
-  .cv-lines a{padding:14px 12px 18px}
-  .opener{grid-template-columns:1fr;gap:6px;padding-top:52px}
-  .op-side{font-size:96px}
-  .st{padding-top:48px;padding-bottom:52px}
-  .waffles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ticket{grid-template-columns:1fr;filter:drop-shadow(5px 5px 0 var(--ink))}
-  .tk-main{border-right:3px solid var(--ink);border-bottom:3px dashed var(--ink);border-radius:18px 18px 0 0}
-  .tk-stub{border-left:3px solid var(--ink);border-top:0;border-radius:0 0 18px 18px}
-  .bands{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cv{min-height:620px}
+  .by{padding-right:64px}
+  .cv-art{grid-template-columns:repeat(4,1fr)}
+  .serif,.mag .body p{font-size:18px!important}
+  .brk{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .brk b{font-size:16px}
+  .lolli li{grid-template-columns:84px 1fr 52px;gap:8px;font-size:14px}
+  .pull{grid-template-columns:1fr;gap:6px}
+  .price{grid-template-columns:1fr;gap:14px}
+  .plegend{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pbar span{font-size:0}
   .vs2{grid-template-columns:1fr}
-  .vs-mid{padding:8px!important}
-  .bento{grid-template-columns:1fr}
-  .tl-1,.tl-2,.tl-3,.tl-4,.tl-5,.tl-6{grid-column:auto}
-  .bet{grid-template-columns:1fr;gap:10px}
-  .slip{grid-column:auto}
-  .lolli li{grid-template-columns:80px 1fr 52px;gap:8px}
+  .vs2 > div + div{border-left:0;border-top:1px solid var(--hair);padding-left:0}
+  .vs2 > div:first-child{padding-right:0}
   .months6{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cities li span{font-size:calc(18px + var(--w) * 46px)}
+  .row{grid-template-columns:1fr;gap:10px}
+  .row > :last-child{grid-column:auto}
+  .bet-hd{gap:14px}.bet-n{font-size:48px}
+  .dos5{grid-template-columns:1fr}
+  .cities li span{font-size:calc(16px + var(--w) * 52px)}
 }
+@media(prefers-reduced-motion:reduce){.brk img{transition:none}}
 </style>"""
 
 
@@ -578,6 +541,21 @@ def channels_since(month="2026-08-11"):
             if v.get("category_id") == "10":
                 ids.add(v["channel_id"])
     return len(ids)
+
+
+BREAKOUT_ACTS = ["Krish Rao", "Rare.78", "Dabzee", "Aksomaniac", "Balu Belagundi", "Gaibu Gani"]
+
+
+def breakouts():
+    """Each named act's most-viewed upload on the radar (public view counts)."""
+    best = {}
+    for f in sorted((DATA / "history").glob("*.json")):
+        for v in json.loads(f.read_text()).get("videos", []):
+            ch = (v.get("channel") or "").lower()
+            for n in BREAKOUT_ACTS:
+                if ch.startswith(n.lower()) and (n not in best or v["views"] > best[n]["views"]):
+                    best[n] = v
+    return [(n, best[n]) for n in BREAKOUT_ACTS if n in best]
 
 
 def build():
@@ -707,157 +685,131 @@ def build():
 
     b = ev["bands"]; bt = sum(b)
     asof = pretty(gg["snapshot"])
+    import re as _re
+    art_imgs = [u.replace("ab6761610000e5eb", "ab67616100005174") for u in _re.findall(r'<img src="(https://i\.scdn\.co/image/ab6761610000e5eb[^"]+)"', (REPO / "artists" / "index.html").read_text())][:48]
+    brk = breakouts()
 
-    # ---- cover ----
-    cover_lines = [
-        ("#a1", f"{fa['pct']}%", "of the year's biggest new uploads came from South Indian searches"),
-        ("#a4", f"₹{ev['median']:,}", "the median price of a gig ticket"),
-        ("#b", f"{INTAKE['heard']}%", "of artists say getting heard is the hard part"),
-        ("#a3", f"{s['blr_months']} of {s['n_months']}", "months, Bangalore listed the most gigs"),
-    ]
     cover = f"""  <section class="cv">
-    <div class="wrap">
-      <div class="cv-mast"><span>Indie Music India</span><b>The 2026 Issue</b><span>Data as of {asof}</span></div>
-      <div class="crumb"><a href="/">Home</a> › <a href="/answers/">Answers</a> › What we learned in 2026</div>
-      <h1 class="cv-h cond">What we learned about Indian indie music in <em>2026</em></h1>
-      <div class="cv-row">
-        <div>
-          <p class="cv-dek">What our trackers saw in the second half of the year, what artists told us when they asked for help, and eight bets on 2027 that we will grade next December.</p>
-          <p class="cv-by">By <a href="/about/">Siby John</a>, ex-YouTube India music marketing.</p>
-        </div>
-        <a class="cv-sticker" href="#c"><b>8 bets</b><span>on 2027, graded next December</span></a>
-      </div>
-      <ol class="cv-lines">{"".join(f'<li><a href="{h}"><b>{n}</b><span>{esc(t)}</span></a></li>' for h, n, t in cover_lines)}</ol>
+    <div class="cv-art" aria-hidden="true">{"".join(f'<img src="{esc(u)}" alt="" loading="{"eager" if i < 12 else "lazy"}" decoding="async">' for i, u in enumerate(art_imgs))}</div>
+    <div class="cv-in wrap">
+      <div class="crumb"><a href="/">Home</a> / <a href="/answers/">Answers</a> / What we learned in 2026</div>
+      <span class="cv-tag">The 2026 issue</span>
+      <h1 class="cv-h">What we learned about Indian indie music in <span>2026</span></h1>
     </div>
   </section>"""
 
-    toc = """  <div class="toc wrap" role="navigation" aria-label="In this issue"><ol>
-    <li><a href="#a"><b>Side A</b><span>What the data showed: five stories</span></a></li>
-    <li><a href="#b"><b>Side B</b><span>What artists told us</span></a></li>
-    <li><a href="#c"><b>Side C</b><span>Eight bets on 2027</span></a></li>
-    <li><a href="#do"><b>Liner notes</b><span>What to do with all this</span></a></li>
-  </ol></div>"""
-
-    letter = f"""  <section class="letter wrap">
-    <h2>Why we wrote this down</h2>
-    <div class="letter-body">
-      <p>Every day this year, Indie Music India watched new music go up on YouTube in nine languages, logged Spotify playlists run by independent curators, and pulled gig listings from four ticketing sites. Artists also wrote in, through a form to get featured and a longer one asking for help with their careers.</p>
-      <p>Put together, that is a useful picture of the scene from the ground. Not the charts, not the festivals everyone already talks about, but the uploads, rooms and problems most artists actually live with.</p>
-      <p>So here is what it showed us. Some of it is small samples, and we say so where it matters. Then come eight predictions for 2027, each with a number we can check. Next December we grade them in public.</p>
-      <p class="letter-sig">Siby John</p>
+    dek = f"""  <div class="dek wrap">
+    <div>
+      <p class="lede">What our trackers saw in the second half of the year, what artists told us when they asked for help, and eight bets on 2027 that we will grade next December.</p>
+      <p class="by">By <b><a href="/about/" style="color:inherit;text-decoration:none">Siby John</a></b>, ex-YouTube India music marketing / Data as of {asof}</p>
     </div>
-  </section>"""
+    <div class="toc" role="navigation" aria-label="In this issue"><ol>
+      <li><a href="#a"><i>Side A</i><span>What the data showed</span></a></li>
+      <li><a href="#b"><i>Side B</i><span>What artists told us</span></a></li>
+      <li><a href="#c"><i>Side C</i><span>Eight bets on 2027</span></a></li>
+      <li><a href="#do"><i>Notes</i><span>What to do with all this</span></a></li>
+    </ol></div>
+  </div>"""
 
-    # ---- A1: lollipops ----
+    letter = """  <section class="letter wrap"><div class="col body">
+      <p>Every day this year, Indie Music India watched new music go up on YouTube in nine languages, logged Spotify playlists run by independent curators, and pulled gig listings from four ticketing sites. Artists also wrote in, through a form to get featured and a longer one asking for help with their careers. The faces on the cover are some of them.</p>
+      <p>Put together, that is a picture of the scene from the ground. Not the charts, not the festivals everyone already talks about, but the uploads, rooms and problems most artists actually live with. Some of it rests on small samples, and we say so where it matters. Then come eight predictions for 2027, each with a number we can check. Next December we grade them in public.</p>
+      <p class="sig">Siby John, Mumbai</p>
+  </div></section>"""
+
     vmax = max(v for _, v in views_rows)
     lolli = "".join(f'<li class="{"hi" if l in SOUTH else ""}"><span>{esc(l)}</span><span class="ln" style="--x:{round(100 * v / vmax)}%"></span><b>{v:,}</b></li>' for l, v in views_rows)
-    a1 = f"""  <section class="st st-dark wrap" id="a1"><div class="two">
-    <div>
-      <p class="st-k"><i>A1</i>Who broke through</p>
-      <h3>South Indian searches surfaced the big new uploads</h3>
+    brk_html = "".join(
+        f'<a href="https://www.youtube.com/watch?v={esc(v["id"])}" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/{esc(v["id"])}/hqdefault.jpg" alt="{esc(n)} on YouTube" loading="lazy"></div>'
+        f'<b>{esc(n)}</b><small><em>{esc(v["language"])}</em> / {v["views"]:,} views</small></a>' for n, v in brk)
+    a1 = f"""  <section class="st wrap" id="a1">
+    <div class="col"><p class="kick">Side A / 01 / Who broke through</p><h3>South Indian searches surfaced the big new uploads</h3></div>
+    <div class="col body">
       <p>Channels from our Telugu, Malayalam, Kannada and Tamil searches took {fa['pct']}% of the top spots on our monthly lists of the biggest new uploads. Those are four of the nine languages we search, so an even split would be about 44%.</p>
-      <p>The names included Malayalam artists Aksomaniac and Dabzee, Telugu folk channels like Radha Folks and Jaanu Folks, and Kannada folk singers like Balu Belagundi and Gaibu Gani. English-language rap showed up too: Rare.78 in August and November, Krish Rao in November.</p>
-      <div class="split" role="img" aria-label="South Indian searches: {fa['pct']}% of top spots against 44% expected">
-        <div class="split-row"><span>Expected</span><s style="width:{44}%;background:#6f6480"></s><b>44%</b></div>
-        <div class="split-row"><span>Actual</span><s style="width:{fa['pct']}%;background:var(--pink)"></s><b>{fa['pct']}%</b></div>
-      </div>
+      <p>The names included Malayalam artists Aksomaniac and Dabzee, Kannada folk singers like Balu Belagundi and Gaibu Gani, and Telugu folk channels like Radha Folks and Jaanu Folks. English-language rap broke through too: Rare.78 in August and November, Krish Rao in November.</p>
     </div>
-    <figure style="margin:0">
-      <figcaption class="lolli-cap"><span style="color:#fff;font-weight:700;width:100%">Typical views per upload, by language</span><span><i style="background:var(--pink)"></i>South Indian languages</span><span><i style="background:#9b90a8"></i>Other languages</span></figcaption>
-      <ul class="lolli">{lolli}</ul>
-      <p class="note">Median views per music upload on our radar since mid-August. Some top channels are labels or networks rather than single artists, so read this as a lean, not proof.</p>
-    </figure>
-  </div></section>"""
+    <div class="wide fig"><div class="brk">{brk_html}</div><p class="cap">Each act's most-viewed upload on our radar this year. Tap to watch on YouTube.</p></div>
+    <div class="col">
+      <div class="pull"><strong>{fa['pct']}%</strong><p>of the top new-upload spots went to South Indian searches. An even split would have been 44%.</p></div>
+      <figure class="fig"><p class="ftitle">Typical views per upload, by language</p><p class="flegend"><span><i style="background:var(--pink)"></i>South Indian</span><span><i style="background:#BDB6C4"></i>Other</span></p><ul class="lolli">{lolli}</ul>
+      <p class="cap">Median views per music upload on our radar since mid-August. Some top channels are labels or networks, so read this as a lean, not proof.</p></figure>
+    </div>
+  </section>"""
 
-    # ---- A2: waffles ----
     def waffle(l, v):
         cells = "".join(f'<i class="{"on" if i < v else ""}"></i>' for i in range(100))
-        return f'<figure class="waf{" hindi" if l == "Hindi" else ""}"><div class="waf-g" role="img" aria-label="{esc(l)}: {v}% folk or acoustic">{cells}</div><figcaption><span>{esc(l)}</span><b>{v}%</b></figcaption></figure>'
-    a2 = f"""  <section class="st st-folk wrap" id="a2">
-    <p class="st-k"><i>A2</i>The sound of the regions</p>
-    <div class="two">
-      <h3>Outside Hindi, folk is everywhere</h3>
-      <div>
-        <p>Of the uploads our radar picked, {L['Hindi']['folk']}% of Hindi ones were folk or acoustic. In every regional language it was {folk_lo} to {folk_hi}%. Some of that folk lands under hip hop in our tagging, which tells you how close the two have become.</p>
-        <p class="note">The radar caps each genre's share of picks per language, so compare languages, not absolute shares. Each square is 1%.</p>
-      </div>
-    </div>
-    <div class="waffles">{"".join(waffle(l, v) for l, v in folk_rows)}</div>
-    <details class="more"><summary>See the genre mix across all languages</summary>{bars(genre_rows, lambda v: f"{v:.0f}%", "of uploads")}<p class="bx-note">"Untagged indie" is what the tagger uses when nothing else matches.</p></details>
+        return f'<figure class="waf{" hindi" if l == "Hindi" else ""}"><div class="waf-g" role="img" aria-label="{esc(l)}: {v}% folk or acoustic">{cells}</div><figcaption><b>{v}%</b>{esc(l)}</figcaption></figure>'
+    a2 = f"""  <section class="st wrap" id="a2">
+    <div class="col"><p class="kick">Side A / 02 / The sound of the regions</p><h3>Outside Hindi, folk is everywhere</h3></div>
+    <div class="col body"><p>Of the uploads our radar picked, {L['Hindi']['folk']}% of Hindi ones were folk or acoustic. In every regional language it was {folk_lo} to {folk_hi}%. Some of that folk lands under hip hop in our tagging, which tells you how close the two have become.</p></div>
+    <div class="wide fig"><div class="waffles">{"".join(waffle(l, v) for l, v in folk_rows)}</div>
+    <p class="cap">Share of the radar's picks tagged folk or acoustic; each square is 1%. The radar caps each genre's share per language, so compare languages, not absolute shares.</p></div>
+    <div class="col"><details class="more"><summary>See the genre mix across all languages</summary>{bars(genre_rows, lambda v: f"{v:.0f}%", "of uploads")}<p class="bx-note">"Untagged indie" is what the tagger uses when nothing else matches.</p></details></div>
   </section>"""
 
-    # ---- A3: cities as type ----
     cmax = max(v for _, v in city_rows)
     cities = "".join(f'<li><span style="--w:{v / cmax:.2f}">{esc(c)}</span><b>{v}%</b></li>' for c, v in city_rows)
-    a3 = f"""  <section class="st st-gigs wrap" id="a3"><div class="two">
+    a3 = f"""  <section class="dark wrap" id="a3"><div class="dark-grid">
     <div>
-      <p class="st-k"><i>A3</i>Where the gigs are</p>
-      <h3>Bangalore listed the most gigs, again and again</h3>
-      <p>Bangalore topped our gig listings in {s['blr_months']} of the {s['n_months']} full months we tracked and holds {blr_share}% of the upcoming shows in our latest snapshot. The lead depends on the ticketing site, so read the order, not the exact shares.</p>
+      <p class="kick">Side A / 03 / Where the gigs are</p>
+      <h3 style="font-weight:700;font-size:clamp(32px,3.6vw,48px);line-height:1.02;letter-spacing:-.03em;margin:0 0 22px">Bangalore listed the most gigs, again and again</h3>
+      <div class="body"><p>Bangalore topped our gig listings in {s['blr_months']} of the {s['n_months']} full months we tracked, and holds {blr_share}% of the upcoming shows in our latest snapshot. The lead depends on the ticketing site, so read the order, not the exact shares. Browse <a href="/venues/">concerts by city</a>.</p></div>
       <div class="months6" role="img" aria-label="City with the most listings each month">{"".join(f'<div class="{"on" if c == "Bangalore" else ""}"><b>{m}</b>{esc(c)}</div>' for m, c in leader_months)}</div>
-      <p class="note">Top city per month, June to November. Browse <a href="/venues/">concerts by city</a>.</p>
     </div>
-    <figure style="margin:0" aria-label="Share of upcoming shows by city">
-      <ul class="cities">{cities}</ul>
-      <p class="note">Share of upcoming shows, ticketing listings on {asof}, suburbs counted in their city. Type size follows the share.</p>
-    </figure>
+    <figure style="margin:0"><ul class="cities" aria-label="Share of upcoming shows by city">{cities}</ul>
+      <p class="cap">Share of upcoming shows in ticketing listings on {asof}, suburbs counted in their city. Type size follows the share.</p></figure>
   </div></section>"""
 
-    # ---- A4: ticket ----
-    bands = [("₹499 or less", share(b[0], bt), "#FFB3CF"), ("₹500 to ₹999", share(b[1], bt), "#FF4D8D"),
-             ("₹1,000 to ₹1,999", share(b[2], bt), "#C2185B"), ("₹2,000+", share(b[3], bt), "#6E0F37")]
-    bmax = max(v for _, v, _ in bands)
-    a4 = f"""  <section class="st st-ticket wrap" id="a4">
-    <p class="st-k"><i>A4</i>The price of a night out</p>
-    <h3>Most gigs cost less than ₹1,000</h3>
-    <p>Festivals are the premium layer. The scene runs on small rooms at small prices: {ev['u499']}% of listings start at ₹499 or less.</p>
-    <div class="ticket" role="img" aria-label="Median ticket ₹{ev['median']:,}; {ev['u999']}% of gigs under ₹1,000">
-      <div class="tk-main"><small>Admit one: the median gig in India, 2026</small><strong>₹{ev['median']:,}</strong><p>Cheapest ticket in each listing, across Skillbox, District and BookMyShow.</p></div>
-      <div class="tk-stub"><b>{ev['u999']}%</b>under ₹1,000</div>
+    bands = [("₹499 or less", share(b[0], bt), "#FF9EC0"), ("₹500 to ₹999", share(b[1], bt), "#FF4D8D"),
+             ("₹1,000 to ₹1,999", share(b[2], bt), "#B0124E"), ("₹2,000+", share(b[3], bt), "#16111C")]
+    a4 = f"""  <section class="st wrap" id="a4">
+    <div class="col"><p class="kick">Side A / 04 / The price of a night out</p><h3>Most gigs cost less than ₹1,000</h3></div>
+    <div class="col body"><p>Festivals are the premium layer. The scene runs on small rooms at small prices: {ev['u999']}% of priced listings cost under ₹1,000, and {ev['u499']}% start at ₹499 or less.</p></div>
+    <div class="col fig">
+      <div class="price"><strong><small>Median ticket, 2026</small>₹{ev['median']:,}</strong>
+        <div><div class="pbar" role="img" aria-label="Ticket price bands">{"".join(f'<span style="width:{v}%;background:{c}" title="{esc(l)}: {v}%"></span>' for l, v, c in bands)}</div>
+        <div class="plegend">{"".join(f'<div style="--c:{c}"><b>{v}%</b>{esc(l)}</div>' for l, v, c in bands)}</div></div>
+      </div>
+      <p class="cap">Cheapest ticket in each listing, from Skillbox, District and BookMyShow. thumpN does not list prices.</p>
     </div>
-    <div class="bands">{"".join(f'<div class="band4" style="--h:{round(55 * v / bmax)}%;--c:{c}"><s></s><b>{v}%</b><span>{esc(l)}</span></div>' for l, v, c in bands)}</div>
-    <p class="note">Share of priced listings in each band. thumpN does not list prices.</p>
   </section>"""
 
-    # ---- A5: versus ----
-    a5 = f"""  <section class="st st-vs wrap" id="a5">
-    <p class="st-k"><i>A5</i>The blind spot</p>
-    <h3>YouTube loves South Indian indie. Spotify curators barely know it</h3>
-    <div class="vs2">
-      <div class="vs-yt"><h4>On YouTube</h4>
-        <div class="vs-big"><div><b>{r['south_median']:,}</b><span>typical views, South Indian uploads</span></div><div><b>{r['hp_median']:,}</b><span>typical views, Hindi and Punjabi</span></div></div>
+    a5 = f"""  <section class="st wrap" id="a5">
+    <div class="col"><p class="kick">Side A / 05 / The blind spot</p><h3>YouTube loves South Indian indie. Spotify curators barely know it</h3></div>
+    <div class="col fig"><div class="vs2">
+      <div><h4>On YouTube</h4><div class="vs-big"><div><b>{r['south_median']:,}</b><span>typical views, South Indian uploads</span></div><div><b>{r['hp_median']:,}</b><span>Hindi and Punjabi</span></div></div>
         <p>Telugu alone had {ch_more}% more different channels on our radar than Hindi.</p></div>
-      <div class="vs-mid" aria-hidden="true">vs</div>
-      <div class="vs-sp"><h4>On Spotify</h4>
-        {hbars(pl_rows, fmt=lambda v: "under 5%" if v < 5 else f"{v:.0f}%", hi={"Telugu, Kannada, Malayalam"}, base_color=VIOLET, top=100)}
-        <p>Share of the Indian indie playlists with 1,000+ followers we found, by language. Kannada has none.</p></div>
-    </div>
-    <p class="note">A playlist can carry more than one language tag, so shares do not add to 100%. See the <a href="/playlists/">full playlist list</a>.</p>
+      <div><h4>On Spotify</h4>{hbars(pl_rows, fmt=lambda v: "under 5%" if v <= 5 else f"{v:.0f}%", hi={"Telugu, Kannada, Malayalam"}, hi_color=PINK, base_color=INK, top=100)}
+        <p>Share of Indian indie playlists with 1,000+ followers we found, by language. Kannada has none. See the <a href="/playlists/" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink)">full playlist list</a>.</p></div>
+    </div><p class="cap">A playlist can carry more than one language tag, so shares do not add to 100%.</p></div>
   </section>"""
 
-    # ---- Side B: bento ----
-    rank = "".join(f'<li><span>{esc(n)}</span><b>{v}%</b></li>' for n, v in challenge_rows[1:])
-    dots20 = "".join(f'<i class="{"on" if i < SUB["indiepop"] else ""}"></i>' for i in range(100))
-    side_b = f"""  <section class="st st-b wrap" id="b">
-    <div class="opener" style="padding-top:0;margin-bottom:28px"><span class="op-side" aria-hidden="true">B</span><div><small>Side B</small><h2>What artists told us</h2><p>From our music submission form and our programme intake form. The samples are small, so read these as themes, not statistics.</p></div></div>
-    <div class="bento">
-      <div class="tl tl-1" id="b1"><span class="n">{INTAKE['heard']}%</span><h3>say getting heard is their biggest problem</h3><p>Next on the list, from artists who asked us for help:</p><ol class="rank">{rank}</ol></div>
-      <div class="tl tl-2" id="b2"><span class="n">{INTAKE['earn_zero']}%</span><h3>earn nothing from music yet</h3><p>Every one of them wants a full-time career. Another {INTAKE['earn_u10k']}% earn under ₹10,000 a month; {INTAKE['earn_other']}% earn more or prefer not to say.</p></div>
-      <div class="tl tl-3"><span class="n">{INTAKE['small_audience']}%</span><h3>are starting out or under 1,000 monthly listeners</h3></div>
-      <div class="tl tl-4" id="b3"><h3>{INTAKE['paid_pr']}% have paid for PR or playlist pitching, mostly with small audiences</h3>{hbars(paid_rows, fmt=pc, hi={"PR or playlist pitching", "Paid ads"}, base_color=VIOLET, top=100)}<p class="note">Pink: promotion spend. {INTAKE['budget_u15k']}% can put under ₹15,000 a month into their music.</p></div>
-      <div class="tl tl-5" id="b4"><h3>{SUB['indiepop']}% call themselves indie pop</h3><div class="dots20" role="img" aria-label="{SUB['indiepop']}% of submissions">{dots20}</div><p class="note" style="margin-top:8px!important">Each dot is 1% of submissions.</p><p>{SUB['blend']}% of bios describe a blend or fusion. When many artists sound the same on paper, a clear one-line position stands out.</p></div>
-      <div class="tl tl-6" id="b5"><div><span class="n" style="font-size:clamp(56px,6vw,88px)">{SUB['hindi']}%</span><h3>of submissions are in Hindi</h3></div><div>{stack([("Hindi", SUB["hindi"], "#FF4D8D"), ("English", SUB["english"], "#7C3AED"), ("Punjabi", SUB["punjabi"], "#FF9130"), ("Telugu, Tamil, Malayalam", SUB["south"], "#1FCF9E", "under 5%"), ("Other", SUB["other"], "#C9C1D2", "under 10%")])}<p style="margin-top:12px!important">None came in Kannada, even though Kannada uploads did well on our radar. {INTAKE['google']}% of intake artists found us through Google, so we reach people searching in English and Hindi, and need to do better for everyone else.</p></div></div>
-    </div>
+    srows = [
+        ("b1", f"{INTAKE['heard']}%", "say getting heard is their biggest problem", "From artists who asked us for help. Next came live shows, branding and money (" + f"{INTAKE['live']}% each), then releasing consistently ({INTAKE['consistent']}%).",
+         hbars(challenge_rows[1:], fmt=pc, base_color=INK, top=100)),
+        ("b2", f"{INTAKE['earn_zero']}%", "earn nothing from music yet", f"Every one of them wants a full-time career. {INTAKE['small_audience']}% are just starting out or under 1,000 monthly listeners.",
+         stack([("Nothing yet", INTAKE["earn_zero"], "#16111C"), ("Under ₹10,000", INTAKE["earn_u10k"], "#FF4D8D"), ("More, or prefer not to say", INTAKE["earn_other"], "#C9C1D2")])),
+        ("b3", f"{INTAKE['paid_pr']}%", "have paid for PR or playlist pitching", f"Mostly with small audiences. {INTAKE['budget_u15k']}% can put under ₹15,000 a month into their music, so pitching and ads are the spends to time carefully.",
+         hbars(paid_rows, fmt=pc, hi={"PR or playlist pitching", "Paid ads"}, hi_color=PINK, base_color=INK, top=100)),
+        ("b4", f"{SUB['indiepop']}%", "call themselves indie pop", f"{SUB['blend']}% of bios describe a blend or fusion. When many artists sound the same on paper, a clear one-line position is what stands out.",
+         f'<div class="dots20" role="img" aria-label="{SUB["indiepop"]}% of submissions">' + "".join(f'<i class="{"on" if i < SUB["indiepop"] else ""}"></i>' for i in range(100)) + '</div><p class="cap">Each dot is 1% of submissions.</p>'),
+        ("b5", f"{SUB['hindi']}%", "of submissions are in Hindi", f"None came in Kannada, even though Kannada uploads did well on our radar. {INTAKE['google']}% of intake artists found us through Google, so we reach people searching in English and Hindi.",
+         stack([("Hindi", SUB["hindi"], "#FF4D8D"), ("English", SUB["english"], "#16111C"), ("Punjabi", SUB["punjabi"], "#6E6676"), ("Telugu, Tamil, Malayalam", SUB["south"], "#B0124E", "under 5%"), ("Other", SUB["other"], "#C9C1D2", "under 10%")])),
+    ]
+    side_b = f"""  <section class="wrap" id="b">
+    <div class="sh"><h2>Side B</h2><span>What artists told us</span></div>
+    <div class="col" style="max-width:none"><p class="cap" style="margin:10px 0 26px!important;max-width:680px">From our music submission form and our programme intake form. The samples are small, so read these as themes, not statistics.</p></div>
+    <div class="rows">{"".join(f'<div class="row" id="{i}"><strong>{n}</strong><div><h3>{esc(h)}</h3><p>{esc(t)}</p></div><div>{viz_}</div></div>' for i, n, h, t, viz_ in srows)}</div>
   </section>"""
 
-    # ---- Side C: ledger ----
     def bet(i, h, lead, evid, chk, gz):
         g = gauge(*gz) if gz else ""
-        return (f'<li class="bet" id="c{i}"><span class="bet-n" aria-hidden="true">{i}</span>'
-                f'<div><h3>{esc(h)}</h3><p>{esc(lead)}</p><details><summary>The evidence</summary><ul>{"".join(f"<li>{x}</li>" for x in evid)}</ul></details></div>'
-                f'<div class="slip"><small>How we will grade it, December 2027</small><p>{esc(chk)}</p>{g}</div></li>')
-    side_c = f"""  <section class="st st-c wrap" id="c">
-    <div class="opener" style="padding-top:0;margin-bottom:8px"><span class="op-side" aria-hidden="true">C</span><div><small>Side C</small><h2>Eight bets on 2027</h2><p>Each one has a number we can check. Where there is a gauge, purple is today and the pink line is where we expect to be.</p></div></div>
+        return (f'<li class="bet" id="c{i}"><div class="bet-hd"><span class="bet-n">{i}</span><i></i><h3>{esc(h)}</h3></div>'
+                f'<div class="bet-b"><div><p>{esc(lead)}</p><details><summary>The evidence</summary><ul>{"".join(f"<li>{x}</li>" for x in evid)}</ul></details></div>'
+                f'<div class="slip"><small>How we will grade it, December 2027</small><p>{esc(chk)}</p>{g}</div></div></li>')
+    side_c = f"""  <section class="wrap" id="c">
+    <div class="sh"><h2>Side C</h2><span>Eight bets on 2027</span></div>
+    <p class="cap" style="margin:10px 0 30px!important;max-width:680px">Each has a number we can check in December 2027. On the gauges, dark is today and the pink line is where we expect to be.</p>
     <ol class="ledger">{"".join(bet(i, *p) for i, p in enumerate(preds, 1))}</ol>
   </section>"""
 
@@ -867,18 +819,18 @@ def build():
         ("Plan each release", 'With the typical upload getting fewer views, one well-planned release beats four rushed ones. Start with the <a href="/guides/12-week-release-plan-india/">12-week release plan</a>.'),
         ("Play Bangalore, and look at Delhi", 'Bangalore has the most listed gigs; Delhi has the most people searching for them. Browse <a href="/live/">upcoming concerts across India</a>.'),
         ("Price your own shows for the room", "Most shows cost under ₹1,000. A full small room beats an empty big one."),
+        ("Get featured", 'Released music of your own? <a href="/submit/">Send it in</a>. Every featured artist is on <a href="/artists/">our artists page</a>.'),
     ]
-    closing = f"""  <section class="st st-do wrap" id="do">
-    <p class="st-k"><i>Liner notes</i></p>
-    <h2 class="do-h">What this means if you make music</h2>
-    <div class="dos5">{"".join(f"<div><h3>{esc(h)}</h3><p>{t}</p></div>" for h, t in dos)}</div>
+    closing = f"""  <section class="wrap" id="do">
+    <div class="sh"><h2>Liner notes</h2><span>What this means if you make music</span></div>
+    <div class="dos5" style="margin-top:26px">{"".join(f"<div><h3>{esc(h)}</h3><p>{t}</p></div>" for h, t in dos)}</div>
   </section>"""
 
-    side_a_open = """  <div class="opener wrap" id="a"><span class="op-side" aria-hidden="true">A</span><div><small>Side A</small><h2>What the data showed</h2><p>Five stories from our trackers: a daily YouTube radar in nine languages, a Spotify playlist tracker, and gig listings from four ticketing sites.</p></div></div>"""
+    side_a_open = """  <div class="wrap" id="a"><div class="sh"><h2>Side A</h2><span>What the data showed</span></div></div>"""
 
     body = f"""<div class="mag">
 {cover}
-{toc}
+{dek}
 {letter}
 {side_a_open}
 {a1}
@@ -889,7 +841,7 @@ def build():
 {side_b}
 {side_c}
 {closing}
-  <div class="tail wrap">
+  <div class="tail wrap"><div class="col">
 <h2 id="method">How we got these numbers</h2>
 <ul>
 <li><b>Artists and genres:</b> a daily YouTube radar of new indie music uploads in nine languages (Hindi, English, Punjabi, Tamil, Telugu, Kannada, Malayalam, Marathi, Bengali), summarised monthly from {s['first']} 2026; music-only filtering and the language charts start in mid-August. The radar picks a fixed number of uploads per language a day with a cap per genre. The monthly lists rank the uploads with the most new views, so they favour the biggest new releases; we count each channel once.</li>
@@ -897,6 +849,7 @@ def build():
 <li><b>Search demand:</b> monthly Google searches in India from Semrush, checked on {SEARCH_DATE}. "At a 12-month high" means the latest month was the busiest of the past year.</li>
 <li><b>Gigs:</b> upcoming shows from four Indian ticketing sites (Skillbox, District, BookMyShow and thumpN); prices use the cheapest ticket in each listing (thumpN does not list prices). Coverage of smaller towns improved during the year.</li>
 <li><b>Artist forms:</b> shares from our "Submit your music" form and our programme intake form, {SUB['first']} to December 2026. Only percentages are shown; nothing identifies anyone.</li>
+<li><b>Images:</b> the cover shows artwork from artists featured on Indie Music India; the breakout thumbnails link to each video on YouTube.</li>
 <li><b>Industry events:</b> verified individually and linked where we wrote them up, like the <a href="/live/dgtl-india-2026/">DGTL India 2026 recap</a>.</li>
 </ul>
 <p>We will publish a scorecard in December 2027 grading each prediction against its number, right or wrong.</p>
@@ -904,7 +857,7 @@ def build():
 {faq_html(faqs)}
   <div class="g-softcta">Want your own 2027 plan built on this kind of data? That is what <a href="/programme/">the programme</a> does: founder-led, one month to start, and it never takes a cut of your music.</div>
   <div class="g-updated">Data as of {asof}. Part of <a href="/answers/" style="color:var(--pink-text)">Answers</a> by Indie Music India.</div>
-  </div>
+  </div></div>
 </div>
 """
     ld = ld.replace('"dateModified": "2026-12-11"', f'"dateModified": "{gg["snapshot"]}"')
