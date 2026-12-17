@@ -495,6 +495,39 @@ html{scroll-padding-top:80px}
   .dos5{grid-template-columns:1fr}
   .cities li span{font-size:calc(16px + var(--w) * 52px)}
 }
+/* v4: one left edge for everything */
+.bet summary::after{content:"+";margin-left:8px;font-size:14px}
+.bet details[open] summary::after{content:"-"}
+.mag .bx-row{grid-template-columns:minmax(120px,200px) minmax(0,1fr) 72px!important}
+.mag .tail ul{padding-left:1.1em!important;margin-left:0!important}
+.mag .tail h2{border-top:5px solid var(--pink);padding-top:12px}
+.vbars{max-width:640px}
+.mag ul.lolli,.mag ul.cities,.mag ol.ledger,.mag ol.shortlist{margin-left:0!important;padding-left:0!important}
+.col{max-width:700px;margin-left:0!important;margin-right:0!important}
+.dek{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start;padding-top:40px;padding-bottom:40px;border-bottom:1px solid var(--hair)}
+.shortlist{list-style:none;margin:0!important;padding:0!important;border-top:2px solid var(--ink)}
+.shortlist li{margin:0!important;border-bottom:1px solid var(--hair)}
+.shortlist a{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 0;text-decoration:none;color:var(--ink);font-family:var(--d);font-weight:600;font-size:15.5px;line-height:1.3}
+.shortlist b{font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:22px;line-height:1;color:var(--pinkt)}
+.shortlist a:hover span{text-decoration:underline;text-decoration-color:var(--pink)}
+.ledger{margin-top:28px!important}
+.bet{padding-bottom:56px!important}
+.bet-viz{margin-top:30px;padding-top:22px;border-top:1px dashed var(--hair)}
+.two-viz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:30px}
+.two-viz figure{margin:0}
+.darkp{background:var(--ink);padding:28px 30px 24px}
+.darkp .kick{color:var(--pink)!important}
+.mag .darkp p.cap{color:#cfc8d8!important}
+.vbars{display:flex;gap:18px;align-items:flex-end;height:180px;max-width:460px;border-bottom:2px solid var(--ink);margin-top:12px}
+.vbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;text-align:center;font-family:var(--d)}
+.vbars span{display:block;background:var(--ink);min-height:4px}
+.vbars div:last-child span{background:var(--pink)}
+.vbars b{order:-1;font-size:16px;margin-bottom:6px}
+.vbars small{position:relative;top:26px;font-family:var(--m);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--grey)}
+.vbars + .cap{margin-top:34px!important}
+.sh{margin-top:64px}
+@media(max-width:980px){.dek,.two-viz{grid-template-columns:1fr;gap:28px}}
+@media(max-width:640px){.darkp{padding:20px 16px}.bet{padding-bottom:40px!important}}
 @media(prefers-reduced-motion:reduce){.brk img{transition:none}}
 </style>"""
 
@@ -543,7 +576,7 @@ def channels_since(month="2026-08-11"):
     return len(ids)
 
 
-BREAKOUT_ACTS = ["Krish Rao", "Rare.78", "Dabzee", "Aksomaniac", "Balu Belagundi", "Gaibu Gani"]
+BREAKOUT_ACTS = ["Dabzee", "Aksomaniac", "Balu Belagundi", "Gaibu Gani", "Krish Rao", "Rare.78"]
 
 
 def breakouts():
@@ -586,9 +619,9 @@ def build():
     blr_share = share(gg["rows"][0][1], gg["total"])
     period = f"{s['first']} to December 2026"
 
-    title = "Indian Indie Music 2026: What We Learned, and What Is Next"
-    desc = ("What we learned in 2026 from tracking Indian indie music and hearing from artists, "
-            "and 8 predictions for 2027 we will grade next December.")
+    title = "Indian Indie Music in 2027: 8 Predictions From What 2026 Showed"
+    desc = ("Eight predictions for Indian indie music in 2027, each backed by what we saw in 2026 "
+            "on YouTube, Spotify and gig listings, and graded next December.")
     faqs = [
         ("What do independent artists in India struggle with most?",
          f"In our intake form, {INTAKE['heard']}% of artists named getting heard, followed by live shows, branding and identity, and money and royalties. "
@@ -605,22 +638,22 @@ def build():
          "From Indie Music India's own trackers (a daily YouTube radar in nine languages, a Spotify playlist tracker, gig listings from four Indian ticketing sites), "
          "Semrush search data, and our artist submission and programme intake forms. The method notes above the questions explain each one."),
     ]
-    ld = ld_block(title, desc, PATH, [("Home", "/"), ("Answers", "/answers/"), ("What we learned in 2026", PATH)], faqs)
+    ld = ld_block(title, desc, PATH, [("Home", "/"), ("Answers", "/answers/"), ("Indian indie music 2026 to 2027", PATH)], faqs)
     genre_rows = [("Untagged indie" if n == "Indie" else n, v) for n, v in s["genre"]]
 
     preds = [
         ("South Indian indie gets the Spotify curators it is missing",
-         "On YouTube, our South Indian language searches surface a lot of what does well. On Spotify, there are almost no big curators for them.",
+         "English-language acts lead on raw views, but among regional languages Telugu and Kannada uploads do best on YouTube. On Spotify, those languages have almost no big curators.",
          [f"Channels from our Telugu, Malayalam, Kannada and Tamil searches took {fa['pct']}% of the top spots on our monthly biggest-new-uploads lists. "
           "Those are 4 of the 9 languages we search, so you would expect about 44%. Some are labels or networks rather than single artists, so treat this as a lean, not proof.",
           f"A typical South Indian upload on our radar got {r['south_median']:,} views, against {r['hp_median']:,} for Hindi and Punjabi.",
           f"Telugu had {ch_more}% more different channels on our radar than Hindi.",
           f"“Telugu folk songs” alone is searched {q('telugu folk songs')} times a month in India.",
-          "Yet Kannada has no indie playlist with 1,000+ followers in our tracker, and Telugu and Malayalam have only a handful."],
-         f"Running the same Spotify searches as today, Telugu, Kannada and Malayalam playlists make up at least 8% of the indie playlists with 1,000+ followers we find (today: under 5%), and Kannada has at least one.",
+          "Yet Telugu, Kannada and Malayalam together make up under 5% of the curated indie playlists with 1,000+ followers we found."],
+         f"Running the same Spotify searches as today, Telugu, Kannada and Malayalam playlists make up at least 8% of the indie playlists with 1,000+ followers we find (today: under 5%).",
          (5 if tkm_share < 5 else tkm_share, 8, 0, 12, lambda v: "under 5%" if v <= 5 else f"{v:g}%")),
         ("Kannada rap keeps rising while Hindi rap cools",
-         "Folk is the bigger regional audience. Kannada rap is the one search we track still climbing to new highs.",
+         "Searches for Kannada rap songs are at a 12-month high, while Hindi rap has slipped to about 60% of its peak. Folk is still the bigger regional audience, and the two are blurring.",
          [f"Of the uploads our radar picks, folk and acoustic is {folk_lo} to {folk_hi}% in every regional language, against {L['Hindi']['folk']}% in Hindi. The radar caps each genre's share of picks, so read that as a relative signal.",
           f"South Indian folk songs are searched about {south_folk:,} times a month in India; South Indian rap about {south_rap:,}.",
           f"Searches for Kannada rap songs ({q('kannada rap songs')} a month on average) are at a 12-month high. Hindi rap ({q('hindi rap songs')} a month) has slipped to about 60% of its peak; Tamil and Malayalam rap sit in between.",
@@ -629,7 +662,7 @@ def build():
          None),
         ("Each release gets a smaller slice of attention",
          "In our sample, the typical new upload is getting fewer views.",
-         [f"The typical new music upload on our radar earned {mf['velocity']:,} views a day in {mname(mk[0])} and {ml['velocity']:,} in {mname(mk[-1])}, a {round(100 * (1 - ml['velocity'] / mf['velocity']))}% drop.",
+         [f"The typical new music upload on our radar earned {mf['velocity']:,} views a day in {mname(mk[0])} and {ml['velocity']:,} in {mname(mk[-1])}, a {round(100 * (1 - ml['velocity'] / mf['velocity']))}% fall.",
           f"The monthly median for uploads on the radar fell {round(100 * (1 - s['views_last'] / aug_med))}% between August and {s['last']}, from {aug_med:,} to {s['views_last']:,} views.",
           "We read that as more music competing for the same listening time. It is why we tell artists to plan each release rather than drop more of them."],
          "The radar's monthly median for November 2027 is under 3,000 views.",
@@ -637,7 +670,7 @@ def build():
         ("Bangalore keeps listing the most gigs, Delhi keeps searching for them",
          "Bangalore leads on listings. Delhi leads on searches.",
          [f"Bangalore listed the most gigs in {s['blr_months']} of the {s['n_months']} full months we tracked, and has {blr_share}% of the shows in our latest snapshot.",
-          f"The lead depends on the ticketing site: {sk_blr}% of Skillbox's listings are in Bangalore, District has Mumbai and Bangalore level, and BookMyShow's listings lean to {bms['top'][0][0]} and {bms['top'][1][0]}.",
+          f"The lead depends on the ticketing site: {sk_blr}% of Skillbox's listings are in Bangalore, District lists Mumbai and Bangalore about equally, and BookMyShow's listings lean to {bms['top'][0][0]} and {bms['top'][1][0]}.",
           f"“Concerts in Delhi” is searched {q('concerts in delhi')} times a month, against {q('concerts in bangalore')} for Bangalore. Delhi NCR is a far bigger market, so the gap is no surprise, but it means more people are looking than Delhi's listings serve."],
          "Bangalore has the most gigs in our combined listings in at least 10 of 12 months of 2027.",
          None),
@@ -659,7 +692,7 @@ def build():
          ["DGTL India moved its planned Mumbai date to Goa amid licensing uncertainty in Maharashtra.",
           "The rules are in flux: PPL re-registered as a copyright society in June 2026.",
           f"Searches for “PPL license” ({q('ppl license')} a month) and “IPRS license” ({q('iprs license')}) both hit their 12-month high in the latest month."],
-         "At least one more festival on our /live/ tracker publicly changes city, venue or dates in 2027 and cites licensing or permissions.",
+         "At least one more festival on our festival tracker publicly changes city, venue or dates in 2027 and cites licensing or permissions.",
          None),
         ("Distribution gets less free and more rupee",
          "Two of the big distributors already point this way.",
@@ -692,154 +725,120 @@ def build():
     cover = f"""  <section class="cv">
     <div class="cv-art" aria-hidden="true">{"".join(f'<img src="{esc(u)}" alt="" loading="{"eager" if i < 12 else "lazy"}" decoding="async">' for i, u in enumerate(art_imgs))}</div>
     <div class="cv-in wrap">
-      <div class="crumb"><a href="/">Home</a> / <a href="/answers/">Answers</a> / What we learned in 2026</div>
-      <span class="cv-tag">The 2026 issue</span>
-      <h1 class="cv-h">What we learned about Indian indie music in <span>2026</span></h1>
+      <div class="crumb"><a href="/">Home</a> / <a href="/answers/">Answers</a> / Indian indie music 2026 to 2027</div>
+      <span class="cv-tag">The 2026 issue / looking ahead</span>
+      <h1 class="cv-h">What's next for Indian indie music: eight bets on <span>2027</span></h1>
     </div>
   </section>"""
 
-    dek = f"""  <div class="dek wrap">
-    <div>
-      <p class="lede">What our trackers saw in the second half of the year, what artists told us when they asked for help, and eight bets on 2027 that we will grade next December.</p>
+    short = "".join(f'<li><a href="#c{i}"><b>{i}</b><span>{esc(p[0])}</span></a></li>' for i, p in enumerate(preds, 1))
+    dek = f"""  <section class="wrap dek">
+    <div class="col">
+      <p class="lede">A year of tracking new uploads, playlists and gigs, plus what artists told us when they asked for help, points to where the scene goes next. Here are eight bets on 2027, each with the 2026 evidence behind it and a number we will check next December.</p>
       <p class="by">By <b><a href="/about/" style="color:inherit;text-decoration:none">Siby John</a></b>, ex-YouTube India music marketing / Data as of {asof}</p>
     </div>
-    <div class="toc" role="navigation" aria-label="In this issue"><ol>
-      <li><a href="#a"><i>Side A</i><span>What the data showed</span></a></li>
-      <li><a href="#b"><i>Side B</i><span>What artists told us</span></a></li>
-      <li><a href="#c"><i>Side C</i><span>Eight bets on 2027</span></a></li>
-      <li><a href="#do"><i>Notes</i><span>What to do with all this</span></a></li>
-    </ol></div>
-  </div>"""
+    <div class="shortv"><p class="kick">The short version</p><ol class="shortlist">{short}</ol></div>
+  </section>"""
 
-    letter = """  <section class="letter wrap"><div class="col body">
-      <p>Every day this year, Indie Music India watched new music go up on YouTube in nine languages, logged Spotify playlists run by independent curators, and pulled gig listings from four ticketing sites. Artists also wrote in, through a form to get featured and a longer one asking for help with their careers. The faces on the cover are some of them.</p>
-      <p>Put together, that is a picture of the scene from the ground. Not the charts, not the festivals everyone already talks about, but the uploads, rooms and problems most artists actually live with. Some of it rests on small samples, and we say so where it matters. Then come eight predictions for 2027, each with a number we can check. Next December we grade them in public.</p>
-      <p class="sig">Siby John, Mumbai</p>
-  </div></section>"""
-
+    # evidence visuals, attached to the bet they support
     vmax = max(v for _, v in views_rows)
     lolli = "".join(f'<li class="{"hi" if l in SOUTH else ""}"><span>{esc(l)}</span><span class="ln" style="--x:{round(100 * v / vmax)}%"></span><b>{v:,}</b></li>' for l, v in views_rows)
     brk_html = "".join(
         f'<a href="https://www.youtube.com/watch?v={esc(v["id"])}" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/{esc(v["id"])}/hqdefault.jpg" alt="{esc(n)} on YouTube" loading="lazy"></div>'
         f'<b>{esc(n)}</b><small><em>{esc(v["language"])}</em> / {v["views"]:,} views</small></a>' for n, v in brk)
-    a1 = f"""  <section class="st wrap" id="a1">
-    <div class="col"><p class="kick">Side A / 01 / Who broke through</p><h3>South Indian searches surfaced the big new uploads</h3></div>
-    <div class="col body">
-      <p>Channels from our Telugu, Malayalam, Kannada and Tamil searches took {fa['pct']}% of the top spots on our monthly lists of the biggest new uploads. Those are four of the nine languages we search, so an even split would be about 44%.</p>
-      <p>The names included Malayalam artists Aksomaniac and Dabzee, Kannada folk singers like Balu Belagundi and Gaibu Gani, and Telugu folk channels like Radha Folks and Jaanu Folks. English-language rap broke through too: Rare.78 in August and November, Krish Rao in November.</p>
-    </div>
-    <div class="wide fig"><div class="brk">{brk_html}</div><p class="cap">Each act's most-viewed upload on our radar this year. Tap to watch on YouTube.</p></div>
-    <div class="col">
-      <div class="pull"><strong>{fa['pct']}%</strong><p>of the top new-upload spots went to South Indian searches. An even split would have been 44%.</p></div>
-      <figure class="fig"><p class="ftitle">Typical views per upload, by language</p><p class="flegend"><span><i style="background:var(--pink)"></i>South Indian</span><span><i style="background:#BDB6C4"></i>Other</span></p><ul class="lolli">{lolli}</ul>
-      <p class="cap">Median views per music upload on our radar since mid-August. Some top channels are labels or networks, so read this as a lean, not proof.</p></figure>
-    </div>
-  </section>"""
+    ev1 = f"""<p class="kick">What 2026 showed</p>
+      <div class="brk">{brk_html}</div>
+      <p class="cap">The year's breakouts: each act's most-viewed upload on our radar. Tap to watch.</p>
+      <div class="two-viz">
+        <figure><p class="ftitle">Typical views per upload, by language</p><p class="flegend"><span><i style="background:var(--pink)"></i>South Indian</span><span><i style="background:#BDB6C4"></i>Other</span></p><ul class="lolli">{lolli}</ul>
+          <p class="cap">Median views per music upload on our radar since mid-August.</p></figure>
+        <figure><p class="ftitle">Who curates Indian indie on Spotify</p>{hbars(pl_rows, fmt=lambda v: "under 5%" if v <= 5 else f"{v:.0f}%", hi={"Telugu, Kannada, Malayalam"}, hi_color=PINK, base_color=INK, top=100)}
+          <p class="cap">Share of indie playlists with 1,000+ followers we found, by language. A playlist can carry more than one tag.</p></figure>
+      </div>"""
 
     def waffle(l, v):
         cells = "".join(f'<i class="{"on" if i < v else ""}"></i>' for i in range(100))
         return f'<figure class="waf{" hindi" if l == "Hindi" else ""}"><div class="waf-g" role="img" aria-label="{esc(l)}: {v}% folk or acoustic">{cells}</div><figcaption><b>{v}%</b>{esc(l)}</figcaption></figure>'
-    a2 = f"""  <section class="st wrap" id="a2">
-    <div class="col"><p class="kick">Side A / 02 / The sound of the regions</p><h3>Outside Hindi, folk is everywhere</h3></div>
-    <div class="col body"><p>Of the uploads our radar picked, {L['Hindi']['folk']}% of Hindi ones were folk or acoustic. In every regional language it was {folk_lo} to {folk_hi}%. Some of that folk lands under hip hop in our tagging, which tells you how close the two have become.</p></div>
-    <div class="wide fig"><div class="waffles">{"".join(waffle(l, v) for l, v in folk_rows)}</div>
-    <p class="cap">Share of the radar's picks tagged folk or acoustic; each square is 1%. The radar caps each genre's share per language, so compare languages, not absolute shares.</p></div>
-    <div class="col"><details class="more"><summary>See the genre mix across all languages</summary>{bars(genre_rows, lambda v: f"{v:.0f}%", "of uploads")}<p class="bx-note">"Untagged indie" is what the tagger uses when nothing else matches.</p></details></div>
-  </section>"""
+    ev2 = f"""<p class="kick">What 2026 showed</p>
+      <p class="ftitle">Monthly searches in India, and where each sits against its 12-month peak</p>
+      {hbars([("Hindi rap songs", SEARCH["hindi rap songs"][0]), ("Kannada rap songs", SEARCH["kannada rap songs"][0]), ("Tamil rap songs", SEARCH["tamil rap songs"][0]), ("Malayalam rap songs", SEARCH["malayalam rap songs"][0]), ("Telugu rap songs", SEARCH["telugu rap songs"][0])], fmt=lambda v: f"{v:,}", hi={"Kannada rap songs"}, hi_color=PINK, base_color=INK)}
+      <p class="cap">Semrush, India, checked {SEARCH_DATE}. Kannada rap is at its 12-month peak; Hindi rap is at about {round(100 * SEARCH["hindi rap songs"][1])}% of its peak.</p>
+      <p class="ftitle" style="margin-top:30px">The context: outside Hindi, folk is everywhere. Share of the radar's picks tagged folk or acoustic</p>
+      <div class="waffles">{"".join(waffle(l, v) for l, v in folk_rows)}</div>
+      <p class="cap">Each square is 1%. The radar caps each genre's share per language, so compare languages, not absolute shares.</p>"""
+
+    vel = [(mname(k), r["month"][k]["velocity"]) for k in mk]
+    velmax = max(v for _, v in vel)
+    ev3 = f"""<p class="kick">What 2026 showed</p>
+      <p class="ftitle">Views a day for the typical new upload</p>
+      <div class="vbars" role="img" aria-label="Median views a day by month">{"".join(f'<div><span style="height:{round(100 * v / velmax)}%"></span><b>{v:,}</b><small>{esc(m)}</small></div>' for m, v in vel)}</div>
+      <p class="cap">Median views a day for music uploads on our radar, by month published. The monthly median fell from {aug_med:,} views in August to {s['views_last']:,} in {s['last']}.</p>"""
 
     cmax = max(v for _, v in city_rows)
     cities = "".join(f'<li><span style="--w:{v / cmax:.2f}">{esc(c)}</span><b>{v}%</b></li>' for c, v in city_rows)
-    a3 = f"""  <section class="dark wrap" id="a3"><div class="dark-grid">
-    <div>
-      <p class="kick">Side A / 03 / Where the gigs are</p>
-      <h3 style="font-weight:700;font-size:clamp(32px,3.6vw,48px);line-height:1.02;letter-spacing:-.03em;margin:0 0 22px">Bangalore listed the most gigs, again and again</h3>
-      <div class="body"><p>Bangalore topped our gig listings in {s['blr_months']} of the {s['n_months']} full months we tracked, and holds {blr_share}% of the upcoming shows in our latest snapshot. The lead depends on the ticketing site, so read the order, not the exact shares. Browse <a href="/venues/">concerts by city</a>.</p></div>
+    ev4 = f"""<div class="darkp"><p class="kick">What 2026 showed</p>
+      <ul class="cities" aria-label="Share of upcoming shows by city">{cities}</ul>
       <div class="months6" role="img" aria-label="City with the most listings each month">{"".join(f'<div class="{"on" if c == "Bangalore" else ""}"><b>{m}</b>{esc(c)}</div>' for m, c in leader_months)}</div>
-    </div>
-    <figure style="margin:0"><ul class="cities" aria-label="Share of upcoming shows by city">{cities}</ul>
-      <p class="cap">Share of upcoming shows in ticketing listings on {asof}, suburbs counted in their city. Type size follows the share.</p></figure>
-  </div></section>"""
+      <p class="cap">Share of upcoming shows on {asof}, suburbs counted in their city; type size follows the share. Below: the top city each month, June to November.</p></div>"""
 
     bands = [("₹499 or less", share(b[0], bt), "#FF9EC0"), ("₹500 to ₹999", share(b[1], bt), "#FF4D8D"),
              ("₹1,000 to ₹1,999", share(b[2], bt), "#B0124E"), ("₹2,000+", share(b[3], bt), "#16111C")]
-    a4 = f"""  <section class="st wrap" id="a4">
-    <div class="col"><p class="kick">Side A / 04 / The price of a night out</p><h3>Most gigs cost less than ₹1,000</h3></div>
-    <div class="col body"><p>Festivals are the premium layer. The scene runs on small rooms at small prices: {ev['u999']}% of priced listings cost under ₹1,000, and {ev['u499']}% start at ₹499 or less.</p></div>
-    <div class="col fig">
+    ev6 = f"""<p class="kick">What 2026 showed</p>
       <div class="price"><strong><small>Median ticket, 2026</small>₹{ev['median']:,}</strong>
         <div><div class="pbar" role="img" aria-label="Ticket price bands">{"".join(f'<span style="width:{v}%;background:{c}" title="{esc(l)}: {v}%"></span>' for l, v, c in bands)}</div>
         <div class="plegend">{"".join(f'<div style="--c:{c}"><b>{v}%</b>{esc(l)}</div>' for l, v, c in bands)}</div></div>
       </div>
-      <p class="cap">Cheapest ticket in each listing, from Skillbox, District and BookMyShow. thumpN does not list prices.</p>
-    </div>
-  </section>"""
+      <p class="cap">Cheapest ticket in each listing, from Skillbox, District and BookMyShow. thumpN does not list prices.</p>"""
 
-    a5 = f"""  <section class="st wrap" id="a5">
-    <div class="col"><p class="kick">Side A / 05 / The blind spot</p><h3>YouTube loves South Indian indie. Spotify curators barely know it</h3></div>
-    <div class="col fig"><div class="vs2">
-      <div><h4>On YouTube</h4><div class="vs-big"><div><b>{r['south_median']:,}</b><span>typical views, South Indian uploads</span></div><div><b>{r['hp_median']:,}</b><span>Hindi and Punjabi</span></div></div>
-        <p>Telugu alone had {ch_more}% more different channels on our radar than Hindi.</p></div>
-      <div><h4>On Spotify</h4>{hbars(pl_rows, fmt=lambda v: "under 5%" if v <= 5 else f"{v:.0f}%", hi={"Telugu, Kannada, Malayalam"}, hi_color=PINK, base_color=INK, top=100)}
-        <p>Share of Indian indie playlists with 1,000+ followers we found, by language. Kannada has none. See the <a href="/playlists/" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink)">full playlist list</a>.</p></div>
-    </div><p class="cap">A playlist can carry more than one language tag, so shares do not add to 100%.</p></div>
-  </section>"""
-
-    srows = [
-        ("b1", f"{INTAKE['heard']}%", "say getting heard is their biggest problem", "From artists who asked us for help. Next came live shows, branding and money (" + f"{INTAKE['live']}% each), then releasing consistently ({INTAKE['consistent']}%).",
-         hbars(challenge_rows[1:], fmt=pc, base_color=INK, top=100)),
-        ("b2", f"{INTAKE['earn_zero']}%", "earn nothing from music yet", f"Every one of them wants a full-time career. {INTAKE['small_audience']}% are just starting out or under 1,000 monthly listeners.",
-         stack([("Nothing yet", INTAKE["earn_zero"], "#16111C"), ("Under ₹10,000", INTAKE["earn_u10k"], "#FF4D8D"), ("More, or prefer not to say", INTAKE["earn_other"], "#C9C1D2")])),
-        ("b3", f"{INTAKE['paid_pr']}%", "have paid for PR or playlist pitching", f"Mostly with small audiences. {INTAKE['budget_u15k']}% can put under ₹15,000 a month into their music, so pitching and ads are the spends to time carefully.",
-         hbars(paid_rows, fmt=pc, hi={"PR or playlist pitching", "Paid ads"}, hi_color=PINK, base_color=INK, top=100)),
-        ("b4", f"{SUB['indiepop']}%", "call themselves indie pop", f"{SUB['blend']}% of bios describe a blend or fusion. When many artists sound the same on paper, a clear one-line position is what stands out.",
-         f'<div class="dots20" role="img" aria-label="{SUB["indiepop"]}% of submissions">' + "".join(f'<i class="{"on" if i < SUB["indiepop"] else ""}"></i>' for i in range(100)) + '</div><p class="cap">Each dot is 1% of submissions.</p>'),
-        ("b5", f"{SUB['hindi']}%", "of submissions are in Hindi", f"None came in Kannada, even though Kannada uploads did well on our radar. {INTAKE['google']}% of intake artists found us through Google, so we reach people searching in English and Hindi.",
-         stack([("Hindi", SUB["hindi"], "#FF4D8D"), ("English", SUB["english"], "#16111C"), ("Punjabi", SUB["punjabi"], "#6E6676"), ("Telugu, Tamil, Malayalam", SUB["south"], "#B0124E", "under 5%"), ("Other", SUB["other"], "#C9C1D2", "under 10%")])),
-    ]
-    side_b = f"""  <section class="wrap" id="b">
-    <div class="sh"><h2>Side B</h2><span>What artists told us</span></div>
-    <div class="col" style="max-width:none"><p class="cap" style="margin:10px 0 26px!important;max-width:680px">From our music submission form and our programme intake form. The samples are small, so read these as themes, not statistics.</p></div>
-    <div class="rows">{"".join(f'<div class="row" id="{i}"><strong>{n}</strong><div><h3>{esc(h)}</h3><p>{esc(t)}</p></div><div>{viz_}</div></div>' for i, n, h, t, viz_ in srows)}</div>
-  </section>"""
+    visuals = {1: ev1, 2: ev2, 3: ev3, 4: ev4, 6: ev6}
 
     def bet(i, h, lead, evid, chk, gz):
         g = gauge(*gz) if gz else ""
+        viz_ = f'<div class="bet-viz">{visuals[i]}</div>' if i in visuals else ""
         return (f'<li class="bet" id="c{i}"><div class="bet-hd"><span class="bet-n">{i}</span><i></i><h3>{esc(h)}</h3></div>'
-                f'<div class="bet-b"><div><p>{esc(lead)}</p><details><summary>The evidence</summary><ul>{"".join(f"<li>{x}</li>" for x in evid)}</ul></details></div>'
-                f'<div class="slip"><small>How we will grade it, December 2027</small><p>{esc(chk)}</p>{g}</div></div></li>')
-    side_c = f"""  <section class="wrap" id="c">
-    <div class="sh"><h2>Side C</h2><span>Eight bets on 2027</span></div>
-    <p class="cap" style="margin:10px 0 30px!important;max-width:680px">Each has a number we can check in December 2027. On the gauges, dark is today and the pink line is where we expect to be.</p>
+                f'<div class="bet-b"><div><p>{esc(lead)}</p><details><summary>The full evidence</summary><ul>{"".join(f"<li>{x}</li>" for x in evid)}</ul></details></div>'
+                f'<div class="slip"><small>How we will grade it, December 2027</small><p>{esc(chk)}</p>{g}</div></div>{viz_}</li>')
+    bets = f"""  <section class="wrap" id="c">
+    <div class="sh"><h2>The bets</h2><span>and the 2026 evidence behind each</span></div>
     <ol class="ledger">{"".join(bet(i, *p) for i, p in enumerate(preds, 1))}</ol>
   </section>"""
 
+    srows = [
+        ("b1", f"{INTAKE['heard']}%", "say getting heard is their biggest problem", "That is the job for 2027. Next on their list: live shows, branding and money (" + f"{INTAKE['live']}% each), then releasing consistently ({INTAKE['consistent']}%).",
+         hbars(challenge_rows[1:], fmt=pc, base_color=INK, top=100)),
+        ("b2", f"{INTAKE['earn_zero']}%", "earn nothing from music yet", f"Every one of them wants a full-time career. {INTAKE['small_audience']}% are just starting out or under 1,000 monthly listeners, so 2027 is about building an audience before spending.",
+         stack([("Nothing yet", INTAKE["earn_zero"], "#16111C"), ("Under ₹10,000", INTAKE["earn_u10k"], "#FF4D8D"), ("More, or prefer not to say", INTAKE["earn_other"], "#C9C1D2")])),
+        ("b3", f"{INTAKE['paid_pr']}%", "have already paid for PR or playlist pitching", f"Mostly with small audiences. {INTAKE['budget_u15k']}% can put under ₹15,000 a month into their music, so timing that spend is the 2027 skill.",
+         hbars(paid_rows, fmt=pc, hi={"PR or playlist pitching", "Paid ads"}, hi_color=PINK, base_color=INK, top=100)),
+        ("b4", f"{SUB['indiepop']}%", "call themselves indie pop", f"{SUB['blend']}% of bios describe a blend or fusion. When many artists sound the same on paper, a clear one-line position is what will stand out in 2027.",
+         f'<div class="dots20" role="img" aria-label="{SUB["indiepop"]}% of submissions">' + "".join(f'<i class="{"on" if i < SUB["indiepop"] else ""}"></i>' for i in range(100)) + '</div><p class="cap">Each dot is 1% of submissions.</p>'),
+        ("b5", f"{SUB['hindi']}%", "of submissions are in Hindi", f"None came in Kannada, even though Kannada uploads did well on our radar. {INTAKE['google']}% of intake artists found us through Google. Reaching beyond Hindi and English is on our own 2027 list.",
+         stack([("Hindi", SUB["hindi"], "#FF4D8D"), ("English", SUB["english"], "#16111C"), ("Punjabi", SUB["punjabi"], "#6E6676"), ("Telugu, Tamil, Malayalam", SUB["south"], "#B0124E", "under 5%"), ("Other", SUB["other"], "#C9C1D2", "under 10%")])),
+    ]
+    side_b = f"""  <section class="wrap" id="b">
+    <div class="sh"><h2>What artists need in 2027</h2><span>what they told us this year</span></div>
+    <p class="cap" style="margin:10px 0 22px!important;max-width:680px">From our music submission form and programme intake form. The samples are small, so read these as themes, not statistics.</p>
+    <div class="rows">{"".join(f'<div class="row" id="{i}"><strong>{n}</strong><div><h3>{esc(h)}</h3><p>{esc(t)}</p></div><div>{viz_}</div></div>' for i, n, h, t, viz_ in srows)}</div>
+  </section>"""
+
     dos = [
-        ("Singing in Telugu, Kannada or Malayalam?", 'Your language does well on YouTube and has little competition for Spotify playlist space. Pitch the few curators there are. <a href="/playlists/">Find curators by language</a>.'),
+        ("Singing in Telugu, Kannada or Malayalam?", 'Your language does well on YouTube and has little competition for Spotify playlist space. Pitch the few curators there are now, before more arrive. <a href="/playlists/">Find curators by language</a>.'),
         ("Get your position clear before you pay for promotion", f'{INTAKE["paid_pr"]}% of intake artists had paid for PR or playlist pitching, mostly with small audiences. Our <a href="/guides/artist-branding-and-positioning-india/">branding and positioning guide</a> is free.'),
-        ("Plan each release", 'With the typical upload getting fewer views, one well-planned release beats four rushed ones. Start with the <a href="/guides/12-week-release-plan-india/">12-week release plan</a>.'),
+        ("Plan fewer, bigger releases", 'With each upload getting less attention, one well-planned release beats four rushed ones. Start with the <a href="/guides/12-week-release-plan-india/">12-week release plan</a>.'),
         ("Play Bangalore, and look at Delhi", 'Bangalore has the most listed gigs; Delhi has the most people searching for them. Browse <a href="/live/">upcoming concerts across India</a>.'),
         ("Price your own shows for the room", "Most shows cost under ₹1,000. A full small room beats an empty big one."),
         ("Get featured", 'Released music of your own? <a href="/submit/">Send it in</a>. Every featured artist is on <a href="/artists/">our artists page</a>.'),
     ]
     closing = f"""  <section class="wrap" id="do">
-    <div class="sh"><h2>Liner notes</h2><span>What this means if you make music</span></div>
-    <div class="dos5" style="margin-top:26px">{"".join(f"<div><h3>{esc(h)}</h3><p>{t}</p></div>" for h, t in dos)}</div>
+    <div class="sh"><h2>Your 2027 checklist</h2><span>what this means if you make music</span></div>
+    <div class="dos5" style="margin-top:22px">{"".join(f"<div><h3>{esc(h)}</h3><p>{t}</p></div>" for h, t in dos)}</div>
   </section>"""
-
-    side_a_open = """  <div class="wrap" id="a"><div class="sh"><h2>Side A</h2><span>What the data showed</span></div></div>"""
 
     body = f"""<div class="mag">
 {cover}
 {dek}
-{letter}
-{side_a_open}
-{a1}
-{a2}
-{a3}
-{a4}
-{a5}
+{bets}
 {side_b}
-{side_c}
 {closing}
   <div class="tail wrap"><div class="col">
 <h2 id="method">How we got these numbers</h2>
@@ -861,7 +860,7 @@ def build():
 </div>
 """
     ld = ld.replace('"dateModified": "2026-12-11"', f'"dateModified": "{gg["snapshot"]}"')
-    page = head(title, desc, PATH, "What we learned about Indian indie music in 2026", ld).replace("</head>", CSS + "\n</head>", 1)
+    page = head(title, desc, PATH, "What's next for Indian indie music: eight bets on 2027", ld).replace("</head>", CSS + "\n</head>", 1)
     return page + body + FOOT, s
 
 
