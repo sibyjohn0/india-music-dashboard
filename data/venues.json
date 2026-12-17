@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T12:24:25.244723+00:00",
+  "generated_at": "2026-12-17T07:19:09.630879+00:00",
   "cities": {
     "mumbai": {
       "name": "Mumbai",
@@ -182,8 +182,8 @@
     },
     "delhi": {
       "name": "Delhi",
-      "venue_count": 32,
-      "show_count": 39,
+      "venue_count": 33,
+      "show_count": 40,
       "venues": [
         {
           "name": "ShellBeacon Cafe",
@@ -315,7 +315,7 @@
           "next_date": "2026-12-26"
         },
         {
-          "name": "Talkatora Stadium",
+          "name": "Dirty Good",
           "city": "Delhi",
           "area": "",
           "gigs": [
@@ -596,6 +596,22 @@
               "date": "2026-12-31",
               "url": "https://www.skillboxes.com/events/new-year-bash-at-molecule-ifc-sblwyjrw",
               "price": "from ₹3,499",
+              "source": "skillboxes"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-31"
+        },
+        {
+          "name": "BROWN CORTILE",
+          "city": "Delhi",
+          "area": "",
+          "gigs": [
+            {
+              "name": "NYE with PAVEL PETROV at BROWN CORTILE",
+              "date": "2026-12-31",
+              "url": "https://www.skillboxes.com/events/nye-with-pavel-petrov-at-brown-cortile-sbipuhek",
+              "price": "₹3,000–₹5,000",
               "source": "skillboxes"
             }
           ],
@@ -1075,75 +1091,8 @@
     "goa": {
       "name": "Goa",
       "venue_count": 16,
-      "show_count": 31,
+      "show_count": 29,
       "venues": [
-        {
-          "name": "Hammerzz Nightclub",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Mix Tape Ft. MADMEN at Hammerzz Goa",
-              "date": "2026-12-16",
-              "url": "https://in.bookmyshow.com/events/mix-tape-ft-madmen-at-hammerzz-goa/etajfy87d3",
-              "price": "from ₹2,000",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Mix Tape Ft. Madoc at Hammerzz",
-              "date": "2026-12-23",
-              "url": "https://in.bookmyshow.com/events/mix-tape-ft-madoc-at-hammerzz/etqfehns77",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "The Jingle Shot Ft. Lemon at Hammerzz Goa",
-              "date": "2026-12-25",
-              "url": "https://in.bookmyshow.com/events/the-jingle-shot-ft-lemon-at-hammerzz-goa/et9106276l",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "MADMEN Live at Hammerzz Goa",
-              "date": "2026-12-28",
-              "url": "https://in.bookmyshow.com/events/madmen-live-at-hammerzz-goa/ET00512839",
-              "price": "from ₹2,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 4,
-          "next_date": "2026-12-16"
-        },
-        {
-          "name": "HOUSE OF CHAPORA",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Chapora Dance Rituals 66.0 ft.Synthetik Chaos live",
-              "date": "2026-12-16",
-              "url": "https://in.bookmyshow.com/events/chapora-dance-rituals-66-0-ft-synthetik-chaos-live/et948sj8g0",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Bassline Travellers 74.0 Night To Sunrise",
-              "date": "2026-12-20",
-              "url": "https://in.bookmyshow.com/events/bassline-travellers-74-0-night-to-sunrise/etrxkm10b4",
-              "price": "from ₹1,100",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Once in A Xmoon ft.Xompax live",
-              "date": "2026-12-25",
-              "url": "https://in.bookmyshow.com/events/once-in-a-xmoon-ft-xompax-live/ET00524991",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 3,
-          "next_date": "2026-12-16"
-        },
         {
           "name": "Vagalumme Nightclub",
           "city": "Goa",
@@ -1265,6 +1214,36 @@
           "next_date": "2026-12-18"
         },
         {
+          "name": "Hammerzz Nightclub",
+          "city": "Goa",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Mix Tape Ft. Madoc at Hammerzz",
+              "date": "2026-12-23",
+              "url": "https://in.bookmyshow.com/events/mix-tape-ft-madoc-at-hammerzz/etqfehns77",
+              "price": "from ₹1,000",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "The Jingle Shot Ft. Lemon at Hammerzz Goa",
+              "date": "2026-12-25",
+              "url": "https://in.bookmyshow.com/events/the-jingle-shot-ft-lemon-at-hammerzz-goa/et9106276l",
+              "price": "from ₹1,000",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "MADMEN Live at Hammerzz Goa",
+              "date": "2026-12-28",
+              "url": "https://in.bookmyshow.com/events/madmen-live-at-hammerzz-goa/ET00512839",
+              "price": "from ₹2,000",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 3,
+          "next_date": "2026-12-23"
+        },
+        {
           "name": "Saltamontes - Garden Cafe and Bar",
           "city": "Goa",
           "area": "",
@@ -1286,6 +1265,29 @@
           ],
           "shows": 2,
           "next_date": "2026-12-18"
+        },
+        {
+          "name": "HOUSE OF CHAPORA",
+          "city": "Goa",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Bassline Travellers 74.0 Night To Sunrise",
+              "date": "2026-12-20",
+              "url": "https://in.bookmyshow.com/events/bassline-travellers-74-0-night-to-sunrise/etrxkm10b4",
+              "price": "from ₹1,100",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Once in A Xmoon ft.Xompax live",
+              "date": "2026-12-25",
+              "url": "https://in.bookmyshow.com/events/once-in-a-xmoon-ft-xompax-live/ET00524991",
+              "price": "from ₹1,000",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 2,
+          "next_date": "2026-12-20"
         },
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -1442,8 +1444,8 @@
     },
     "kolkata": {
       "name": "Kolkata",
-      "venue_count": 2,
-      "show_count": 2,
+      "venue_count": 3,
+      "show_count": 3,
       "venues": [
         {
           "name": "Vivekananda Yuba Bharati Krirangan",
@@ -1460,6 +1462,22 @@
           ],
           "shows": 1,
           "next_date": "2026-12-19"
+        },
+        {
+          "name": "The Calcutta Listening Club",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Christmas Eve with Mel Samuel Blues Band at The Calcutta Listening Club",
+              "date": "2026-12-24",
+              "url": "https://www.skillboxes.com/events/christmas-eve-with-mel-samuel-blues-band-at-the-calcutta-listening-club-sbjnwdkp",
+              "price": "from ₹499",
+              "source": "skillboxes"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-24"
         },
         {
           "name": "Dhono Dhanyo Auditorium",

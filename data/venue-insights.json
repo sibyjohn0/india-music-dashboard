@@ -1,57 +1,87 @@
 {
-  "generated_at": "2026-12-16T12:14:50.991057+00:00",
-  "snapshot_date": "2026-12-16",
+  "generated_at": "2026-12-17T07:03:10.320756+00:00",
+  "snapshot_date": "2026-12-17",
   "cities": {
+    "Calangute": {
+      "total_shows": 3,
+      "venues": [
+        {
+          "name": "Vagalumme Nightclub",
+          "shows": 3,
+          "price_min": 1000,
+          "price_max": 2000,
+          "next_date": "2026-12-17",
+          "growth": 1
+        }
+      ],
+      "unlisted_shows": 0
+    },
     "Goa": {
       "total_shows": 69,
       "venues": [
         {
-          "name": "Hammerzz Nightclub",
-          "shows": 4,
+          "name": "UNVRS Club, Vagator",
+          "shows": 3,
           "price_min": 1000,
-          "price_max": 2000,
-          "next_date": "2026-12-16",
-          "growth": 0
+          "price_max": 4000,
+          "next_date": "2026-12-17",
+          "growth": 1
         },
         {
-          "name": "HOUSE OF CHAPORA",
-          "shows": 4,
-          "price_min": 1000,
-          "price_max": 1100,
-          "next_date": "2026-12-16",
-          "growth": 0
+          "name": "Salud",
+          "shows": 3,
+          "price_min": 800,
+          "price_max": 1199,
+          "next_date": "2026-12-17",
+          "growth": 2
         },
         {
           "name": "D-Dropp Hammerzz Vagaator",
           "shows": 3,
           "price_min": 1000,
-          "price_max": 2000,
-          "next_date": "2026-12-17",
+          "price_max": 1000,
+          "next_date": "2026-12-18",
           "growth": 0
         },
         {
-          "name": "UNVRS Club, Vagator",
+          "name": "Hammerzz Nightclub",
+          "shows": 3,
+          "price_min": 1000,
+          "price_max": 2000,
+          "next_date": "2026-12-23",
+          "growth": -1
+        },
+        {
+          "name": "Saltamontes - Garden Cafe and Bar",
+          "shows": 2,
+          "price_min": 400,
+          "price_max": 400,
+          "next_date": "2026-12-18",
+          "growth": null
+        },
+        {
+          "name": "HOUSE OF CHAPORA",
           "shows": 2,
           "price_min": 1000,
-          "price_max": 4000,
-          "next_date": "2026-12-17",
-          "growth": 0
+          "price_max": 1100,
+          "next_date": "2026-12-20",
+          "growth": -2
         },
         {
-          "name": "Dynamo",
+          "name": "Thalassa Beach Boutique Resort",
           "shows": 2,
-          "price_min": 999,
-          "price_max": 2000,
-          "next_date": "2026-12-28",
-          "growth": 0
+          "price_min": 2950,
+          "price_max": 5499,
+          "next_date": "2027-01-02",
+          "growth": 1
         },
         {
-          "name": "DPedro",
-          "shows": 2,
-          "price_min": 4999,
-          "price_max": 5999,
-          "next_date": "2026-12-31",
-          "growth": 0
+          "name": "Artistry",
+          "shows": 1,
+          "price_min": 1000,
+          "price_max": 1000,
+          "next_date": "2026-12-18",
+          "growth": null
         },
         {
           "name": "Hammerzz Makarena",
@@ -78,12 +108,12 @@
           "growth": 0
         },
         {
-          "name": "Salud",
+          "name": "Dynamo",
           "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
+          "price_min": 2000,
+          "price_max": 2000,
           "next_date": "2026-12-28",
-          "growth": 0
+          "growth": -1
         },
         {
           "name": "Venue To Be Announced",
@@ -91,22 +121,6 @@
           "price_min": 2500,
           "price_max": 2500,
           "next_date": "2026-12-28",
-          "growth": 0
-        },
-        {
-          "name": "Malaga Beach Paradise",
-          "shows": 1,
-          "price_min": 2950,
-          "price_max": 2950,
-          "next_date": "2027-01-02",
-          "growth": 0
-        },
-        {
-          "name": "Thalassa Beach Boutique Resort",
-          "shows": 1,
-          "price_min": 5499,
-          "price_max": 5499,
-          "next_date": "2027-01-16",
           "growth": 0
         },
         {
@@ -136,182 +150,8 @@
       ],
       "unlisted_shows": 42
     },
-    "Hyderabad": {
-      "total_shows": 39,
-      "venues": [
-        {
-          "name": "Venue To Be Announced",
-          "shows": 4,
-          "price_min": 13,
-          "price_max": 1000,
-          "next_date": "2026-12-20",
-          "growth": 0
-        },
-        {
-          "name": "Silaa The Garden Cafe Jubilee Hills",
-          "shows": 3,
-          "price_min": 299,
-          "price_max": 399,
-          "next_date": "2026-12-18",
-          "growth": 0
-        },
-        {
-          "name": "Akan",
-          "shows": 3,
-          "price_min": 199,
-          "price_max": 499,
-          "next_date": "2026-12-19",
-          "growth": 0
-        },
-        {
-          "name": "Ravindra Bharathi",
-          "shows": 2,
-          "price_min": 299,
-          "price_max": 500,
-          "next_date": "2027-01-03",
-          "growth": 0
-        },
-        {
-          "name": "Boulder Hills",
-          "shows": 2,
-          "price_min": 999,
-          "price_max": 1750,
-          "next_date": "2027-02-14",
-          "growth": 0
-        },
-        {
-          "name": "Hard Rock Cafe Hitech City",
-          "shows": 1,
-          "price_min": 500,
-          "price_max": 500,
-          "next_date": "2026-12-17",
-          "growth": 0
-        },
-        {
-          "name": "Windmills Craftworks",
-          "shows": 1,
-          "price_min": 1179,
-          "price_max": 1179,
-          "next_date": "2026-12-18",
-          "growth": 0
-        },
-        {
-          "name": "Iskcon, Cyberabad",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "2026-12-19",
-          "growth": 0
-        },
-        {
-          "name": "The Rabbit Hole Lounge, Bar and Kitchen",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "2026-12-19",
-          "growth": 0
-        },
-        {
-          "name": "The Tree Stories Cafe and Restaurant",
-          "shows": 1,
-          "price_min": 199,
-          "price_max": 199,
-          "next_date": "2026-12-19",
-          "growth": 0
-        },
-        {
-          "name": "TapStreet Brews",
-          "shows": 1,
-          "price_min": 199,
-          "price_max": 199,
-          "next_date": "2026-12-20",
-          "growth": 0
-        },
-        {
-          "name": "Marquee Club and Kitchen",
-          "shows": 1,
-          "price_min": 500,
-          "price_max": 500,
-          "next_date": "2026-12-20",
-          "growth": 0
-        },
-        {
-          "name": "Sarath City Capital Mall",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-20",
-          "growth": 0
-        },
-        {
-          "name": "Hard Rock Cafe",
-          "shows": 1,
-          "price_min": 249,
-          "price_max": 249,
-          "next_date": "2026-12-26",
-          "growth": 0
-        },
-        {
-          "name": "Bharatiya Vidya Bhavan`s Auditorium",
-          "shows": 1,
-          "price_min": 590,
-          "price_max": 590,
-          "next_date": "2026-12-27",
-          "growth": 0
-        },
-        {
-          "name": "Insomnia Night Club, Khajaguda",
-          "shows": 1,
-          "price_min": 2499,
-          "price_max": 2499,
-          "next_date": "2026-12-31",
-          "growth": 0
-        },
-        {
-          "name": "Bengaluru LIVE,",
-          "shows": 1,
-          "price_min": 4000,
-          "price_max": 4000,
-          "next_date": "2027-01-29",
-          "growth": 0
-        },
-        {
-          "name": "Makau Kitchen and Bar",
-          "shows": 1,
-          "price_min": 399,
-          "price_max": 399,
-          "next_date": "2027-03-13",
-          "growth": 0
-        },
-        {
-          "name": "Ayaan & Tushara",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "29 Nov Sun",
-          "growth": 0
-        },
-        {
-          "name": "Odeum By Prism",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-19",
-          "growth": 0
-        },
-        {
-          "name": "Gachibowli Outdoor Stadium",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-05-15",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 9
-    },
     "Bangalore": {
-      "total_shows": 100,
+      "total_shows": 106,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -455,7 +295,7 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Kitty Ko",
@@ -463,7 +303,7 @@
           "price_min": 5999,
           "price_max": 8999,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Bhartiya Mall Of",
@@ -474,24 +314,376 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 62
+      "unlisted_shows": 68
     },
-    "Calangute": {
-      "total_shows": 2,
+    "Delhi": {
+      "total_shows": 97,
       "venues": [
         {
-          "name": "Vagalumme Nightclub",
+          "name": "Venue To Be Announced",
+          "shows": 4,
+          "price_min": 13,
+          "price_max": 2499,
+          "next_date": "2026-12-19",
+          "growth": null
+        },
+        {
+          "name": "Talkatora Indoor Stadium",
           "shows": 2,
-          "price_min": 1000,
-          "price_max": 2000,
+          "price_min": 799,
+          "price_max": 999,
           "next_date": "2026-12-18",
+          "growth": null
+        },
+        {
+          "name": "Leisure Valley Ground",
+          "shows": 2,
+          "price_min": 1750,
+          "price_max": 1750,
+          "next_date": "2026-12-19",
+          "growth": null
+        },
+        {
+          "name": "Studio XO",
+          "shows": 2,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "2026-12-26",
+          "growth": null
+        },
+        {
+          "name": "Room XO",
+          "shows": 2,
+          "price_min": 999,
+          "price_max": 999,
+          "next_date": "26 Dec Sat",
+          "growth": 1
+        },
+        {
+          "name": "PER SE ROOFTOP",
+          "shows": 2,
+          "price_min": 799,
+          "price_max": 1499,
+          "next_date": "27 Nov Fri",
+          "growth": 0
+        },
+        {
+          "name": "Zorba The Buddha",
+          "shows": 1,
+          "price_min": 1999,
+          "price_max": 1999,
+          "next_date": "2026-12-18",
+          "growth": null
+        },
+        {
+          "name": "The Soho Garden",
+          "shows": 1,
+          "price_min": 399,
+          "price_max": 399,
+          "next_date": "2026-12-18",
+          "growth": null
+        },
+        {
+          "name": "DoubleTree by Hilton - Baani Square",
+          "shows": 1,
+          "price_min": 825,
+          "price_max": 825,
+          "next_date": "2026-12-19",
+          "growth": null
+        },
+        {
+          "name": "Ministry of Daru",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "2026-12-19",
+          "growth": null
+        },
+        {
+          "name": "Cricket Ground, Jawaharlal Nehru Stadium",
+          "shows": 1,
+          "price_min": 999,
+          "price_max": 999,
+          "next_date": "2026-12-25",
+          "growth": null
+        },
+        {
+          "name": "Little Theatre Group (LTG) Auditorium",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "2026-12-26",
+          "growth": null
+        },
+        {
+          "name": "Drink and Dine by Terrace",
+          "shows": 1,
+          "price_min": 299,
+          "price_max": 299,
+          "next_date": "2026-12-30",
+          "growth": null
+        },
+        {
+          "name": "Bharat Mandapam",
+          "shows": 1,
+          "price_min": 699,
+          "price_max": 699,
+          "next_date": "2026-12-31",
+          "growth": null
+        },
+        {
+          "name": "Shri Ram Centre for Performing Arts",
+          "shows": 1,
+          "price_min": 399,
+          "price_max": 399,
+          "next_date": "2027-01-10",
+          "growth": null
+        },
+        {
+          "name": "Yashobhoomi Convention Center",
+          "shows": 1,
+          "price_min": 1999,
+          "price_max": 1999,
+          "next_date": "2027-01-16",
+          "growth": null
+        },
+        {
+          "name": "Amphitheatre, Bharat Mandapam.",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "2027-02-07",
+          "growth": null
+        },
+        {
+          "name": "Qutub Minar",
+          "shows": 1,
+          "price_min": 1000,
+          "price_max": 1000,
+          "next_date": "2027-02-20",
+          "growth": null
+        },
+        {
+          "name": "Drama",
+          "shows": 1,
+          "price_min": 399,
+          "price_max": 399,
+          "next_date": "2027-03-14",
+          "growth": null
+        },
+        {
+          "name": "Plenary Hall Bharat Mandapam",
+          "shows": 1,
+          "price_min": 1599,
+          "price_max": 1599,
+          "next_date": "2027-05-22",
+          "growth": null
+        },
+        {
+          "name": "Room xo",
+          "shows": 1,
+          "price_min": 999,
+          "price_max": 3999,
+          "next_date": "2026-12-25",
+          "growth": 0
+        },
+        {
+          "name": "Cosy Box",
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 1499,
+          "next_date": "2026-12-26",
+          "growth": 0
+        },
+        {
+          "name": "Cosy Box,",
+          "shows": 1,
+          "price_min": 1500,
+          "price_max": 1500,
+          "next_date": "21 Nov Sat",
+          "growth": 0
+        },
+        {
+          "name": "BROWN CORTILE",
+          "shows": 1,
+          "price_min": 600,
+          "price_max": 600,
+          "next_date": "21 Nov Sat",
+          "growth": 0
+        },
+        {
+          "name": "GOM 26",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "23 Dec Wed",
+          "growth": 0
+        },
+        {
+          "name": "Basko ft. DJ Sandy",
+          "shows": 1,
+          "price_min": 4000,
+          "price_max": 4000,
+          "next_date": "24 Dec Thu",
+          "growth": 0
+        },
+        {
+          "name": "Basko ft. Live Band & DJ Sandy",
+          "shows": 1,
+          "price_min": 4000,
+          "price_max": 8000,
+          "next_date": "25 Dec Fri",
+          "growth": 0
+        },
+        {
+          "name": "Basko with Live Music",
+          "shows": 1,
+          "price_min": 1899,
+          "price_max": 2999,
+          "next_date": "25 Dec Fri",
+          "growth": 0
+        },
+        {
+          "name": "Buen outdoor",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "26 Dec Sat",
+          "growth": 0
+        },
+        {
+          "name": "Chica",
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 1499,
+          "next_date": "26 Dec Sat",
+          "growth": 0
+        },
+        {
+          "name": "Ebowla Expressway BYOB",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "26 Dec Sat",
+          "growth": 0
+        },
+        {
+          "name": "Bad Bard",
+          "shows": 1,
+          "price_min": 299,
+          "price_max": 799,
+          "next_date": "26 Dec Sat",
+          "growth": 0
+        },
+        {
+          "name": "India Music Collective",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "27 Dec Sun",
+          "growth": 0
+        },
+        {
+          "name": "Room Xo",
+          "shows": 1,
+          "price_min": 999,
+          "price_max": 999,
+          "next_date": "27 Nov Fri",
+          "growth": 0
+        },
+        {
+          "name": "KAI ROOM",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 1999,
+          "next_date": "27 Nov Fri",
+          "growth": 0
+        },
+        {
+          "name": "Beerlin",
+          "shows": 1,
+          "price_min": 1500,
+          "price_max": 1500,
+          "next_date": "27 Nov Fri",
+          "growth": 0
+        },
+        {
+          "name": "Koca",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 30000,
+          "next_date": "27 Nov Fri",
+          "growth": 0
+        },
+        {
+          "name": "Agave Room",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "27 Nov Fri",
+          "growth": 0
+        },
+        {
+          "name": "KAI ROOM, GURGAON",
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 1999,
+          "next_date": "28 Nov Sat",
+          "growth": 0
+        },
+        {
+          "name": "TUBATA",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "28 Nov Sat",
+          "growth": 0
+        },
+        {
+          "name": "MOLECULE IFC",
+          "shows": 1,
+          "price_min": 3499,
+          "price_max": 3499,
+          "next_date": "31 Dec Thu",
+          "growth": 0
+        },
+        {
+          "name": "Basko",
+          "shows": 1,
+          "price_min": 8400,
+          "price_max": 8400,
+          "next_date": "31 Dec Thu",
+          "growth": 0
+        },
+        {
+          "name": "Talkatora Stadium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2026-12-18",
+          "growth": 0
+        },
+        {
+          "name": "Cyber Hub parking",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-31",
+          "growth": 0
+        },
+        {
+          "name": "Jawaharlal Nehru Stadium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-27",
           "growth": 0
         }
       ],
-      "unlisted_shows": 0
+      "unlisted_shows": 44
     },
     "Mumbai": {
-      "total_shows": 54,
+      "total_shows": 55,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -582,21 +774,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 39
-    },
-    "Bar and Kitchen, Hyderabad": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "Huts and Hive",
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "2026-12-19",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
+      "unlisted_shows": 40
     },
     "Kolkata": {
       "total_shows": 13,
@@ -652,6 +830,20 @@
       ],
       "unlisted_shows": 7
     },
+    "New Delhi.": {
+      "total_shows": 3,
+      "venues": [
+        {
+          "name": "ShellBeacon Cafe",
+          "shows": 3,
+          "price_min": 199,
+          "price_max": 249,
+          "next_date": "2026-12-19",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
+    },
     "India": {
       "total_shows": 1,
       "venues": [
@@ -666,227 +858,35 @@
       ],
       "unlisted_shows": 0
     },
-    "Delhi": {
-      "total_shows": 71,
+    "Hyderabad": {
+      "total_shows": 17,
       "venues": [
         {
-          "name": "PER SE ROOFTOP",
-          "shows": 2,
-          "price_min": 799,
-          "price_max": 1499,
-          "next_date": "27 Nov Fri",
-          "growth": 0
-        },
-        {
-          "name": "Room xo",
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 3999,
-          "next_date": "2026-12-25",
-          "growth": 0
-        },
-        {
-          "name": "Cosy Box",
-          "shows": 1,
-          "price_min": 799,
-          "price_max": 1499,
-          "next_date": "2026-12-26",
-          "growth": 0
-        },
-        {
-          "name": "Cosy Box,",
-          "shows": 1,
-          "price_min": 1500,
-          "price_max": 1500,
-          "next_date": "21 Nov Sat",
-          "growth": 0
-        },
-        {
-          "name": "BROWN CORTILE",
-          "shows": 1,
-          "price_min": 600,
-          "price_max": 600,
-          "next_date": "21 Nov Sat",
-          "growth": 0
-        },
-        {
-          "name": "GOM 26",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "23 Dec Wed",
-          "growth": 0
-        },
-        {
-          "name": "Basko ft. DJ Sandy",
-          "shows": 1,
-          "price_min": 4000,
-          "price_max": 4000,
-          "next_date": "24 Dec Thu",
-          "growth": null
-        },
-        {
-          "name": "Basko ft. Live Band & DJ Sandy",
-          "shows": 1,
-          "price_min": 4000,
-          "price_max": 8000,
-          "next_date": "25 Dec Fri",
-          "growth": null
-        },
-        {
-          "name": "Basko with Live Music",
-          "shows": 1,
-          "price_min": 1899,
-          "price_max": 2999,
-          "next_date": "25 Dec Fri",
-          "growth": null
-        },
-        {
-          "name": "Buen outdoor",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "26 Dec Sat",
-          "growth": 0
-        },
-        {
-          "name": "Chica",
-          "shows": 1,
-          "price_min": 799,
-          "price_max": 1499,
-          "next_date": "26 Dec Sat",
-          "growth": 0
-        },
-        {
-          "name": "Ebowla Expressway BYOB",
+          "name": "Ayaan & Tushara",
           "shows": 1,
           "price_min": 499,
           "price_max": 499,
-          "next_date": "26 Dec Sat",
-          "growth": null
-        },
-        {
-          "name": "Bad Bard",
-          "shows": 1,
-          "price_min": 299,
-          "price_max": 799,
-          "next_date": "26 Dec Sat",
+          "next_date": "29 Nov Sun",
           "growth": 0
         },
         {
-          "name": "India Music Collective",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "27 Dec Sun",
-          "growth": 0
-        },
-        {
-          "name": "Room Xo",
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "27 Nov Fri",
-          "growth": 0
-        },
-        {
-          "name": "KAI ROOM",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 1999,
-          "next_date": "27 Nov Fri",
-          "growth": 0
-        },
-        {
-          "name": "Beerlin",
-          "shows": 1,
-          "price_min": 1500,
-          "price_max": 1500,
-          "next_date": "27 Nov Fri",
-          "growth": 0
-        },
-        {
-          "name": "Koca",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 30000,
-          "next_date": "27 Nov Fri",
-          "growth": 0
-        },
-        {
-          "name": "Agave Room",
+          "name": "Odeum By Prism",
           "shows": 1,
           "price_min": null,
           "price_max": null,
-          "next_date": "27 Nov Fri",
+          "next_date": "2026-12-19",
           "growth": 0
         },
         {
-          "name": "KAI ROOM, GURGAON",
-          "shows": 1,
-          "price_min": 799,
-          "price_max": 1999,
-          "next_date": "28 Nov Sat",
-          "growth": 0
-        },
-        {
-          "name": "TUBATA",
+          "name": "Gachibowli Outdoor Stadium",
           "shows": 1,
           "price_min": null,
           "price_max": null,
-          "next_date": "28 Nov Sat",
-          "growth": 0
-        },
-        {
-          "name": "Room XO",
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "30 Dec Wed",
-          "growth": 0
-        },
-        {
-          "name": "MOLECULE IFC",
-          "shows": 1,
-          "price_min": 3499,
-          "price_max": 3499,
-          "next_date": "31 Dec Thu",
-          "growth": 0
-        },
-        {
-          "name": "Basko",
-          "shows": 1,
-          "price_min": 8400,
-          "price_max": 8400,
-          "next_date": "31 Dec Thu",
-          "growth": null
-        },
-        {
-          "name": "Talkatora Stadium",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-18",
-          "growth": 0
-        },
-        {
-          "name": "Cyber Hub parking",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-01-31",
-          "growth": 0
-        },
-        {
-          "name": "Jawaharlal Nehru Stadium",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-03-27",
+          "next_date": "2027-05-15",
           "growth": 0
         }
       ],
-      "unlisted_shows": 43
+      "unlisted_shows": 14
     },
     "Mandawa": {
       "total_shows": 2,
@@ -941,7 +941,7 @@
       "unlisted_shows": 1
     },
     "Dehradun": {
-      "total_shows": 5,
+      "total_shows": 6,
       "venues": [
         {
           "name": "Christmas",
@@ -960,7 +960,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 3
+      "unlisted_shows": 4
     },
     "Jaipur": {
       "total_shows": 12,
@@ -976,8 +976,8 @@
         {
           "name": "The LaLiT Jaipur",
           "shows": 1,
-          "price_min": 7000,
-          "price_max": 12000,
+          "price_min": 8260,
+          "price_max": 14160,
           "next_date": "31 Dec Thu",
           "growth": 0
         },
@@ -1083,7 +1083,7 @@
           "price_min": 399,
           "price_max": 399,
           "next_date": "23 Dec Wed",
-          "growth": 1
+          "growth": 0
         },
         {
           "name": "DKG Landcorp",
@@ -1137,8 +1137,16 @@
       "unlisted_shows": 1
     },
     "Guwahati": {
-      "total_shows": 4,
+      "total_shows": 5,
       "venues": [
+        {
+          "name": "Novotel",
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 3999,
+          "next_date": "25 Dec Fri",
+          "growth": null
+        },
         {
           "name": "Guwahati",
           "shows": 1,
