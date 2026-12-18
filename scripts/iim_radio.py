@@ -124,7 +124,10 @@ def resolve_track(kind, sid):
     if kind == "album":
         album_id = sid
     else:
-        albums = _api(f"/artists/{sid}/albums?include_groups=single,album&limit=50")["items"]
+        # Spotify caps this endpoint at limit=10; fetch singles and albums
+        # separately so a busy discography can't hide the newest release.
+        albums = (_api(f"/artists/{sid}/albums?include_groups=single&limit=10")["items"]
+                  + _api(f"/artists/{sid}/albums?include_groups=album&limit=10")["items"])
         if not albums:
             return None, None, set()
         albums.sort(key=lambda a: a.get("release_date", ""), reverse=True)
