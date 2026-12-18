@@ -217,24 +217,15 @@ body.mnav-open .mnav-burger span:nth-child(3){transform:translateY(-7px) rotate(
 
   <div class="eyebrow">Indie Music India</div>
   <h1>Submit your music</h1>
-  <p class="deck">Add yourself to the radar. We track Indian independent artists across YouTube, Spotify, and SoundCloud. No editorial gatekeeping. If you're making independent music, you belong here.</p>
+  <p class="deck">Add yourself to the radar. We track independent artists across YouTube, Spotify, and SoundCloud, with a focus on India. No editorial gatekeeping. If you're making independent music, you belong here.</p>
+  <p class="deck" style="font-size:15px;margin-top:-6px">Outside India? You can submit too. We feature international independent artists in their own <a href="/artists/#international" style="color:var(--pink-text);font-weight:600">International</a> section. Include your Spotify link and where you're based.</p>
 
-  <p class="deck" style="font-size:14px;color:var(--muted)">Currently tracking <strong id="artist-count" style="color:var(--text)">a growing roster of</strong> independent Indian artists on the radar.</p>
 
   <div class="info-box">
     <strong>What happens after you submit</strong>
     New submissions are reviewed weekly. If your YouTube channel or Spotify profile has public listener data, you'll be added to the next data pull. You don't need to do anything else: you'll appear automatically in the Discover and Artists tabs, usually within a week of the next pull. There's no minimum follower count, and there's no confirmation email yet, so your presence on the radar is how you'll know it worked.
   </div>
 
-  <script>
-    fetch('../data/tracked_artists.json', {cache:'no-cache'})
-      .then(r => r.json())
-      .then(d => {
-        const n = Array.isArray(d) ? d.length : (d.total || d.artists?.length || d.count);
-        if (n) document.getElementById('artist-count').textContent = n;
-      })
-      .catch(() => {});
-  </script>
 
   <div class="gform-wrap">
     <iframe

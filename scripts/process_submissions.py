@@ -456,7 +456,7 @@ def main():
         geo_flag = ""
         bio_low = (sub.get("bio") or "").lower()
         if any(k in bio_low for k in ("bulgaria", "portugal", "lisbon", "korea", "seoul", "california", "sweden", "canada", "usa", "uk")):
-            geo_flag = " (mentions a non-India location -- check this is a real India connection, e.g. diaspora)"
+            geo_flag = " (mentions a non-India location -- if not diaspora, move the card to the International section, artists/#international)"
         ai_flag = " (disclosed AI-assisted production)" if "ai" in bio_low and ("suno" in bio_low or "ai-generated" in bio_low or "ai tools" in bio_low) else ""
         # Every feature also goes on IIM Radio (standing rule, 2026-12-17).
         radio_status = add_to_radio(sub.get("spotify"))

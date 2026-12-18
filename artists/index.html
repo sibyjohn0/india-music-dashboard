@@ -68,6 +68,16 @@ footer{display:flex;flex-direction:column;gap:12px;padding:26px 32px;border-top:
 .spotlight-card:first-child::after{content:"Newest";position:absolute;top:-12px;right:-8px;z-index:2;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#241B2E;background:#FF4D8D;border:2px solid #241B2E;border-radius:999px;padding:3px 9px;box-shadow:2px 2px 0 #241B2E;transform:rotate(4deg)}
 .spotlight-card .chart-preview{border-radius:10px}
 .spotlight-section.is-empty{display:none}
+.intl-section{margin:34px 0 8px;padding:24px 22px 26px;border:2px solid #241B2E;border-radius:18px;background:#EDE4FF;box-shadow:6px 6px 0 #241B2E;scroll-margin-top:62px}
+.intl-eyebrow{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#6B3FD4}
+.intl-title{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(21px,3vw,28px);font-weight:800;letter-spacing:-.5px;line-height:1.15;margin:6px 0 4px;text-wrap:balance}
+.intl-sub{font-size:14px;margin:0 0 18px;max-width:640px}
+.intl-empty{border:2px dashed #241B2E;border-radius:12px;background:#fff;padding:20px 22px;max-width:560px}
+.intl-empty h3{font-size:17px;font-weight:800;margin:0 0 6px}
+.intl-empty p{font-size:14px;margin:0 0 12px}
+.intl-grid:not(:empty)+.intl-empty{display:none}
+@media(max-width:600px){.intl-section{padding:22px 14px 24px}}
+
 @media(min-width:1260px){.spotlight-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.spotlight-section{padding-left:16px;padding-right:16px}.spotlight-card{padding:16px 12px}}
 @media(min-width:601px) and (max-width:1259px){.spotlight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .all-title{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(19px,2.6vw,24px);font-weight:800;letter-spacing:-.4px;color:#241B2E;margin:0 0 14px}
@@ -130,6 +140,7 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
     <h1 style="text-wrap:balance">Indie singers &amp; independent artists in India we're listening to</h1>
     <p class="g-lead">The indie singers, bands and producers from across India we keep coming back to. No pay-for-play: every independent artist here is picked on merit, either from our own <a href="/radar.html" style="color:var(--pink-text);font-weight:600">Radar</a> or from artists who reached out directly. Filter by city or genre below, or just search for a name.</p>
     <a href="/submit/" style="display:inline-block;background:#FF4D8D;color:#241B2E;font-weight:800;font-size:13px;padding:9px 18px;border-radius:9px;border:2px solid #241B2E;box-shadow:3px 3px 0 #241B2E;margin-bottom:22px">Submit your music &rarr;</a>
+    <a href="#international" style="display:inline-block;margin:0 0 22px 14px;font-weight:700;font-size:13px;color:var(--pink-text)">International artists &darr;</a>
     <div class="artist-search-bar">
       <input type="text" id="artistSearch" placeholder="Search by name, genre, city or language..." autocomplete="off">
       <span id="artistCount" class="artist-count"></span>
@@ -926,6 +937,18 @@ nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px
           </article>
       </div>
     </div>
+
+    <section class="intl-section" id="international" aria-labelledby="intl-title">
+      <div class="intl-eyebrow">International</div>
+      <h2 class="intl-title" id="intl-title">Independent artists from outside India</h2>
+      <p class="intl-sub">Artists from around the world we're listening to. Same rules as the rest of the page: picked on merit, never paid for.</p>
+      <div class="artist-flat-grid intl-grid"></div>
+      <div class="intl-empty">
+        <h3>Making music outside India?</h3>
+        <p>We're opening this section to independent artists from anywhere. Send us your music with your Spotify link and a line about where you're based.</p>
+        <a href="/submit/" style="display:inline-block;background:#FF4D8D;color:#241B2E;font-weight:800;font-size:14px;padding:10px 20px;border-radius:9px;border:2px solid #241B2E;box-shadow:3px 3px 0 #241B2E">Submit your music &rarr;</a>
+      </div>
+    </section>
 
     <div class="featnote">
       <h3>Featured here?</h3>
