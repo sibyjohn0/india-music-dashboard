@@ -20,10 +20,12 @@ REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "data" / "submissions.json"
 
 SHEET_ID = "1t_WyselEMFH0pBiTaeSvA5e5f8SI17CHIzhS9gA163A"
-RANGE = "Form Responses 1!A2:I"
+RANGE = "Form Responses 1!A2:K"
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
 
-FIELDS = ["timestamp", "email", "bio", "instagram", "spotify", "youtube", "language", "genre", "name"]
+# "based" and "audience" were added to the form on 2026-12-18 (columns J, K);
+# older rows leave them blank.
+FIELDS = ["timestamp", "email", "bio", "instagram", "spotify", "youtube", "language", "genre", "name", "based", "audience"]
 
 
 def main():

@@ -214,6 +214,23 @@ def apply_pill_updates(html, attr, row_marker, deltas, label_for):
     return html
 
 
+INTL_MARKER = '<div class="artist-flat-grid intl-grid">'
+
+
+def insert_intl_card(html, card_html):
+    """Artists based outside India go in /artists/#international, newest first."""
+    idx = html.index(INTL_MARKER) + len(INTL_MARKER)
+    return html[:idx] + card_html + html[idx:]
+
+
+def where_based(sub):
+    """'international', 'diaspora' or '' from the form's 'Where are you based?'."""
+    based = (sub.get("based") or "").lower()
+    if not based.startswith("outside india"):
+        return ""
+    return "diaspora" if "diaspora" in based else "international"
+
+
 def insert_card(html, card_html):
     marker = '<div class="artist-flat-grid">\n'
     idx = html.index(marker) + len(marker)
@@ -409,6 +426,7 @@ def main():
     city_deltas, city_labels = {}, {}
     genre_deltas, genre_labels = {}, {}
     new_spotlight_cards = []
+    intl_cards = []
 
     for sub in new_rows:
         name = (sub.get("name") or "").strip()
@@ -427,6 +445,11 @@ def main():
             continue
 
         city_slug, city_label = pick_city(sub.get("bio"))
+        base = where_based(sub)
+        if base == "diaspora":
+            city_slug, city_label = "diaspora", "Diaspora"
+        elif base == "international":
+            city_slug, city_label = "international", "International"
         genre_slug, genre_label = pick_genre(sub.get("genre"))
         slug = slugify(name)
 
@@ -436,7 +459,10 @@ def main():
         # grid later, when update_spotlight() bumps it out of the SPOTLIGHT_SIZE
         # window. See the 2026-12-04 fix: this used to paste a full second copy
         # into both places, which read as literal duplicate cards on the page.
-        new_spotlight_cards.append(card_html.replace('class="city-card"', 'class="city-card spotlight-card"', 1))
+        if base == "international":
+            intl_cards.append(card_html)
+        else:
+            new_spotlight_cards.append(card_html.replace('class="city-card"', 'class="city-card spotlight-card"', 1))
         featured_count += 1
         new_list_items.append({
             "@type": "ListItem", "position": featured_count,
@@ -453,9 +479,9 @@ def main():
             genre_deltas[genre_slug] = genre_deltas.get(genre_slug, 0) + 1
             genre_labels[genre_slug] = genre_label
 
-        geo_flag = ""
+        geo_flag = " (International section)" if base == "international" else ""
         bio_low = (sub.get("bio") or "").lower()
-        if any(k in bio_low for k in ("bulgaria", "portugal", "lisbon", "korea", "seoul", "california", "sweden", "canada", "usa", "uk")):
+        if not sub.get("based") and any(k in bio_low for k in ("bulgaria", "portugal", "lisbon", "korea", "seoul", "california", "sweden", "canada", "usa", "uk")):
             geo_flag = " (mentions a non-India location -- if not diaspora, move the card to the International section, artists/#international)"
         ai_flag = " (disclosed AI-assisted production)" if "ai" in bio_low and ("suno" in bio_low or "ai-generated" in bio_low or "ai tools" in bio_low) else ""
         # Every feature also goes on IIM Radio (standing rule, 2026-12-17).
@@ -471,10 +497,13 @@ def main():
 
         processed_set.add(sub["timestamp"])
 
-    if new_spotlight_cards:
-        html, bumped_cards = update_spotlight(html, new_spotlight_cards)
-        if bumped_cards:
-            html = insert_card(html, "".join(bumped_cards))
+    if intl_cards:
+        html = insert_intl_card(html, "".join(reversed(intl_cards)))
+    if new_spotlight_cards or intl_cards:
+        if new_spotlight_cards:
+            html, bumped_cards = update_spotlight(html, new_spotlight_cards)
+            if bumped_cards:
+                html = insert_card(html, "".join(bumped_cards))
         items_json = json.dumps(items + new_list_items, ensure_ascii=False)
         html = re.sub(
             r'("ItemList","name":"Featured independent Indian artists","numberOfItems":)\d+(,"itemListElement":)\[.*?\](\}</script>)',
