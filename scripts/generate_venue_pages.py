@@ -358,6 +358,29 @@ def build():
 
     n_pages = 1 + len(cities)
     print(f"generate_venue_pages: wrote {n_pages} pages ({tot_v} venues) to {VDIR}")
+    sync_sitemap([slug for slug, c in cities.items()
+                  if slug in ORIGINAL or c["venue_count"] >= INDEX_MIN_VENUES])
+
+
+def sync_sitemap(indexable_slugs):
+    """A city that graduates past INDEX_MIN_VENUES becomes indexable; add it to
+    sitemap.xml so Google can find it (nothing else adds city URLs). Never
+    removes entries: a city that dips below the bar keeps its sitemap URL and
+    is simply noindexed until it recovers."""
+    sm_path = Path(__file__).resolve().parent.parent / "sitemap.xml"
+    sm = sm_path.read_text()
+    added = []
+    for slug in sorted(indexable_slugs):
+        loc = f"https://indiemusicindia.com/venues/{slug}/"
+        if f"<loc>{loc}</loc>" in sm:
+            continue
+        entry = (f"  <url><loc>{loc}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod>"
+                 "<changefreq>daily</changefreq><priority>0.7</priority></url>\n")
+        sm = sm.replace("</urlset>", entry + "</urlset>")
+        added.append(slug)
+    if added:
+        sm_path.write_text(sm)
+        print(f"generate_venue_pages: added {', '.join(added)} to sitemap.xml")
 
 
 if __name__ == "__main__":
