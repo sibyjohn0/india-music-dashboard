@@ -487,7 +487,10 @@ def main():
         # Every feature also goes on IIM Radio (standing rule, 2026-12-17).
         radio_status = add_to_radio(sub.get("spotify"))
         on_radio = radio_status.startswith(("added", "already"))
-        featured_lines.append(f"- {name}{geo_flag}{ai_flag} [{radio_status}]")
+        where = ""
+        if sub.get("based") or sub.get("audience"):
+            where = f" -- based: {sub.get('based') or '?'}, listeners mostly: {sub.get('audience') or '?'}"
+        featured_lines.append(f"- {name}{where}{geo_flag}{ai_flag} [{radio_status}]")
 
         reel_url = build_reel(slug, name, trimmed_bio(sub.get("bio")), cover_img_url) if cover_img_url else None
 
