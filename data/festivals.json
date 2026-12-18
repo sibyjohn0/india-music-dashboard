@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-17T07:19:09.550675+00:00",
+  "generated_at": "2026-12-18T06:43:00.783826+00:00",
   "counts": {
-    "festivals": 30,
-    "tours": 15,
+    "festivals": 28,
+    "tours": 16,
     "marquee": 14,
-    "international": 9,
+    "international": 8,
     "indian": 36,
-    "new_this_run": 0
+    "new_this_run": 4
   },
   "festivals": [
     {
@@ -596,6 +596,33 @@
       "origin": "indian"
     },
     {
+      "title": "Meerut Christmas Mahotsav",
+      "type": "festival",
+      "key": "meerut christmas mahotsav",
+      "cities": [
+        "Meerut City"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-25",
+          "date_obj": "2026-12-25",
+          "city": "Meerut City",
+          "venue": "",
+          "time": "02:00 PM",
+          "price": "₹299–₹1,200",
+          "url": "https://www.skillboxes.com/events/meerut-christmas-mahotsav-sbluyijg",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-25",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "Structure Music Festival",
       "type": "festival",
       "key": "structure music festival",
@@ -615,97 +642,6 @@
         }
       ],
       "soonest": "2026-12-25",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "Home Festival - 2026",
-      "type": "festival",
-      "key": "home festival",
-      "cities": [
-        "Bardez"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-29",
-          "date_obj": "2026-12-29",
-          "city": "Bardez",
-          "venue": "Vagator",
-          "time": "14:00",
-          "price": "",
-          "url": "https://thumpn.com/event/KA8EB7/home-festival-2026-goa",
-          "source": "thumpn"
-        },
-        {
-          "date": "2026-12-30",
-          "date_obj": "2026-12-30",
-          "city": "Bardez",
-          "venue": "Vagator",
-          "time": "14:00",
-          "price": "",
-          "url": "https://thumpn.com/event/KA8EB7/home-festival-2026-goa",
-          "source": "thumpn"
-        }
-      ],
-      "soonest": "2026-12-29",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "A Festival 2027 – Biggest Open-Air NYE Celebration",
-      "type": "festival",
-      "key": "a festival",
-      "cities": [
-        "Bengaluru"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-31",
-          "date_obj": "2026-12-31",
-          "city": "Bengaluru",
-          "venue": "",
-          "time": "07:00 PM",
-          "price": "₹499–₹3,999",
-          "url": "https://www.skillboxes.com/events/a-festival-2027-biggest-open-air-nye-celebration-sbhtxifw",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-31",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "Jungle Music Festival (JMF)",
-      "type": "festival",
-      "key": "jungle music festival jmf",
-      "cities": [
-        "Indore"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-31",
-          "date_obj": "2026-12-31",
-          "city": "Indore",
-          "venue": "",
-          "time": "07:30 AM",
-          "price": "from ₹1,499",
-          "url": "https://www.skillboxes.com/events/jungle-music-festival-jmf-31st-december-dj-night-new-year-party-in-indore-2027-sbthnfpk",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-31",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -769,33 +705,6 @@
     }
   ],
   "tours": [
-    {
-      "title": "KHALID LIVE IN MUMBAI",
-      "type": "tour",
-      "key": "khalid live in",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-17",
-          "date_obj": "2026-12-17",
-          "city": "Mumbai",
-          "venue": "",
-          "time": "06:00 PM",
-          "price": "₹2,549–₹200,000",
-          "url": "https://www.skillboxes.com/events/khalid-live-in-mumbai-sbnvftfc",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-17",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "international"
-    },
     {
       "title": "Jeremy Zucker Live in Delhi NCR",
       "type": "tour",
@@ -878,6 +787,7 @@
       "key": "faheem abdullah the unbecoming india tour",
       "cities": [
         "Hyderabad",
+        "Mumbai",
         "Pune"
       ],
       "dates": [
@@ -902,10 +812,10 @@
           "source": "thumpn"
         },
         {
-          "date": "2026-12-27",
-          "date_obj": "2026-12-27",
-          "city": "",
-          "venue": "",
+          "date": "2027-02-06",
+          "date_obj": "2027-02-06",
+          "city": "Mumbai",
+          "venue": "Dublin Square, Phoenix Marketcity",
           "time": "18:00",
           "price": "",
           "url": "https://thumpn.com/event/53JZTU/faheem-abdullah-the-unbecoming-india-tour-mumbai-2026",
@@ -1040,6 +950,33 @@
       "origin": "indian"
     },
     {
+      "title": "Paradox x Cosy Box presents & Friends live in Mumbai",
+      "type": "tour",
+      "key": "paradox x cosy box presents friends live in",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-25",
+          "date_obj": "2026-12-25",
+          "city": "Mumbai",
+          "venue": "",
+          "time": "08:00 PM",
+          "price": "₹699–₹1,499",
+          "url": "https://www.skillboxes.com/events/paradox-x-cosy-box-presents-friends-live-in-mumbai-sbmoqkad",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-25",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "The MILF Tour",
       "type": "tour",
       "key": "the milf tour",
@@ -1120,6 +1057,33 @@
           "time": "04:00 PM",
           "price": "₹499–₹1,499",
           "url": "https://www.skillboxes.com/events/flyhigh-band-live-in-concert-sbtpsgwx",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-26",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Naarma x Paradox presents &Friends live in Delhi",
+      "type": "tour",
+      "key": "naarma x paradox presents friends live in",
+      "cities": [
+        "Delhi"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-26",
+          "date_obj": "2026-12-26",
+          "city": "Delhi",
+          "venue": "",
+          "time": "08:00 PM",
+          "price": "from ₹1,000",
+          "url": "https://www.skillboxes.com/events/naarma-x-paradox-presents-friends-live-in-delhi-sblmeteq",
           "source": "skillboxes"
         }
       ],
@@ -1273,20 +1237,20 @@
       "origin": "international"
     }
   ],
-  "new_this_run": [],
+  "new_this_run": [
+    "The Sid Sriram Story",
+    "Meerut Christmas Mahotsav",
+    "Paradox x Cosy Box presents & Friends live in Mumbai",
+    "Naarma x Paradox presents &Friends live in Delhi"
+  ],
   "_all_keys": [
-    "faheem abdullah the unbecoming india tour",
-    "home festival",
-    "casa bacard on tour",
-    "arijit singh india tour",
-    "peter cat recording co",
-    "khalid live in",
     "jeremy zucker live in",
     "the retro festival",
     "dead man s face debut release tour",
     "chaar diwari",
     "spacetech festival arena nye ft mrak",
     "gaia 3 day festival pass",
+    "the sid sriram story",
     "holi utsav",
     "the silent show aerocity canvas utsav gallery",
     "niharika tiwari",
@@ -1303,7 +1267,10 @@
     "heya festival",
     "christmas carnival at novotel",
     "structure music festival",
+    "meerut christmas mahotsav",
+    "paradox x cosy box presents friends live in",
     "baabarr mudacer live",
+    "naarma x paradox presents friends live in",
     "flyhigh band",
     "mixtape presents the gundaraaj tour",
     "the festival of lights",
@@ -1317,6 +1284,13 @@
     "jungle music festival jmf",
     "parvati shangri",
     "last minute india on tour",
+    "faheem abdullah the unbecoming india tour",
+    "home festival",
+    "casa bacard on tour",
+    "arijit singh india tour",
+    "peter cat recording co",
+    "gorillaz the mountain tour",
+    "papon live in concert",
     "sunburn arena ft dj snake",
     "sunburn festival",
     "indian sneaker festival",
@@ -1333,8 +1307,6 @@
     "heritage to harmony mohan brothers live in",
     "sunburn arena ft martin garrix",
     "rekha bhardwaj live in",
-    "gorillaz the mountain tour",
-    "papon live in concert",
     "nh7 weekender",
     "echoes of earth",
     "magnetic fields festival",
