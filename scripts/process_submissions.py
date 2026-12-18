@@ -6,8 +6,9 @@ For each new row in data/submissions.json:
     artist, or if its Spotify link doesn't actually resolve (no verifiable
     released music -- the same bar used manually all along for holds like
     SKY-APE/Deepansh).
-  - Otherwise: insert a new card into artists/index.html, and send the artist
-    the standard feature email immediately via Gmail SMTP.
+  - Otherwise: insert a new card into artists/index.html, add one of their
+    tracks to the IIM Radio Spotify playlist (scripts/iim_radio.py), and send
+    the artist the standard feature email immediately via Gmail SMTP.
 
 Writes a digest (GITHUB_OUTPUT if present, else stdout) listing what was
 auto-featured and what was skipped and why, for the "needs a human" email.
@@ -38,6 +39,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render_feature_card
 import render_feature_endcard
+from iim_radio import PLAYLIST_URL, add_to_radio
 from make_feature_reel import make_reel
 
 SPOTIFY_CLIENT_ID = os.environ.get("SPOTIFY_CLIENT_ID", "")
@@ -354,7 +356,7 @@ def build_reel(slug, name, bio_line, cover_url):
     return f"https://indiemusicindia.com/features/auto/{slug}/reel.mp4"
 
 
-def send_feature_email(to_addr, name, highlight, reel_url=None):
+def send_feature_email(to_addr, name, highlight, reel_url=None, on_radio=False):
     if not GMAIL_USER or not GMAIL_PASS:
         print(f"  (would email {to_addr} but GMAIL creds not set, skipping send)")
         return
@@ -363,13 +365,17 @@ def send_feature_email(to_addr, name, highlight, reel_url=None):
         "\nWant your own version of this, made differently? Just let us know.\n"
         if reel_url else ""
     )
+    radio_line = (
+        f"You're also on IIM Radio, our running Spotify playlist of the artists we feature: {PLAYLIST_URL}\n"
+        if on_radio else ""
+    )
     body = f"""Hi,
 
 {highlight}
 
 You've been featured here: https://indiemusicindia.com/artists/
 Get your badge here as well: https://indiemusicindia.com/featured/
-Follow us on IG and collab with us at https://www.instagram.com/indiemusicindia.co/
+{radio_line}Follow us on IG and collab with us at https://www.instagram.com/indiemusicindia.co/
 If you ever want more than a feature, here's what we do and what it costs: https://indiemusicindia.com/tiers/
 {reel_block}
 Siby"""
@@ -452,13 +458,16 @@ def main():
         if any(k in bio_low for k in ("bulgaria", "portugal", "lisbon", "korea", "seoul", "california", "sweden", "canada", "usa", "uk")):
             geo_flag = " (mentions a non-India location -- check this is a real India connection, e.g. diaspora)"
         ai_flag = " (disclosed AI-assisted production)" if "ai" in bio_low and ("suno" in bio_low or "ai-generated" in bio_low or "ai tools" in bio_low) else ""
-        featured_lines.append(f"- {name}{geo_flag}{ai_flag}")
+        # Every feature also goes on IIM Radio (standing rule, 2026-12-17).
+        radio_status = add_to_radio(sub.get("spotify"))
+        on_radio = radio_status.startswith(("added", "already"))
+        featured_lines.append(f"- {name}{geo_flag}{ai_flag} [{radio_status}]")
 
         reel_url = build_reel(slug, name, trimmed_bio(sub.get("bio")), cover_img_url) if cover_img_url else None
 
         email = (sub.get("email") or "").strip()
         if email and "@" in email:
-            send_feature_email(email, name, trimmed_bio(sub.get("bio")), reel_url)
+            send_feature_email(email, name, trimmed_bio(sub.get("bio")), reel_url, on_radio)
 
         processed_set.add(sub["timestamp"])
 
