@@ -116,7 +116,7 @@ def spotify_ref(url):
     return (m.group(1), m.group(2)) if m else (None, None)
 
 
-def resolve_track(kind, sid):
+def resolve_track(kind, sid, hint=""):
     """Return (track_uri, label, artist_ids) for a Spotify artist/album/track id."""
     if kind == "track":
         t = _api(f"/tracks/{sid}")
@@ -132,6 +132,14 @@ def resolve_track(kind, sid):
             return None, None, set()
         albums.sort(key=lambda a: a.get("release_date", ""), reverse=True)
         album_id = albums[0]["id"]
+        # Prefer the release the artist named in their submission (e.g. the bio
+        # says "Aatishbaaziyan ..."), not just their newest one.
+        hint_low = (hint or "").lower()
+        for a in albums:
+            name = a.get("name", "").lower().split(" (")[0].strip()
+            if len(name) >= 4 and name in hint_low:
+                album_id = a["id"]
+                break
     tracks = _api(f"/albums/{album_id}/tracks?limit=1")["items"]
     if not tracks:
         return None, None, set()
@@ -160,7 +168,7 @@ def playlist_contents():
     return _playlist_uris
 
 
-def add_to_radio(spotify_url):
+def add_to_radio(spotify_url, hint=""):
     """Add one track for this artist/track link. Returns a short status string.
 
     Skips when the track, or any track by the same artist, is
@@ -175,7 +183,7 @@ def add_to_radio(spotify_url):
         uris, artists = playlist_contents()
         if kind == "artist" and sid in artists:
             return "already on IIM Radio"
-        uri, label, track_artists = resolve_track(kind, sid)
+        uri, label, track_artists = resolve_track(kind, sid, hint)
         if not uri:
             return "skipped: no releases found on Spotify"
         if uri in uris or (kind != "artist" and track_artists & artists):
