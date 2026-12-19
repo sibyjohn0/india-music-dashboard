@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T06:43:00.854310+00:00",
+  "generated_at": "2026-12-19T06:20:28.948885+00:00",
   "cities": {
     "mumbai": {
       "name": "Mumbai",
@@ -13,9 +13,9 @@
           "gigs": [
             {
               "name": "Sunburn Festival 2026",
-              "date": "2026-12-18",
+              "date": "2026-12-19",
               "url": "https://in.bookmyshow.com/events/sunburn-festival-2026/ET00498558",
-              "price": "from ₹2,500",
+              "price": "from ₹3,500",
               "source": "bookmyshow"
             },
             {
@@ -23,13 +23,6 @@
               "date": "2027-01-23",
               "url": "https://in.bookmyshow.com/events/lollapalooza-india-2027/ET00513740",
               "price": "from ₹4,499",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Foo Fighters India Tour 2027 - Mumbai",
-              "date": "2027-01-31",
-              "url": "https://in.bookmyshow.com/events/foo-fighters-india-tour-2027-mumbai/ET00502947",
-              "price": "from ₹4,000",
               "source": "bookmyshow"
             },
             {
@@ -47,8 +40,8 @@
               "source": "thumpn"
             }
           ],
-          "shows": 5,
-          "next_date": "2026-12-18"
+          "shows": 4,
+          "next_date": "2026-12-19"
         },
         {
           "name": "High Note",
@@ -61,9 +54,16 @@
               "url": "https://www.skillboxes.com/events/kanchan-daniel-live-at-high-note-sbnluald",
               "price": "from ₹499",
               "source": "skillboxes"
+            },
+            {
+              "name": "2Blue live at High Note - Maximum Rock N Roll",
+              "date": "2026-12-26",
+              "url": "https://www.skillboxes.com/events/2-blue-live-at-high-note-maximum-rock-n-roll-sbpacjoc",
+              "price": "from ₹999",
+              "source": "skillboxes"
             }
           ],
-          "shows": 1,
+          "shows": 2,
           "next_date": "2026-12-19"
         },
         {
@@ -214,39 +214,9 @@
     },
     "delhi": {
       "name": "Delhi",
-      "venue_count": 33,
-      "show_count": 41,
+      "venue_count": 16,
+      "show_count": 19,
       "venues": [
-        {
-          "name": "ShellBeacon Cafe",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Candlelight Sufi Qawwali Baithak",
-              "date": "2026-12-19",
-              "url": "https://in.bookmyshow.com/events/candlelight-sufi-baithak/ET00516682",
-              "price": "from ₹249",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Jam Aur Jazbaat",
-              "date": "2026-12-19",
-              "url": "https://in.bookmyshow.com/events/jam-aur-jazbaat/et3h525o29",
-              "price": "from ₹199",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Candlelight Retro - Karvaan Yaadon Ka",
-              "date": "2026-12-20",
-              "url": "https://in.bookmyshow.com/events/karvaan-yaadon-ka/etj73k5o5k",
-              "price": "from ₹249",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 3,
-          "next_date": "2026-12-19"
-        },
         {
           "name": "Room xo",
           "city": "Delhi",
@@ -278,52 +248,6 @@
           "next_date": "2026-12-25"
         },
         {
-          "name": "Talkatora Indoor Stadium",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "OSHO JAIN - MERE GHAR CHALO",
-              "date": "2026-12-18",
-              "url": "https://in.bookmyshow.com/events/osho-jain-mere-ghar-chalo/et11jbc67e",
-              "price": "from ₹799",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Lakhwinder Wadali Live - Talkatora Stadium Delhi",
-              "date": "2027-01-23",
-              "url": "https://in.bookmyshow.com/events/lakhwinder-wadali-live-talkatora-stadium-delhi/etp364k4fa",
-              "price": "from ₹999",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 2,
-          "next_date": "2026-12-18"
-        },
-        {
-          "name": "Leisure Valley Ground",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Indian Sneaker Festival 2026",
-              "date": "2026-12-19",
-              "url": "https://in.bookmyshow.com/events/indian-sneaker-festival/ET00502163",
-              "price": "from ₹1,750",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Sunburn Arena Ft. Martin Garrix - Delhi NCR",
-              "date": "2027-03-20",
-              "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-martin-garrix-delhi/et603o994q",
-              "price": "from ₹1,750",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 2,
-          "next_date": "2026-12-19"
-        },
-        {
           "name": "India Music Collective",
           "city": "Delhi",
           "area": "",
@@ -345,93 +269,6 @@
           ],
           "shows": 2,
           "next_date": "2026-12-25"
-        },
-        {
-          "name": "Studio XO",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Studio XO : Techno Wali Qawwali by Kunaaal Wason",
-              "date": "2026-12-26",
-              "url": "https://in.bookmyshow.com/events/studio-xo-techno-wali-qawwali-by-kunaaal-wason/ET00490493",
-              "price": "from ₹499",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Studio XO Presents Riyaz Band Live",
-              "date": "2026-12-30",
-              "url": "https://in.bookmyshow.com/events/pokerbaazi-presents-riyaz-band-live/ET00411124",
-              "price": "from ₹499",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 2,
-          "next_date": "2026-12-26"
-        },
-        {
-          "name": "Dirty Good",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Osho Jain Experience | Mere Ghar Chalo - Delhi",
-              "date": "2026-12-18",
-              "url": "https://thumpn.com/event/ZDAZEB/osho-jain-experience-mere-ghar-chalo-delhi",
-              "price": "",
-              "source": "thumpn"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-18"
-        },
-        {
-          "name": "Zorba The Buddha",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Sufi Mastana Mehfil",
-              "date": "2026-12-18",
-              "url": "https://in.bookmyshow.com/events/sufi-mastana-mehfil/ethm1b2a5h",
-              "price": "from ₹1,999",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-18"
-        },
-        {
-          "name": "DoubleTree by Hilton - Baani Square",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Ghazal Night with Lakshay Juyal",
-              "date": "2026-12-19",
-              "url": "https://in.bookmyshow.com/events/ghazal-night-with-lakshay-juyal/etudj5c168",
-              "price": "from ₹825",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-19"
-        },
-        {
-          "name": "Ministry of Daru",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Sufiyana Sham",
-              "date": "2026-12-19",
-              "url": "https://in.bookmyshow.com/events/sufiyana-sham/etu93gw459",
-              "price": "from ₹499",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-19"
         },
         {
           "name": "GOM 26",
@@ -492,22 +329,6 @@
               "url": "https://www.skillboxes.com/events/christmas-brunch-at-basko-with-live-music-sbcwzjdy",
               "price": "₹1,899–₹2,999",
               "source": "skillboxes"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-25"
-        },
-        {
-          "name": "Cricket Ground, Jawaharlal Nehru Stadium",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Aditya Rikhari's Meri Paro India Tour - Delhi",
-              "date": "2026-12-25",
-              "url": "https://in.bookmyshow.com/events/aditya-rikhari-s-meri-paro-india-tour-delhi/et0n1eg33e",
-              "price": "from ₹999",
-              "source": "bookmyshow"
             }
           ],
           "shows": 1,
@@ -594,38 +415,6 @@
           "next_date": "2026-12-26"
         },
         {
-          "name": "Little Theatre Group (LTG) Auditorium",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "DIWANA MUJHSA NAHIN-15",
-              "date": "2026-12-26",
-              "url": "https://in.bookmyshow.com/events/diwana-mujhsa-nahin-15/etz1o2j7z9",
-              "price": "from ₹499",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-26"
-        },
-        {
-          "name": "Drink and Dine by Terrace",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Sufi Night - Live Performance",
-              "date": "2026-12-30",
-              "url": "https://in.bookmyshow.com/events/sufi-night-live-performance/etl7w7u7cs",
-              "price": "from ₹299",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-30"
-        },
-        {
           "name": "MOLECULE IFC",
           "city": "Delhi",
           "area": "",
@@ -674,54 +463,6 @@
           "next_date": "2026-12-31"
         },
         {
-          "name": "Bharat Mandapam",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Rooh The Grand Sufi Night",
-              "date": "2026-12-31",
-              "url": "https://in.bookmyshow.com/events/rooh-the-grand-sufi-night/ett164120m",
-              "price": "from ₹699",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-31"
-        },
-        {
-          "name": "Shri Ram Centre for Performing Arts",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Live in Concert  Lata Asha Geeta",
-              "date": "2027-01-10",
-              "url": "https://in.bookmyshow.com/events/live-in-concert-lata-asha-geeta/et68134v10",
-              "price": "from ₹399",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2027-01-10"
-        },
-        {
-          "name": "Yashobhoomi Convention Center",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Kumar Sanu Live In Concert",
-              "date": "2027-01-16",
-              "url": "https://in.bookmyshow.com/events/kumar-sanu-live-in-concert/ET00500437",
-              "price": "from ₹1,999",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2027-01-16"
-        },
-        {
           "name": "Cyber Hub parking",
           "city": "Delhi",
           "area": "Cyber Hub",
@@ -738,38 +479,6 @@
           "next_date": "2027-01-31"
         },
         {
-          "name": "Amphitheatre, Bharat Mandapam.",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "PREMAM Divine Experience with Rasraj Maharaj",
-              "date": "2027-02-07",
-              "url": "https://in.bookmyshow.com/events/premam-divine-experience-with-rasraj-maharaj/et7r20r14n",
-              "price": "from ₹499",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2027-02-07"
-        },
-        {
-          "name": "Qutub Minar",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Heritage to Harmony : Mohan Brothers Live in Delhi",
-              "date": "2027-02-20",
-              "url": "https://in.bookmyshow.com/events/heritage-to-harmony-mohan-brothers-live/ety8zqln9a",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2027-02-20"
-        },
-        {
           "name": "Jawaharlal Nehru Stadium",
           "city": "Delhi",
           "area": "",
@@ -784,22 +493,6 @@
           ],
           "shows": 1,
           "next_date": "2027-03-27"
-        },
-        {
-          "name": "Plenary Hall Bharat Mandapam",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Rekha Bhardwaj Live in Delhi",
-              "date": "2027-05-22",
-              "url": "https://in.bookmyshow.com/events/rekha-bhardwaj-live-in-delhi/et1p29xz60",
-              "price": "from ₹1,599",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2027-05-22"
         }
       ]
     },
@@ -946,22 +639,6 @@
           "next_date": "2026-12-31"
         },
         {
-          "name": "NICE Grounds",
-          "city": "Bengaluru",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Sunburn Arena ft. DJ Snake",
-              "date": "2026-12-18",
-              "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-dj-snake/ET00514999",
-              "price": "from ₹1,500",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-18"
-        },
-        {
           "name": "DJ Zia and DJ Melvin play HOD CLUB",
           "city": "Bengaluru",
           "area": "",
@@ -1088,6 +765,22 @@
           ],
           "shows": 1,
           "next_date": "2027-01-23"
+        },
+        {
+          "name": "Chowdiah Memorial Hall",
+          "city": "Bengaluru",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Kaushiki Chakraborty Music @ Raag & Rhythm - BLR",
+              "date": "2027-02-28",
+              "url": "https://in.bookmyshow.com/events/kaushiki-chakraborty-music-raag-rhythm-blr/et79n3v0ap",
+              "price": "from ₹799",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-02-28"
         }
       ]
     },
@@ -1132,9 +825,211 @@
     },
     "pune": {
       "name": "Pune",
-      "venue_count": 3,
-      "show_count": 3,
+      "venue_count": 26,
+      "show_count": 32,
       "venues": [
+        {
+          "name": "Yashwantrao Chavan Natyagruha",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Jivalaga - Ek Sangitmay Premkatha",
+              "date": "2026-12-19",
+              "url": "https://in.bookmyshow.com/events/jivalaga-ek-sangitmay-premkatha/et1759ar7b",
+              "price": "from ₹300",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Classics of Mohammed Rafi",
+              "date": "2026-12-20",
+              "url": "https://in.bookmyshow.com/events/classics-of-mohammed-rafi/ettg3exd3m",
+              "price": "from ₹300",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Aggobai Dhaggobai",
+              "date": "2026-12-26",
+              "url": "https://in.bookmyshow.com/events/aggobai-dhaggobai/ET00427461",
+              "price": "from ₹300",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Is Mode Se Jate Hai",
+              "date": "2026-12-27",
+              "url": "https://in.bookmyshow.com/events/is-mode-se-jate-hai/et6c69ge19",
+              "price": "from ₹400",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 4,
+          "next_date": "2026-12-19"
+        },
+        {
+          "name": "Bal Gandharva Rang Mandir",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Awaz Ki Duniya",
+              "date": "2026-12-25",
+              "url": "https://in.bookmyshow.com/events/awaz-ki-duniya/et927m100j",
+              "price": "from ₹200",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Timeless Magic Of Kishore Rajesh Rafi",
+              "date": "2026-12-26",
+              "url": "https://in.bookmyshow.com/events/timeless-magic-of-kishore-rajesh-rafi/et10hh3g12",
+              "price": "from ₹500",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 2,
+          "next_date": "2026-12-25"
+        },
+        {
+          "name": "Ram Krishna More Auditorium",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "The Pancham Legacy",
+              "date": "2027-01-04",
+              "url": "https://in.bookmyshow.com/events/the-pancham-legacy/et94d4d5h4",
+              "price": "from ₹199",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Pancham Forever",
+              "date": "2027-01-30",
+              "url": "https://in.bookmyshow.com/events/pancham-forever/etdv7ht00o",
+              "price": "from ₹299",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 2,
+          "next_date": "2027-01-04"
+        },
+        {
+          "name": "Pandit Farms",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Kaushiki Chakraborty- Remembering the Divas",
+              "date": "2027-02-19",
+              "url": "https://in.bookmyshow.com/events/kaushiki-chakraborty-remembering-the-divas/etx3bcbspg",
+              "price": "from ₹500",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Rekha Bhardwaj Live in Pune",
+              "date": "2027-02-20",
+              "url": "https://in.bookmyshow.com/events/rekha-bhardwaj-live-in-pune/ET00523175",
+              "price": "from ₹499",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 2,
+          "next_date": "2027-02-19"
+        },
+        {
+          "name": "Elpro City Square",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "THE CITY FESTIVAL 5.0 - SUNANDA SHARMA LIVE",
+              "date": "2026-12-19",
+              "url": "https://in.bookmyshow.com/events/the-city-festival-5-0-sunanda-sharma-live/et729vtk14",
+              "price": "from ₹699",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-19"
+        },
+        {
+          "name": "The FML Lounge, Kalyani Nagar",
+          "city": "Pune",
+          "area": "Kalyani Nagar",
+          "gigs": [
+            {
+              "name": "Qawwali,Sufi & Shayari - Mehfil e Shaam",
+              "date": "2026-12-19",
+              "url": "https://in.bookmyshow.com/events/qawwali-sufi-shayari-mehfil-e-shaam/etu2528h26",
+              "price": "from ₹3,000",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-19"
+        },
+        {
+          "name": "Shisha Cafe",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "LATIN NIGHT BY SWARg",
+              "date": "2026-12-19",
+              "url": "https://in.bookmyshow.com/events/latin-night-by-swarg/et0r6sybb6",
+              "price": "from ₹385",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-19"
+        },
+        {
+          "name": "S.M.Joshi Socialist Foundation, Navi Peth",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Vintage - Timeless Black & White Classics",
+              "date": "2026-12-19",
+              "url": "https://in.bookmyshow.com/events/vintage-timeless-black-white-classics/etlptoe20c",
+              "price": "from ₹250",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-19"
+        },
+        {
+          "name": "FC Road Social",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Jamming Night",
+              "date": "2026-12-19",
+              "url": "https://in.bookmyshow.com/events/pookie-jams-the-premium-jamming-experience/ET00461172",
+              "price": "from ₹299",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-19"
+        },
+        {
+          "name": "The Orange, Art and Book Cafe",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "BOLLYWOOD UNWIND Live",
+              "date": "2026-12-20",
+              "url": "https://in.bookmyshow.com/events/beyond-mehfil-live/ET00481255",
+              "price": "from ₹450",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-20"
+        },
         {
           "name": "XCLUSIVE",
           "city": "Pune",
@@ -1150,6 +1045,22 @@
           ],
           "shows": 1,
           "next_date": "2026-12-24"
+        },
+        {
+          "name": "1BHK Superbar",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "XMAS AFFAIR",
+              "date": "2026-12-25",
+              "url": "https://in.bookmyshow.com/events/xmas-affair/etshm083v3",
+              "price": "from ₹499",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-25"
         },
         {
           "name": "Ballr - Pune",
@@ -1168,6 +1079,54 @@
           "next_date": "2026-12-25"
         },
         {
+          "name": "Pivo Garten",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Jamwithvibe: Endless Jamming Vibe",
+              "date": "2026-12-26",
+              "url": "https://in.bookmyshow.com/events/jamwithvibe-jam-at-effingut/ET00506067",
+              "price": "from ₹300",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-26"
+        },
+        {
+          "name": "Vintage Comedy Club",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "LETS JAM 73 WITH OJAS JOSHI",
+              "date": "2026-12-26",
+              "url": "https://in.bookmyshow.com/events/lets-jam-73-with-ojas-joshi/et3h3qj12s",
+              "price": "from ₹399",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-26"
+        },
+        {
+          "name": "Hyatt",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Carvaan Live: Best Love Songs at Hyatt Pune",
+              "date": "2026-12-27",
+              "url": "https://in.bookmyshow.com/events/carvaan-live-best-love-songs-at-hyatt-pune/ET00524136",
+              "price": "from ₹1,399",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-27"
+        },
+        {
           "name": "Backspace Pune",
           "city": "Pune",
           "area": "",
@@ -1182,244 +1141,158 @@
           ],
           "shows": 1,
           "next_date": "2026-12-30"
+        },
+        {
+          "name": "MIT - WPU Campus",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Swarazankar Music Festival",
+              "date": "2027-01-07",
+              "url": "https://in.bookmyshow.com/events/swarazankar-music-festival/ET00516365",
+              "price": "from ₹500",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-07"
+        },
+        {
+          "name": "Courtiers Club",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Open Mic and Jamming",
+              "date": "2027-01-09",
+              "url": "https://in.bookmyshow.com/events/open-mic-and-jamming/ettng6t488",
+              "price": "from ₹299",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-09"
+        },
+        {
+          "name": "Jyotsna Bhole Sabhagruha",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Ghazalnama - A Ghazal Baithak",
+              "date": "2027-01-10",
+              "url": "https://in.bookmyshow.com/events/ghazalnama-a-ghazal-baithak/et08co5g59",
+              "price": "from ₹999",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-10"
+        },
+        {
+          "name": "Sunny`s World",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "GOE 2027 Live in Concert",
+              "date": "2027-01-15",
+              "url": "https://in.bookmyshow.com/events/goe-2027-live-in-concert/etz4z7zt7c",
+              "price": "from ₹1,299",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-15"
+        },
+        {
+          "name": "Amanora Mall, Oasis Lawn",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Gurdas Maan (Pride of Punjab)Live in Concert Pune",
+              "date": "2027-01-16",
+              "url": "https://in.bookmyshow.com/events/gurdas-maan-prideof-punjab-live-in-concert-pune/ET00523599",
+              "price": "from ₹999",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-16"
+        },
+        {
+          "name": "Ganesh Hall",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Pune Ghazal Diaries",
+              "date": "2027-01-17",
+              "url": "https://in.bookmyshow.com/events/pune-ghazal-diaries/etj0o806o1",
+              "price": "from ₹100",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-17"
+        },
+        {
+          "name": "Phoenix Avenue Of Stars, Viman Nagar",
+          "city": "Pune",
+          "area": "Viman Nagar",
+          "gigs": [
+            {
+              "name": "Lakhwinder Wadali India Tour - Pune",
+              "date": "2027-01-31",
+              "url": "https://in.bookmyshow.com/events/lakhwinder-wadali-india-tour-pune/ET00514012",
+              "price": "from ₹499",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-31"
+        },
+        {
+          "name": "Liberty Square, Phoenix Avenue of Stars",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Baayan - Dil Ki Baat",
+              "date": "2027-02-06",
+              "url": "https://in.bookmyshow.com/events/baayan-dil-ki-baat/etg44q3170",
+              "price": "from ₹999",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-02-06"
+        },
+        {
+          "name": "M.E.S. Auditorium",
+          "city": "Pune",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Aman Ki Baat",
+              "date": "2027-03-28",
+              "url": "https://in.bookmyshow.com/events/aman-ki-baat/et42syu0h4",
+              "price": "from ₹299",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-03-28"
         }
       ]
     },
     "goa": {
       "name": "Goa",
-      "venue_count": 16,
-      "show_count": 26,
+      "venue_count": 4,
+      "show_count": 4,
       "venues": [
-        {
-          "name": "D-Dropp Hammerzz Vagaator",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Tales Of Tomorrow Live at Hammerzz D-Dropp",
-              "date": "2026-12-18",
-              "url": "https://in.bookmyshow.com/events/tales-of-tomorrow-live-at-hammerzz-d-dropp/ET00524208",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Santa's Afterparty Ft. Aadya at Hammerzz D-Dropp",
-              "date": "2026-12-25",
-              "url": "https://in.bookmyshow.com/events/santa-s-afterparty-ft-aadya-at-hammerzz-d-dropp/etn10y90h6",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Afterall Live at Hammerzz D-Dropp",
-              "date": "2026-12-29",
-              "url": "https://in.bookmyshow.com/events/afterall-live-at-d-dropp-hammerzz/etym6heew5",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 3,
-          "next_date": "2026-12-18"
-        },
-        {
-          "name": "Hammerzz Nightclub",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Mix Tape Ft. Madoc at Hammerzz",
-              "date": "2026-12-23",
-              "url": "https://in.bookmyshow.com/events/mix-tape-ft-madoc-at-hammerzz/etqfehns77",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "The Jingle Shot Ft. Lemon at Hammerzz Goa",
-              "date": "2026-12-25",
-              "url": "https://in.bookmyshow.com/events/the-jingle-shot-ft-lemon-at-hammerzz-goa/et9106276l",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "MADMEN Live at Hammerzz Goa",
-              "date": "2026-12-28",
-              "url": "https://in.bookmyshow.com/events/madmen-live-at-hammerzz-goa/ET00512839",
-              "price": "from ₹2,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 3,
-          "next_date": "2026-12-23"
-        },
-        {
-          "name": "UNVRS Club, Vagator",
-          "city": "Goa",
-          "area": "Vagator",
-          "gigs": [
-            {
-              "name": "DJ CHETAS LIVE AT UNVRS GOA",
-              "date": "2026-12-18",
-              "url": "https://in.bookmyshow.com/events/dj-chetas-live-at-unvrs-goa/ET00515434",
-              "price": "from ₹4,000",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "DJ Ganesh Live Performance - UNVRS Goa",
-              "date": "2026-12-20",
-              "url": "https://in.bookmyshow.com/events/dj-ganesh-live-performance-unvrs-goa/ET00506507",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 2,
-          "next_date": "2026-12-18"
-        },
-        {
-          "name": "Saltamontes - Garden Cafe and Bar",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Braz Gonsalves Legacy Collective",
-              "date": "2026-12-18",
-              "url": "https://in.bookmyshow.com/events/braz-gonsalves-legacy-collective/et16efylb2",
-              "price": "from ₹400",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Joopy Rooster Live",
-              "date": "2026-12-20",
-              "url": "https://in.bookmyshow.com/events/joopy-rooster-live/etj7ggajeu",
-              "price": "from ₹400",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 2,
-          "next_date": "2026-12-18"
-        },
-        {
-          "name": "Salud",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "ANDREW LIVE  SALUD",
-              "date": "2026-12-19",
-              "url": "https://in.bookmyshow.com/events/andrew-live-salud/etqk95r5k6",
-              "price": "from ₹1,199",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "XANDR - LENA STORM - GAME ONN - SALUD VAGATOR GOA",
-              "date": "2026-12-20",
-              "url": "https://in.bookmyshow.com/events/xandr-lena-storm-game-onn-salud-vagator-goa/etoz443915",
-              "price": "from ₹1,199",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 2,
-          "next_date": "2026-12-19"
-        },
-        {
-          "name": "Vagalumme Nightclub",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "ALL NIGHT WEEKENDER FT. DJ NIKITA, VAGALUMME, GOA",
-              "date": "2026-12-20",
-              "url": "https://in.bookmyshow.com/events/all-night-weekender-ft-dj-nikita-vagalumme-goa/et1fl0549g",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Countdown to 2027 ft. DJ Esha @ Vagalumme, Goa",
-              "date": "2026-12-31",
-              "url": "https://in.bookmyshow.com/events/countdown-to-2027-ft-dj-esha-vagalumme-goa/et9e26v554",
-              "price": "from ₹2,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 2,
-          "next_date": "2026-12-20"
-        },
-        {
-          "name": "HOUSE OF CHAPORA",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Bassline Travellers 74.0 Night To Sunrise",
-              "date": "2026-12-20",
-              "url": "https://in.bookmyshow.com/events/bassline-travellers-74-0-night-to-sunrise/etrxkm10b4",
-              "price": "from ₹1,100",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Once in A Xmoon ft.Xompax live",
-              "date": "2026-12-25",
-              "url": "https://in.bookmyshow.com/events/once-in-a-xmoon-ft-xompax-live/ET00524991",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 2,
-          "next_date": "2026-12-20"
-        },
-        {
-          "name": "Thalassa Beach Boutique Resort",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Satellite Beachside - 10th Anniversary Edition",
-              "date": "2027-01-02",
-              "url": "https://in.bookmyshow.com/events/satellite-beachside-10th-anniversary-edition/etz4c5716f",
-              "price": "from ₹2,950",
-              "source": "bookmyshow"
-            },
-            {
-              "name": "Goa Sunsplash 2027",
-              "date": "2027-01-16",
-              "url": "https://www.district.in/events/goa-sunsplash-2027-jan15-2027",
-              "price": "from ₹4,999",
-              "source": "district"
-            }
-          ],
-          "shows": 2,
-          "next_date": "2027-01-02"
-        },
-        {
-          "name": "Artistry",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Nash at Artistry, Goa",
-              "date": "2026-12-18",
-              "url": "https://in.bookmyshow.com/events/nash-at-artistry-goa/et02h538t2",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-18"
-        },
-        {
-          "name": "Hammerzz Makarena",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Pop That Cherry - Christmas Edition at Makarena",
-              "date": "2026-12-25",
-              "url": "https://in.bookmyshow.com/events/pop-that-cherry-christmas-edition-at-makarena/et665n49y2",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-25"
-        },
         {
           "name": "PSY 30.0",
           "city": "Goa",
@@ -1453,54 +1326,6 @@
           "next_date": "2026-12-26"
         },
         {
-          "name": "Las Olas",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "DJ Sunny Leone at Las Olas Beach Club",
-              "date": "2026-12-26",
-              "url": "https://in.bookmyshow.com/events/dj-sunny-leone-at-las-olas-beach-club/et523016kq",
-              "price": "from ₹1,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-26"
-        },
-        {
-          "name": "RROV",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Francis Mercier @ GATE NO 3 Goa",
-              "date": "2026-12-27",
-              "url": "https://in.bookmyshow.com/events/francis-mercier-rrov-goa/et00lu07q3",
-              "price": "from ₹2,250",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-27"
-        },
-        {
-          "name": "Dynamo",
-          "city": "Goa",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Offweek India",
-              "date": "2026-12-28",
-              "url": "https://in.bookmyshow.com/events/offweek-india/ET00522554",
-              "price": "from ₹2,000",
-              "source": "bookmyshow"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-28"
-        },
-        {
           "name": "Sunrises",
           "city": "Goa",
           "area": "",
@@ -1515,14 +1340,212 @@
           ],
           "shows": 1,
           "next_date": "2027-01-02"
+        },
+        {
+          "name": "Thalassa Beach Boutique Resort",
+          "city": "Goa",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Goa Sunsplash 2027",
+              "date": "2027-01-16",
+              "url": "https://www.district.in/events/goa-sunsplash-2027-jan15-2027",
+              "price": "from ₹4,999",
+              "source": "district"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-16"
         }
       ]
     },
     "kolkata": {
       "name": "Kolkata",
-      "venue_count": 3,
-      "show_count": 3,
+      "venue_count": 18,
+      "show_count": 28,
       "venues": [
+        {
+          "name": "Kala Mandir Auditorium",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Ami Ek Jajabor - Bhupen Hazarika Centenary Tribute",
+              "date": "2026-12-20",
+              "url": "https://in.bookmyshow.com/events/ami-ek-jajabor-bhupen-hazarika-centenary-tribute/et048243m3",
+              "price": "from ₹299",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "RANJANA FT. ANJAN DUTT & BAND LIVE",
+              "date": "2026-12-25",
+              "url": "https://in.bookmyshow.com/events/ranjana-ft-anjan-dutt-band-live/ET00509463",
+              "price": "from ₹799",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Rabindranath er Gaan e Kabir Suman Live",
+              "date": "2026-12-26",
+              "url": "https://in.bookmyshow.com/events/rabindranath-er-gaan-e-kabir-suman-live/eti6hirif3",
+              "price": "from ₹499",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Onyo Gaaner Sondhe",
+              "date": "2027-02-07",
+              "url": "https://in.bookmyshow.com/events/onyo-gaaner-sondhe/ET00507846",
+              "price": "from ₹600",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 4,
+          "next_date": "2026-12-20"
+        },
+        {
+          "name": "Dhono Dhanyo Auditorium",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Osho Jain Experience | Mere Ghar Chalo - Kolkata",
+              "date": "2026-12-27",
+              "url": "https://thumpn.com/event/7UHDPR/osho-jain-experience-mere-ghar-chalo-kolkata",
+              "price": "",
+              "source": "thumpn"
+            },
+            {
+              "name": "Gotilo India Tour ft. Aditya Gadhvi - Kolkata",
+              "date": "2027-02-20",
+              "url": "https://in.bookmyshow.com/events/gotilo-india-tour-ft-aditya-gadhvi-kolkata/et284c96e4",
+              "price": "from ₹1,000",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Lakhwinder Wadali India Tour - Kolkata",
+              "date": "2027-03-27",
+              "url": "https://in.bookmyshow.com/events/lakhwinder-wadali-india-tour-kolkata/ET00514014",
+              "price": "from ₹399",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 3,
+          "next_date": "2026-12-27"
+        },
+        {
+          "name": "Someplace Else",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Chandrabindoo Live at Someplace Else Kolkata",
+              "date": "2026-12-19",
+              "url": "https://in.bookmyshow.com/events/chandrabindoo-live-at-someplace-else-kolkata/et6c267h99",
+              "price": "from ₹750",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "La Bamba Like at Someplace Else",
+              "date": "2026-12-31",
+              "url": "https://in.bookmyshow.com/events/la-bamba-like-at-someplace-else/et0hx01344",
+              "price": "from ₹1,799",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 2,
+          "next_date": "2026-12-19"
+        },
+        {
+          "name": "Wafira",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Saturday Night Ft. Dj Dark Knight",
+              "date": "2026-12-19",
+              "url": "https://in.bookmyshow.com/events/saturday-night-ft-dj-dark-knight/etax2z896p",
+              "price": "from ₹2,000",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Christmas Night ft. Dj Neha",
+              "date": "2026-12-24",
+              "url": "https://in.bookmyshow.com/events/christmas-night-ft-dj-neha/etzvp6d979",
+              "price": "from ₹2,000",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 2,
+          "next_date": "2026-12-19"
+        },
+        {
+          "name": "LITT Experience",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Saturday Night Ft. Dj Aarmash",
+              "date": "2026-12-19",
+              "url": "https://in.bookmyshow.com/events/saturday-night-ft-dj-aarmash/etzu47126c",
+              "price": "from ₹2,000",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Christmas Eve with Dj Kayra",
+              "date": "2026-12-24",
+              "url": "https://in.bookmyshow.com/events/christmas-eve-with-dj-kayra/et4049l998",
+              "price": "from ₹2,000",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 2,
+          "next_date": "2026-12-19"
+        },
+        {
+          "name": "GD Birla Sabhaghar",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Ek Poushali Jalsa",
+              "date": "2027-01-09",
+              "url": "https://in.bookmyshow.com/events/ek-poushali-jalsa/ET00522059",
+              "price": "from ₹499",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "25 Periye Goutam Ghosal",
+              "date": "2027-01-30",
+              "url": "https://in.bookmyshow.com/events/25-periye-goutam-ghosal/etkhhdz0er",
+              "price": "from ₹500",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 2,
+          "next_date": "2027-01-09"
+        },
+        {
+          "name": "Biswa Bangla Convention Centre",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Usha Uthup Live in Concert",
+              "date": "2027-02-27",
+              "url": "https://in.bookmyshow.com/events/usha-uthup-live-in-concert/etbkl8j5hp",
+              "price": "from ₹999",
+              "source": "bookmyshow"
+            },
+            {
+              "name": "Rekha Bhardwaj Live in Kolkata",
+              "date": "2027-03-27",
+              "url": "https://in.bookmyshow.com/events/rekha-bhardwaj-live-in-kolkata/ET00521453",
+              "price": "from ₹999",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 2,
+          "next_date": "2027-02-27"
+        },
         {
           "name": "Vivekananda Yuba Bharati Krirangan",
           "city": "Kolkata",
@@ -1538,6 +1561,54 @@
           ],
           "shows": 1,
           "next_date": "2026-12-19"
+        },
+        {
+          "name": "Red Xpress",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Soul string",
+              "date": "2026-12-19",
+              "url": "https://in.bookmyshow.com/events/soul-string/et87t3v4g7",
+              "price": "from ₹1,099",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-19"
+        },
+        {
+          "name": "Kolkata Centre for Creativity",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Raghu Dixit and Hooliganism Live",
+              "date": "2026-12-20",
+              "url": "https://in.bookmyshow.com/events/raghu-dixit-and-hooliganism-live/ET00519768",
+              "price": "from ₹499",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-20"
+        },
+        {
+          "name": "Reality",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Jingle & Jam Ft. The Indie Jams",
+              "date": "2026-12-20",
+              "url": "https://in.bookmyshow.com/events/jingle-jam-ft-the-indie-jams/et0i5g955c",
+              "price": "from ₹100",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-20"
         },
         {
           "name": "The Calcutta Listening Club",
@@ -1556,20 +1627,100 @@
           "next_date": "2026-12-24"
         },
         {
-          "name": "Dhono Dhanyo Auditorium",
+          "name": "The Lords and Barons",
           "city": "Kolkata",
           "area": "",
           "gigs": [
             {
-              "name": "Osho Jain Experience | Mere Ghar Chalo - Kolkata",
-              "date": "2026-12-27",
-              "url": "https://thumpn.com/event/7UHDPR/osho-jain-experience-mere-ghar-chalo-kolkata",
-              "price": "",
-              "source": "thumpn"
+              "name": "Shibaprasad & Co. - \" Bochhor Sesher Gaan \"",
+              "date": "2026-12-26",
+              "url": "https://in.bookmyshow.com/events/shibaprasad-co-bochhor-sesher-gaan/etldpb5282",
+              "price": "from ₹299",
+              "source": "bookmyshow"
             }
           ],
           "shows": 1,
-          "next_date": "2026-12-27"
+          "next_date": "2026-12-26"
+        },
+        {
+          "name": "Tantra, The Park Hotel",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "ONCE UPON A TIME IN MEXICO - Tantra New Year's Eve",
+              "date": "2026-12-31",
+              "url": "https://in.bookmyshow.com/events/once-upon-a-time-in-mexico-tantra-new-year-s-eve/et0t2l4bj6",
+              "price": "from ₹2,999",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2026-12-31"
+        },
+        {
+          "name": "The Cave Studio",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "The Sound of a Vanished Era",
+              "date": "2027-01-02",
+              "url": "https://in.bookmyshow.com/events/the-sound-of-a-vanished-era/ET00515400",
+              "price": "from ₹300",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-02"
+        },
+        {
+          "name": "Nazrul Mancha",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Surer Setu - Usha Uthup, Rupam, Rituparana",
+              "date": "2027-01-16",
+              "url": "https://in.bookmyshow.com/events/surer-setu-bridge-of-melodies/etums6705d",
+              "price": "from ₹499",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-16"
+        },
+        {
+          "name": "Behala Sarat Sadan",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Sangitanjali - Season 2",
+              "date": "2027-01-17",
+              "url": "https://in.bookmyshow.com/events/sangitanjali-season-2/etzg9o797v",
+              "price": "from ₹300",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-01-17"
+        },
+        {
+          "name": "Biswa Bangla Mela Prangan",
+          "city": "Kolkata",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Sunburn Arena Ft. Martin Garrix - Kolkata",
+              "date": "2027-03-17",
+              "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-martin-garrix-kolkata/etn04w19py",
+              "price": "from ₹1,750",
+              "source": "bookmyshow"
+            }
+          ],
+          "shows": 1,
+          "next_date": "2027-03-17"
         }
       ]
     },
@@ -1636,8 +1787,8 @@
     },
     "chandigarh": {
       "name": "Chandigarh",
-      "venue_count": 2,
-      "show_count": 2,
+      "venue_count": 1,
+      "show_count": 1,
       "venues": [
         {
           "name": "SOCIAL",
@@ -1654,22 +1805,6 @@
           ],
           "shows": 1,
           "next_date": "2026-12-23"
-        },
-        {
-          "name": "DKG Landcorp",
-          "city": "Chandigarh",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Arijit Singh India Tour - Chandigarh",
-              "date": "2027-01-23",
-              "url": "https://thumpn.com/event/ZV3P85/arijit-singh-india-tour-chandigarh",
-              "price": "",
-              "source": "thumpn"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2027-01-23"
         }
       ]
     }
