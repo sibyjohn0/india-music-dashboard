@@ -178,7 +178,7 @@ def build(g):
   <div class="footer-links">
     <a href="/">Home</a><a href="/programme/">Programme</a><a href="/about/">About</a>
     <a href="/radar.html">Radar</a><a href="/live/">Live</a><a href="/venues/">Venues</a>
-    <a href="/reviewers/">Reviewers</a><a href="/answers/">Answers</a>
+    <a href="/reviewers/">Reviewers</a><a href="/playlists/">Playlists</a><a href="/answers/">Answers</a>
   </div>
   <div>Built by Siby John and Karishma Changroth · Free to use</div>
 </footer>

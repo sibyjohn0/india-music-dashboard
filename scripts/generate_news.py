@@ -154,7 +154,7 @@ nav.js-primnav a{{font-size:22px!important;font-weight:700!important;padding:14p
   <div class="footer-logo">◉ Indie Music India</div>
   <div class="footer-links">
     <a href="/">Home</a><a href="/programme/">Programme</a><a href="/radar.html">Radar</a>
-    <a href="/reviewers/">Reviewers</a><a href="/industry/">Industry</a><a href="/answers/">Answers</a>
+    <a href="/reviewers/">Reviewers</a><a href="/playlists/">Playlists</a><a href="/industry/">Industry</a><a href="/answers/">Answers</a>
     <a href="https://instagram.com/indiemusicindia.co" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div>News aggregated from public RSS feeds, headlines link to the original source. Built by Siby John and Karishma Changroth.</div>
