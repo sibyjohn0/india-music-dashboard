@@ -67,6 +67,7 @@ GENRE_MAP = {
     "electronic": ("electronic", "Electronic"),
     "r&b / soul": ("r-b-soul", "R&B / Soul"),
     "rock / alt": ("alt-rock", "Alt rock"),
+    "indie rock": ("alt-rock", "Alt rock"),
     "folk / acoustic": ("folk", "Folk"),
 }
 
