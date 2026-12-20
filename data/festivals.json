@@ -1,45 +1,14 @@
 {
-  "generated_at": "2026-12-19T06:20:28.880136+00:00",
+  "generated_at": "2026-12-20T06:20:40.021366+00:00",
   "counts": {
-    "festivals": 29,
+    "festivals": 28,
     "tours": 14,
     "marquee": 14,
-    "international": 7,
+    "international": 6,
     "indian": 36,
-    "new_this_run": 8
+    "new_this_run": 1
   },
   "festivals": [
-    {
-      "title": "Sunburn Festival",
-      "type": "festival",
-      "key": "sunburn festival",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-19",
-          "date_obj": "2026-12-19",
-          "city": "Mumbai",
-          "venue": "Mahalaxmi Race Course",
-          "time": "",
-          "price": "from ₹3,500",
-          "url": "https://in.bookmyshow.com/events/sunburn-festival-2026/ET00498558",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2026-12-19",
-      "marquee": true,
-      "official_url": "https://www.sunburn.in/",
-      "ig": "sunburnfestival",
-      "season": "December",
-      "tags": [
-        "edm",
-        "dance"
-      ],
-      "home_city": "Goa",
-      "origin": "international"
-    },
     {
       "title": "Lollapalooza India",
       "type": "festival",
@@ -69,6 +38,37 @@
         "multi-genre"
       ],
       "home_city": "Mumbai",
+      "origin": "international"
+    },
+    {
+      "title": "Sunburn Festival",
+      "type": "festival",
+      "key": "sunburn arena ft martin garrix",
+      "cities": [
+        "Kolkata"
+      ],
+      "dates": [
+        {
+          "date": "2027-03-17",
+          "date_obj": "2027-03-17",
+          "city": "Kolkata",
+          "venue": "Biswa Bangla Mela Prangan",
+          "time": "",
+          "price": "from ₹1,750",
+          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-martin-garrix-kolkata/etn04w19py",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2027-03-17",
+      "marquee": true,
+      "official_url": "https://www.sunburn.in/",
+      "ig": "sunburnfestival",
+      "season": "December",
+      "tags": [
+        "edm",
+        "dance"
+      ],
+      "home_city": "Goa",
       "origin": "international"
     },
     {
@@ -323,33 +323,6 @@
         "outdoor"
       ],
       "home_city": "Ziro, Arunachal Pradesh",
-      "origin": "indian"
-    },
-    {
-      "title": "THE CITY FESTIVAL 5.0 - SUNANDA SHARMA LIVE",
-      "type": "festival",
-      "key": "the city festival 5 0",
-      "cities": [
-        "Pune"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-19",
-          "date_obj": "2026-12-19",
-          "city": "Pune",
-          "venue": "Elpro City Square",
-          "time": "",
-          "price": "from ₹699",
-          "url": "https://in.bookmyshow.com/events/the-city-festival-5-0-sunanda-sharma-live/et729vtk14",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2026-12-19",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
       "origin": "indian"
     },
     {
@@ -687,6 +660,33 @@
       "origin": "indian"
     },
     {
+      "title": "SPACETECH FESTIVAL ARENA NYE Ft. MRAK",
+      "type": "festival",
+      "key": "spacetech festival arena nye ft mrak",
+      "cities": [
+        "Bengaluru"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-31",
+          "date_obj": "2026-12-31",
+          "city": "Bengaluru",
+          "venue": "",
+          "time": "04:00 PM",
+          "price": "₹2,000–₹7,500",
+          "url": "https://www.skillboxes.com/events/spacetech-arena-nye-sbzwfcok",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-31",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "Johnnie&Co Music Festival Ft.Charlie Puth & Ellie",
       "type": "festival",
       "key": "johnnie co music festival ft charlie puth ellie",
@@ -712,123 +712,9 @@
       "season": "",
       "tags": [],
       "origin": "international"
-    },
-    {
-      "title": "Sunburn Arena Ft. Martin Garrix",
-      "type": "festival",
-      "key": "sunburn arena ft martin garrix",
-      "cities": [
-        "Kolkata"
-      ],
-      "dates": [
-        {
-          "date": "2027-03-17",
-          "date_obj": "2027-03-17",
-          "city": "Kolkata",
-          "venue": "Biswa Bangla Mela Prangan",
-          "time": "",
-          "price": "from ₹1,750",
-          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-martin-garrix-kolkata/etn04w19py",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2027-03-17",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "international"
     }
   ],
   "tours": [
-    {
-      "title": "Diljit Dosanjh - RuPay Aura India Tour, Kolkata",
-      "type": "tour",
-      "key": "diljit dosanjh",
-      "cities": [
-        "Kolkata",
-        "Ludhiana"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-19",
-          "date_obj": "2026-12-19",
-          "city": "Kolkata",
-          "venue": "Vivekananda Yuba Bharati Krirangan",
-          "time": "",
-          "price": "from ₹499",
-          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-kolkata/et47y8p05r",
-          "source": "bookmyshow"
-        },
-        {
-          "date": "2026-12-31",
-          "date_obj": "2026-12-31",
-          "city": "Ludhiana",
-          "venue": "PAU",
-          "time": "",
-          "price": "from ₹3,999",
-          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-ludhiana/etrzql3555",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2026-12-19",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "Faheem Abdullah: The Unbecoming India Tour",
-      "type": "tour",
-      "key": "faheem abdullah the unbecoming india tour",
-      "cities": [
-        "Hyderabad",
-        "Mumbai",
-        "Pune"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-19",
-          "date_obj": "2026-12-19",
-          "city": "Hyderabad",
-          "venue": "Odeum By Prism",
-          "time": "20:00",
-          "price": "",
-          "url": "https://thumpn.com/event/BPFCQF/faheem-abdullah-the-unbecoming-india-tour-hyderabad-2026",
-          "source": "thumpn"
-        },
-        {
-          "date": "2026-12-25",
-          "date_obj": "2026-12-25",
-          "city": "Pune",
-          "venue": "Ballr - Pune",
-          "time": "20:30",
-          "price": "",
-          "url": "https://thumpn.com/event/VM69WP/faheem-abdullah-the-unbecoming-india-tour-pune-2026",
-          "source": "thumpn"
-        },
-        {
-          "date": "2027-02-06",
-          "date_obj": "2027-02-06",
-          "city": "Mumbai",
-          "venue": "Dublin Square, Phoenix Marketcity",
-          "time": "18:00",
-          "price": "",
-          "url": "https://thumpn.com/event/53JZTU/faheem-abdullah-the-unbecoming-india-tour-mumbai-2026",
-          "source": "thumpn"
-        }
-      ],
-      "soonest": "2026-12-19",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
     {
       "title": "Dead Man’s Face Debut Release Tour",
       "type": "tour",
@@ -952,6 +838,71 @@
         }
       ],
       "soonest": "2026-12-24",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Lychy Jelly India Tour",
+      "type": "tour",
+      "key": "lychy jelly india tour",
+      "cities": [
+        "Delhi"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-24",
+          "date_obj": "2026-12-24",
+          "city": "Delhi",
+          "venue": "",
+          "time": "09:00 PM",
+          "price": "from ₹799",
+          "url": "https://www.skillboxes.com/events/lychy-jelly-india-tour-new-delhi-sbsdbnlh",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-24",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
+      "title": "Faheem Abdullah: The Unbecoming India Tour",
+      "type": "tour",
+      "key": "faheem abdullah the unbecoming india tour",
+      "cities": [
+        "Mumbai",
+        "Pune"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-25",
+          "date_obj": "2026-12-25",
+          "city": "Pune",
+          "venue": "Ballr - Pune",
+          "time": "20:30",
+          "price": "",
+          "url": "https://thumpn.com/event/VM69WP/faheem-abdullah-the-unbecoming-india-tour-pune-2026",
+          "source": "thumpn"
+        },
+        {
+          "date": "2027-02-06",
+          "date_obj": "2027-02-06",
+          "city": "Mumbai",
+          "venue": "Dublin Square, Phoenix Marketcity",
+          "time": "18:00",
+          "price": "",
+          "url": "https://thumpn.com/event/53JZTU/faheem-abdullah-the-unbecoming-india-tour-mumbai-2026",
+          "source": "thumpn"
+        }
+      ],
+      "soonest": "2026-12-25",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -1221,14 +1172,7 @@
     }
   ],
   "new_this_run": [
-    "THE CITY FESTIVAL 5.0 - SUNANDA SHARMA LIVE",
-    "Swarazankar Music Festival",
-    "GOE 2027 Live in Concert",
-    "Gurdas Maan (Pride of Punjab)Live in Concert Pune",
-    "Lakhwinder Wadali India Tour",
-    "Gotilo India Tour ft. Aditya Gadhvi",
-    "Usha Uthup Live in Concert",
-    "Shankar Ehsaan Loy Live In Concert Pune"
+    "Lychy Jelly India Tour"
   ],
   "_all_keys": [
     "jeremy zucker live in",
@@ -1245,6 +1189,7 @@
     "ocha music festival volume iv",
     "new year carnival ft shiva choudhary",
     "after dark ft monika starling live in",
+    "lychy jelly india tour",
     "anam cara festival",
     "no limits tour",
     "the milf tour",
@@ -1271,8 +1216,6 @@
     "parvati shangri",
     "last minute india on tour",
     "diljit dosanjh",
-    "sunburn festival",
-    "the city festival 5 0",
     "swarazankar music festival",
     "goe live in concert",
     "gurdas maan pride of punjab live in concert",
