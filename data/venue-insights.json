@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-20T06:03:54.639040+00:00",
-  "snapshot_date": "2026-12-20",
+  "generated_at": "2026-12-21T07:04:56.071074+00:00",
+  "snapshot_date": "2026-12-21",
   "cities": {
     "Kolkata": {
-      "total_shows": 36,
+      "total_shows": 33,
       "venues": [
         {
           "name": "Kala Mandir Auditorium",
-          "shows": 4,
-          "price_min": 299,
+          "shows": 3,
+          "price_min": 499,
           "price_max": 799,
-          "next_date": "2026-12-20",
-          "growth": null
+          "next_date": "2026-12-25",
+          "growth": -1
         },
         {
           "name": "Dhono Dhanyo Auditorium",
@@ -19,7 +19,7 @@
           "price_min": 399,
           "price_max": 1000,
           "next_date": "2026-12-27",
-          "growth": 2
+          "growth": 0
         },
         {
           "name": "Venue To Be Announced",
@@ -27,7 +27,7 @@
           "price_min": 13,
           "price_max": 399,
           "next_date": "2026-12-27",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "GD Birla Sabhaghar",
@@ -35,7 +35,7 @@
           "price_min": 499,
           "price_max": 500,
           "next_date": "2027-01-09",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Biswa Bangla Convention Centre",
@@ -43,7 +43,7 @@
           "price_min": 999,
           "price_max": 999,
           "next_date": "2027-02-27",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "The Calcutta Listening Club",
@@ -54,28 +54,12 @@
           "growth": 0
         },
         {
-          "name": "Kolkata Centre for Creativity",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "2026-12-20",
-          "growth": null
-        },
-        {
-          "name": "Reality",
-          "shows": 1,
-          "price_min": 100,
-          "price_max": 100,
-          "next_date": "2026-12-20",
-          "growth": null
-        },
-        {
           "name": "LITT Experience",
           "shows": 1,
           "price_min": 2000,
           "price_max": 2000,
           "next_date": "2026-12-24",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Wafira",
@@ -83,7 +67,7 @@
           "price_min": 2000,
           "price_max": 2000,
           "next_date": "2026-12-24",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "The Lords and Barons",
@@ -91,7 +75,7 @@
           "price_min": 299,
           "price_max": 299,
           "next_date": "2026-12-26",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Tantra, The Park Hotel",
@@ -99,7 +83,7 @@
           "price_min": 2999,
           "price_max": 2999,
           "next_date": "2026-12-31",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Someplace Else",
@@ -107,7 +91,7 @@
           "price_min": 1799,
           "price_max": 1799,
           "next_date": "2026-12-31",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "The Cave Studio",
@@ -115,7 +99,7 @@
           "price_min": 300,
           "price_max": 300,
           "next_date": "2027-01-02",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Nazrul Mancha",
@@ -123,7 +107,7 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "2027-01-16",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Behala Sarat Sadan",
@@ -131,7 +115,7 @@
           "price_min": 300,
           "price_max": 300,
           "next_date": "2027-01-17",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Biswa Bangla Mela Prangan",
@@ -139,7 +123,7 @@
           "price_min": 1750,
           "price_max": 1750,
           "next_date": "2027-03-17",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Venue to be announced",
@@ -169,23 +153,23 @@
       "unlisted_shows": 7
     },
     "Pune": {
-      "total_shows": 44,
+      "total_shows": 42,
       "venues": [
-        {
-          "name": "Yashwantrao Chavan Natyagruha",
-          "shows": 3,
-          "price_min": 300,
-          "price_max": 400,
-          "next_date": "2026-12-20",
-          "growth": null
-        },
         {
           "name": "Bal Gandharva Rang Mandir",
           "shows": 2,
           "price_min": 200,
           "price_max": 500,
           "next_date": "2026-12-25",
-          "growth": null
+          "growth": 0
+        },
+        {
+          "name": "Yashwantrao Chavan Natyagruha",
+          "shows": 2,
+          "price_min": 300,
+          "price_max": 400,
+          "next_date": "2026-12-26",
+          "growth": -1
         },
         {
           "name": "Ram Krishna More Auditorium",
@@ -193,7 +177,7 @@
           "price_min": 199,
           "price_max": 299,
           "next_date": "2027-01-04",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Pandit Farms",
@@ -201,15 +185,7 @@
           "price_min": 499,
           "price_max": 500,
           "next_date": "2027-02-19",
-          "growth": null
-        },
-        {
-          "name": "The Orange, Art and Book Cafe",
-          "shows": 1,
-          "price_min": 450,
-          "price_max": 450,
-          "next_date": "2026-12-20",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "1BHK Superbar",
@@ -217,7 +193,7 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "2026-12-25",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Pivo Garten",
@@ -225,7 +201,7 @@
           "price_min": 300,
           "price_max": 300,
           "next_date": "2026-12-26",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Vintage Comedy Club",
@@ -233,7 +209,7 @@
           "price_min": 399,
           "price_max": 399,
           "next_date": "2026-12-26",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Hyatt",
@@ -241,7 +217,7 @@
           "price_min": 1399,
           "price_max": 1399,
           "next_date": "2026-12-27",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "MIT - WPU Campus",
@@ -249,7 +225,7 @@
           "price_min": 500,
           "price_max": 500,
           "next_date": "2027-01-07",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Courtiers Club",
@@ -257,7 +233,7 @@
           "price_min": 299,
           "price_max": 299,
           "next_date": "2027-01-09",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Jyotsna Bhole Sabhagruha",
@@ -265,7 +241,7 @@
           "price_min": 999,
           "price_max": 999,
           "next_date": "2027-01-10",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Sunny`s World",
@@ -273,7 +249,7 @@
           "price_min": 1299,
           "price_max": 1299,
           "next_date": "2027-01-15",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Amanora Mall, Oasis Lawn",
@@ -281,7 +257,7 @@
           "price_min": 999,
           "price_max": 999,
           "next_date": "2027-01-16",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Ganesh Hall",
@@ -289,7 +265,7 @@
           "price_min": 100,
           "price_max": 100,
           "next_date": "2027-01-17",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Phoenix Avenue Of Stars, Viman Nagar",
@@ -297,7 +273,7 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "2027-01-31",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Liberty Square, Phoenix Avenue of Stars",
@@ -305,7 +281,7 @@
           "price_min": 999,
           "price_max": 999,
           "next_date": "2027-02-06",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Venue To Be Announced",
@@ -313,7 +289,7 @@
           "price_min": 999,
           "price_max": 999,
           "next_date": "2027-03-06",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "M.E.S. Auditorium",
@@ -321,7 +297,7 @@
           "price_min": 299,
           "price_max": 299,
           "next_date": "2027-03-28",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "XCLUSIVE",
@@ -359,13 +335,13 @@
           "price_min": 3999,
           "price_max": 3999,
           "next_date": "2026-12-31",
-          "growth": null
+          "growth": 0
         }
       ],
       "unlisted_shows": 0
     },
     "Mumbai": {
-      "total_shows": 56,
+      "total_shows": 54,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -373,7 +349,7 @@
           "price_min": 4499,
           "price_max": 4499,
           "next_date": "2027-01-23",
-          "growth": -1
+          "growth": 0
         },
         {
           "name": "Jio World Garden",
@@ -472,7 +448,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 41
+      "unlisted_shows": 39
     },
     "Nashik": {
       "total_shows": 1,
@@ -483,13 +459,13 @@
           "price_min": 2900,
           "price_max": 2900,
           "next_date": "2027-02-06",
-          "growth": null
+          "growth": 0
         }
       ],
       "unlisted_shows": 0
     },
     "Bangalore": {
-      "total_shows": 117,
+      "total_shows": 116,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -521,7 +497,7 @@
           "price_min": 799,
           "price_max": 799,
           "next_date": "2027-02-28",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "District Arena @ Terraform",
@@ -660,10 +636,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 72
+      "unlisted_shows": 71
     },
     "Goa": {
-      "total_shows": 51,
+      "total_shows": 55,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -671,7 +647,7 @@
           "price_min": 4999,
           "price_max": 4999,
           "next_date": "2027-01-16",
-          "growth": -1
+          "growth": 0
         },
         {
           "name": "Sunrises",
@@ -698,7 +674,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 47
+      "unlisted_shows": 51
     },
     "India": {
       "total_shows": 1,
@@ -714,22 +690,8 @@
       ],
       "unlisted_shows": 0
     },
-    "Chandigarh": {
-      "total_shows": 7,
-      "venues": [
-        {
-          "name": "SOCIAL",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "27 Nov Fri",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 6
-    },
     "Delhi": {
-      "total_shows": 77,
+      "total_shows": 84,
       "venues": [
         {
           "name": "BROWN CORTILE",
@@ -737,14 +699,6 @@
           "price_min": 600,
           "price_max": 5000,
           "next_date": "21 Nov Sat",
-          "growth": 0
-        },
-        {
-          "name": "India Music Collective",
-          "shows": 2,
-          "price_min": 499,
-          "price_max": 699,
-          "next_date": "25 Dec Fri",
           "growth": 0
         },
         {
@@ -852,6 +806,14 @@
           "growth": 0
         },
         {
+          "name": "India Music Collective",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "27 Dec Sun",
+          "growth": -1
+        },
+        {
           "name": "Room Xo",
           "shows": 1,
           "price_min": 999,
@@ -940,7 +902,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 47
+      "unlisted_shows": 55
     },
     "Guwahati": {
       "total_shows": 6,
@@ -1049,7 +1011,7 @@
       "unlisted_shows": 4
     },
     "Jaipur": {
-      "total_shows": 12,
+      "total_shows": 13,
       "venues": [
         {
           "name": "Jaipur",
@@ -1084,7 +1046,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 8
+      "unlisted_shows": 9
     },
     "Chennai": {
       "total_shows": 3,
@@ -1142,7 +1104,7 @@
           "name": "SOCIAL",
           "shows": 2,
           "price_min": 399,
-          "price_max": 399,
+          "price_max": 999,
           "next_date": "23 Dec Wed",
           "growth": 0
         }
@@ -1153,6 +1115,20 @@
       "total_shows": 1,
       "venues": [],
       "unlisted_shows": 1
+    },
+    "Chandigarh": {
+      "total_shows": 6,
+      "venues": [
+        {
+          "name": "SOCIAL",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "27 Nov Fri",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 5
     },
     "Ahmedabad": {
       "total_shows": 3,
@@ -1295,28 +1271,6 @@
       ],
       "unlisted_shows": 1
     },
-    "Vadodara": {
-      "total_shows": 2,
-      "venues": [
-        {
-          "name": "THE EROS CAFE (akota)",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-20",
-          "growth": 0
-        },
-        {
-          "name": "Pandit Deendayal Upadhyay Auditorium, Vadodara",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-02-13",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
     "Siliguri": {
       "total_shows": 1,
       "venues": [
@@ -1452,6 +1406,20 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-02-12",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Vadodara": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Pandit Deendayal Upadhyay Auditorium, Vadodara",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-13",
           "growth": 0
         }
       ],

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-20T06:20:40.021366+00:00",
+  "generated_at": "2026-12-21T07:21:09.555967+00:00",
   "counts": {
-    "festivals": 28,
-    "tours": 14,
+    "festivals": 27,
+    "tours": 15,
     "marquee": 14,
     "international": 6,
     "indian": 36,
-    "new_this_run": 1
+    "new_this_run": 4
   },
   "festivals": [
     {
@@ -45,21 +45,21 @@
       "type": "festival",
       "key": "sunburn arena ft martin garrix",
       "cities": [
-        "Kolkata"
+        "Mumbai"
       ],
       "dates": [
         {
-          "date": "2027-03-17",
-          "date_obj": "2027-03-17",
-          "city": "Kolkata",
-          "venue": "Biswa Bangla Mela Prangan",
+          "date": "2027-03-21",
+          "date_obj": "2027-03-21",
+          "city": "Mumbai",
+          "venue": "MMRDA Grounds",
           "time": "",
           "price": "from ₹1,750",
-          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-martin-garrix-kolkata/etn04w19py",
+          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-martin-garrix-mumbai/et3f4m680d",
           "source": "bookmyshow"
         }
       ],
-      "soonest": "2027-03-17",
+      "soonest": "2027-03-21",
       "marquee": true,
       "official_url": "https://www.sunburn.in/",
       "ig": "sunburnfestival",
@@ -660,33 +660,6 @@
       "origin": "indian"
     },
     {
-      "title": "SPACETECH FESTIVAL ARENA NYE Ft. MRAK",
-      "type": "festival",
-      "key": "spacetech festival arena nye ft mrak",
-      "cities": [
-        "Bengaluru"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-31",
-          "date_obj": "2026-12-31",
-          "city": "Bengaluru",
-          "venue": "",
-          "time": "04:00 PM",
-          "price": "₹2,000–₹7,500",
-          "url": "https://www.skillboxes.com/events/spacetech-arena-nye-sbzwfcok",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-31",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
       "title": "Johnnie&Co Music Festival Ft.Charlie Puth & Ellie",
       "type": "festival",
       "key": "johnnie co music festival ft charlie puth ellie",
@@ -716,62 +689,13 @@
   ],
   "tours": [
     {
-      "title": "Dead Man’s Face Debut Release Tour",
-      "type": "tour",
-      "key": "dead man s face debut release tour",
-      "cities": [
-        "Bengaluru",
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-20",
-          "date_obj": "2026-12-20",
-          "city": "Bengaluru",
-          "venue": "",
-          "time": "09:30 PM",
-          "price": "₹499–₹899",
-          "url": "https://www.skillboxes.com/events/dead-man-s-face-debut-release-tour-bengaluru-sbxqyczi",
-          "source": "skillboxes"
-        },
-        {
-          "date": "2026-12-23",
-          "date_obj": "2026-12-23",
-          "city": "Mumbai",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "",
-          "url": "https://www.skillboxes.com/events/dead-man-s-face-debut-release-tour-mumbai-sbzaidpw",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-20",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "Jeremy Zucker Live in Bengaluru",
+      "title": "Jeremy Zucker Live in Mumbai",
       "type": "tour",
       "key": "jeremy zucker live in",
       "cities": [
-        "Bengaluru",
         "Mumbai"
       ],
       "dates": [
-        {
-          "date": "2026-12-20",
-          "date_obj": "2026-12-20",
-          "city": "Bengaluru",
-          "venue": "",
-          "time": "06:00 PM",
-          "price": "₹2,499–₹5,999",
-          "url": "https://www.skillboxes.com/events/jeremy-zucker-live-in-bengaluru-debut-india-tour-2026-sbkkuxwo",
-          "source": "skillboxes"
-        },
         {
           "date": "2026-12-21",
           "date_obj": "2026-12-21",
@@ -783,7 +707,7 @@
           "source": "skillboxes"
         }
       ],
-      "soonest": "2026-12-20",
+      "soonest": "2026-12-21",
       "marquee": false,
       "official_url": "",
       "ig": "",
@@ -819,6 +743,33 @@
       "origin": "international"
     },
     {
+      "title": "Dead Man’s Face Debut Release Tour",
+      "type": "tour",
+      "key": "dead man s face debut release tour",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-23",
+          "date_obj": "2026-12-23",
+          "city": "Mumbai",
+          "venue": "",
+          "time": "08:00 PM",
+          "price": "",
+          "url": "https://www.skillboxes.com/events/dead-man-s-face-debut-release-tour-mumbai-sbzaidpw",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-23",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "After Dark ft. Monika Starling live in Gurugram",
       "type": "tour",
       "key": "after dark ft monika starling live in",
@@ -846,6 +797,33 @@
       "origin": "indian"
     },
     {
+      "title": "Francis Mercier - Live in Mumbai",
+      "type": "tour",
+      "key": "francis mercier",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-24",
+          "date_obj": "2026-12-24",
+          "city": "Mumbai",
+          "venue": "Infinity Ballroom, Fairmont Hotel",
+          "time": "",
+          "price": "from ₹3,000",
+          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-francis-mercier-mumbai/et9p0150f2",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2026-12-24",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "Lychy Jelly India Tour",
       "type": "tour",
       "key": "lychy jelly india tour",
@@ -859,7 +837,7 @@
           "city": "Delhi",
           "venue": "",
           "time": "09:00 PM",
-          "price": "from ₹799",
+          "price": "from ₹499",
           "url": "https://www.skillboxes.com/events/lychy-jelly-india-tour-new-delhi-sbsdbnlh",
           "source": "skillboxes"
         }
@@ -1172,11 +1150,13 @@
     }
   ],
   "new_this_run": [
-    "Lychy Jelly India Tour"
+    "Mad Dawg Tour",
+    "Francis Mercier - Live in Mumbai",
+    "Kumar Sanu Live In Concert",
+    "Agam Live in Mumbai"
   ],
   "_all_keys": [
     "jeremy zucker live in",
-    "dead man s face debut release tour",
     "chaar diwari",
     "spacetech festival arena nye ft mrak",
     "gaia 3 day festival pass",
@@ -1186,6 +1166,7 @@
     "niharika tiwari",
     "afro yoki tour",
     "shuffleverse boutique music festival",
+    "dead man s face debut release tour",
     "ocha music festival volume iv",
     "new year carnival ft shiva choudhary",
     "after dark ft monika starling live in",
@@ -1210,22 +1191,18 @@
     "hentai cameraman live in",
     "karan kanchan s kitty party india tour",
     "rainburn adrift in india tour",
+    "mad dawg tour",
     "benny dayal live in",
     "a festival",
     "jungle music festival jmf",
     "parvati shangri",
     "last minute india on tour",
+    "francis mercier",
     "diljit dosanjh",
-    "swarazankar music festival",
-    "goe live in concert",
-    "gurdas maan pride of punjab live in concert",
+    "kumar sanu live in concert",
     "lollapalooza india",
-    "lakhwinder wadali india tour",
     "johnnie co music festival ft charlie puth ellie",
-    "gotilo india tour ft aditya gadhvi",
-    "rekha bhardwaj live in",
-    "usha uthup live in concert",
-    "shankar ehsaan loy live in concert",
+    "agam live in",
     "sunburn arena ft martin garrix",
     "faheem abdullah the unbecoming india tour",
     "home festival",
