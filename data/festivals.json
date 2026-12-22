@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-21T07:21:09.555967+00:00",
+  "generated_at": "2026-12-22T07:45:26.982728+00:00",
   "counts": {
-    "festivals": 27,
-    "tours": 15,
+    "festivals": 28,
+    "tours": 14,
     "marquee": 14,
     "international": 6,
     "indian": 36,
-    "new_this_run": 4
+    "new_this_run": 1
   },
   "festivals": [
     {
@@ -515,9 +515,9 @@
       "origin": "indian"
     },
     {
-      "title": "Structure Music Festival",
+      "title": "Strcture Music Festival",
       "type": "festival",
-      "key": "structure music festival",
+      "key": "strcture music festival",
       "cities": [
         "Mandawa"
       ],
@@ -660,6 +660,33 @@
       "origin": "indian"
     },
     {
+      "title": "SPACETECH FESTIVAL ARENA NYE Ft. MRAK",
+      "type": "festival",
+      "key": "spacetech festival arena nye ft mrak",
+      "cities": [
+        "Bengaluru"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-31",
+          "date_obj": "2026-12-31",
+          "city": "Bengaluru",
+          "venue": "",
+          "time": "04:00 PM",
+          "price": "₹2,000–₹7,500",
+          "url": "https://www.skillboxes.com/events/spacetech-arena-nye-sbzwfcok",
+          "source": "skillboxes"
+        }
+      ],
+      "soonest": "2026-12-31",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "Johnnie&Co Music Festival Ft.Charlie Puth & Ellie",
       "type": "festival",
       "key": "johnnie co music festival ft charlie puth ellie",
@@ -688,33 +715,6 @@
     }
   ],
   "tours": [
-    {
-      "title": "Jeremy Zucker Live in Mumbai",
-      "type": "tour",
-      "key": "jeremy zucker live in",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-21",
-          "date_obj": "2026-12-21",
-          "city": "Mumbai",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "₹1,999–₹2,999",
-          "url": "https://www.skillboxes.com/events/jeremy-zucker-live-in-mumbai-debut-india-tour-2026-sbxsyehy",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-21",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
     {
       "title": "AFRO YOKI TOUR",
       "type": "tour",
@@ -873,7 +873,7 @@
           "date": "2027-02-06",
           "date_obj": "2027-02-06",
           "city": "Mumbai",
-          "venue": "Dublin Square, Phoenix Marketcity",
+          "venue": "Dublin Square, Phoenix Marketcity, Mumbai",
           "time": "18:00",
           "price": "",
           "url": "https://thumpn.com/event/53JZTU/faheem-abdullah-the-unbecoming-india-tour-mumbai-2026",
@@ -1150,13 +1150,10 @@
     }
   ],
   "new_this_run": [
-    "Mad Dawg Tour",
-    "Francis Mercier - Live in Mumbai",
-    "Kumar Sanu Live In Concert",
-    "Agam Live in Mumbai"
+    "Strcture Music Festival"
   ],
   "_all_keys": [
-    "jeremy zucker live in",
+    "strcture music festival",
     "chaar diwari",
     "spacetech festival arena nye ft mrak",
     "gaia 3 day festival pass",
@@ -1178,7 +1175,6 @@
     "christmas carnival ft alfaaz",
     "heya festival",
     "christmas carnival at novotel",
-    "structure music festival",
     "meerut christmas mahotsav",
     "paradox x cosy box presents friends live in",
     "baabarr mudacer live",
