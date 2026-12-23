@@ -1309,13 +1309,13 @@
   },
   "2026-12": {
     "month": "2026-12",
-    "snapshots": 21,
-    "last_snapshot_at": "2026-12-22T07:28:07.470654+00:00",
+    "snapshots": 22,
+    "last_snapshot_at": "2026-12-23T07:01:47.184241+00:00",
     "total_videos": 225,
-    "total_artists": 394,
-    "new_artists_seen": 385,
+    "total_artists": 402,
+    "new_artists_seen": 393,
     "median_score": 65,
-    "median_views": 3748,
+    "median_views": 3274,
     "top_artists": [
       {
         "name": "Sanathan Shree Krishnan",
@@ -1391,31 +1391,31 @@
     "fastest_growing": [
       {
         "name": "MRSU MUSIC",
-        "views_gained": 681308,
+        "views_gained": 839092,
         "genre": "Hip Hop / Rap",
         "language": "Kannada"
       },
       {
+        "name": "Jazz Grik",
+        "views_gained": 634115,
+        "genre": "Folk / Acoustic",
+        "language": "English"
+      },
+      {
         "name": "Heart_Beatz",
-        "views_gained": 420536,
+        "views_gained": 437969,
         "genre": "R&B / Soul",
         "language": "Tamil"
       },
       {
-        "name": "Neeraj Madhav",
-        "views_gained": 164440,
-        "genre": "Hip Hop / Rap",
-        "language": "Malayalam"
-      },
-      {
         "name": "Son Diego Jr",
-        "views_gained": 157062,
+        "views_gained": 181117,
         "genre": "Rock / Alt",
         "language": "Bengali"
       },
       {
         "name": "MV MUSIC & MOVIES",
-        "views_gained": 138284,
+        "views_gained": 141515,
         "genre": "Hip Hop / Rap",
         "language": "Telugu"
       }
@@ -1427,27 +1427,27 @@
       ],
       [
         "Folk / Acoustic",
-        48
+        47
       ],
       [
         "Hip Hop / Rap",
-        42
+        43
       ],
       [
         "R&B / Soul",
         26
       ],
       [
-        "Electronic",
-        14
-      ],
-      [
         "Classical/Fusion",
-        13
+        14
       ],
       [
         "Lo-Fi",
         12
+      ],
+      [
+        "Electronic",
+        11
       ],
       [
         "Rock / Alt",
@@ -1455,11 +1455,11 @@
       ],
       [
         "Indie Pop",
-        4
+        5
       ],
       [
         "Jazz / Blues",
-        3
+        4
       ]
     ],
     "language_breakdown": [
@@ -1476,11 +1476,19 @@
         25
       ],
       [
+        "Malayalam",
+        25
+      ],
+      [
         "Bengali",
         25
       ],
       [
         "Punjabi",
+        25
+      ],
+      [
+        "Marathi",
         25
       ],
       [
@@ -1490,51 +1498,44 @@
       [
         "English",
         25
-      ],
-      [
-        "Malayalam",
-        25
-      ],
-      [
-        "Marathi",
-        25
       ]
     ],
     "city_shows": {
-      "Mumbai": 78,
+      "Mumbai": 80,
       "Ludhiana": 1,
       "NCPA.": 1,
       "Mahalaxmi Race Course": 1,
       "NCPA": 1,
-      "Goa": 56,
-      "Bangalore": 117,
+      "Goa": 57,
+      "Bangalore": 125,
       "Kolkata": 13,
       "India": 1,
-      "Delhi": 85,
+      "Delhi": 86,
       "Guwahati": 6,
+      "Mandawa": 1,
       "Lucknow": 3,
       "Calicut": 1,
       "Hyderabad": 15,
       "Hoshiarpur": 1,
       "Secunderabad": 1,
-      "Dehradun": 6,
+      "Dehradun": 7,
       "Jaipur": 13,
       "Pune": 20,
       "Chennai": 3,
-      "Kochi": 6,
+      "Kochi": 7,
       "Dubak": 1,
       "Mohali": 3,
       "Mysuru": 1,
-      "Chandigarh": 6,
+      "Chandigarh": 7,
       "Ahmedabad": 3,
       "Bir Khas": 1,
-      "Mandawa": 1,
       "Meerut City": 1,
       "Kasol": 4,
       "Varanasi": 3,
       "Delag": 1,
       "Meghalaya": 1,
       "Indore": 4,
+      "Rohtak": 1,
       "Shimla": 1,
       "Udaipur": 2,
       "Siliguri": 1,
@@ -1553,6 +1554,6 @@
       "Bhopal": 1
     },
     "top_city": "Bangalore",
-    "total_shows": 477
+    "total_shows": 493
   }
 }

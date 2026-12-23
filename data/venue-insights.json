@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-22T07:28:57.413096+00:00",
-  "snapshot_date": "2026-12-22",
+  "generated_at": "2026-12-23T07:02:42.418441+00:00",
+  "snapshot_date": "2026-12-23",
   "cities": {
     "Mumbai": {
-      "total_shows": 78,
+      "total_shows": 80,
       "venues": [
         {
           "name": "The Grand Theatre, NMACC",
@@ -11,7 +11,7 @@
           "price_min": 950,
           "price_max": 1500,
           "next_date": "2026-12-26",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Shanmukhananda Hall",
@@ -19,7 +19,7 @@
           "price_min": 299,
           "price_max": 1299,
           "next_date": "2027-01-02",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Mahalaxmi Race Course",
@@ -35,7 +35,7 @@
           "price_min": 200,
           "price_max": 500,
           "next_date": "2026-12-26",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "MMRDA Grounds",
@@ -43,7 +43,15 @@
           "price_min": 1499,
           "price_max": 1750,
           "next_date": "2027-01-10",
-          "growth": null
+          "growth": 0
+        },
+        {
+          "name": "antiSOCIAL,",
+          "shows": 2,
+          "price_min": 499,
+          "price_max": 999,
+          "next_date": "24 Dec Thu",
+          "growth": 1
         },
         {
           "name": "Infinity Ballroom, Fairmont Hotel",
@@ -51,7 +59,7 @@
           "price_min": 3000,
           "price_max": 3000,
           "next_date": "2026-12-24",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Aum Life",
@@ -59,7 +67,7 @@
           "price_min": 1800,
           "price_max": 1800,
           "next_date": "2026-12-24",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Fairmont",
@@ -67,7 +75,7 @@
           "price_min": 3250,
           "price_max": 3250,
           "next_date": "2026-12-26",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Yashwant Natya Mandir",
@@ -75,7 +83,7 @@
           "price_min": 300,
           "price_max": 300,
           "next_date": "2026-12-27",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Rasa- The Stage",
@@ -83,7 +91,7 @@
           "price_min": 459,
           "price_max": 459,
           "next_date": "2026-12-27",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Vishnudas Bhave Natyagruha",
@@ -91,7 +99,7 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "2027-01-01",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Nehru Centre Auditorium, Worli",
@@ -99,7 +107,7 @@
           "price_min": 1000,
           "price_max": 1000,
           "next_date": "2027-01-08",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "St. Andrews Auditorium",
@@ -107,7 +115,7 @@
           "price_min": 500,
           "price_max": 500,
           "next_date": "2027-01-09",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Antisocial - Lower Parel",
@@ -115,7 +123,7 @@
           "price_min": 999,
           "price_max": 999,
           "next_date": "2027-01-17",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "St. Xaviers College",
@@ -123,7 +131,7 @@
           "price_min": 900,
           "price_max": 900,
           "next_date": "2027-01-25",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Prabodhankar Thackeray Audi",
@@ -131,7 +139,7 @@
           "price_min": 100,
           "price_max": 100,
           "next_date": "2027-01-30",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Ram Ganesh Gadkari Rangayatan",
@@ -139,7 +147,7 @@
           "price_min": 200,
           "price_max": 200,
           "next_date": "2027-02-04",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Studio Seven",
@@ -147,7 +155,7 @@
           "price_min": 1999,
           "price_max": 1999,
           "next_date": "2027-04-24",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Jio World Garden",
@@ -155,14 +163,6 @@
           "price_min": 5000,
           "price_max": 5000,
           "next_date": "2027-01-27",
-          "growth": 0
-        },
-        {
-          "name": "antiSOCIAL,",
-          "shows": 1,
-          "price_min": 799,
-          "price_max": 799,
-          "next_date": "24 Dec Thu",
           "growth": 0
         },
         {
@@ -230,12 +230,12 @@
           "growth": 0
         },
         {
-          "name": "Dublin Square, Phoenix Marketcity",
+          "name": "Dublin Square, Phoenix Marketcity,",
           "shows": 1,
           "price_min": null,
           "price_max": null,
           "next_date": "2027-02-06",
-          "growth": 0
+          "growth": null
         },
         {
           "name": "Mukesh Mills",
@@ -246,7 +246,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 39
+      "unlisted_shows": 40
     },
     "Ludhiana": {
       "total_shows": 1,
@@ -271,7 +271,7 @@
           "price_min": 500,
           "price_max": 500,
           "next_date": "2027-02-14",
-          "growth": null
+          "growth": 0
         }
       ],
       "unlisted_shows": 0
@@ -285,7 +285,7 @@
           "price_min": 2000,
           "price_max": 2000,
           "next_date": "2027-03-13",
-          "growth": null
+          "growth": 0
         }
       ],
       "unlisted_shows": 0
@@ -299,13 +299,13 @@
           "price_min": 749,
           "price_max": 749,
           "next_date": "2027-03-20",
-          "growth": null
+          "growth": 0
         }
       ],
       "unlisted_shows": 0
     },
     "Goa": {
-      "total_shows": 56,
+      "total_shows": 57,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -322,6 +322,14 @@
           "price_max": 8850,
           "next_date": "2027-01-02",
           "growth": 0
+        },
+        {
+          "name": "Salud",
+          "shows": 1,
+          "price_min": 1000,
+          "price_max": 1000,
+          "next_date": "24 Dec Thu",
+          "growth": null
         },
         {
           "name": "PSY 30.0",
@@ -343,7 +351,7 @@
       "unlisted_shows": 52
     },
     "Bangalore": {
-      "total_shows": 117,
+      "total_shows": 125,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -410,6 +418,14 @@
           "growth": 0
         },
         {
+          "name": "Redroom",
+          "shows": 1,
+          "price_min": 399,
+          "price_max": 399,
+          "next_date": "25 Dec Fri",
+          "growth": null
+        },
+        {
           "name": "MIxtape",
           "shows": 1,
           "price_min": 600,
@@ -469,7 +485,7 @@
           "name": "KALINGA",
           "shows": 1,
           "price_min": 3999,
-          "price_max": 3999,
+          "price_max": 6999,
           "next_date": "31 Dec Thu",
           "growth": 0
         },
@@ -506,7 +522,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 73
+      "unlisted_shows": 80
     },
     "Kolkata": {
       "total_shows": 13,
@@ -549,7 +565,7 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2026-12-27",
-          "growth": -2
+          "growth": 0
         }
       ],
       "unlisted_shows": 7
@@ -569,7 +585,7 @@
       "unlisted_shows": 0
     },
     "Delhi": {
-      "total_shows": 85,
+      "total_shows": 86,
       "venues": [
         {
           "name": "BROWN CORTILE",
@@ -780,7 +796,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 56
+      "unlisted_shows": 57
     },
     "Guwahati": {
       "total_shows": 6,
@@ -811,6 +827,11 @@
         }
       ],
       "unlisted_shows": 3
+    },
+    "Mandawa": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
     },
     "Lucknow": {
       "total_shows": 3,
@@ -872,7 +893,7 @@
       "unlisted_shows": 1
     },
     "Dehradun": {
-      "total_shows": 6,
+      "total_shows": 7,
       "venues": [
         {
           "name": "Christmas",
@@ -891,7 +912,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 4
+      "unlisted_shows": 5
     },
     "Jaipur": {
       "total_shows": 13,
@@ -992,7 +1013,7 @@
       "unlisted_shows": 0
     },
     "Kochi": {
-      "total_shows": 6,
+      "total_shows": 7,
       "venues": [
         {
           "name": "Watson\u2019s",
@@ -1003,7 +1024,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 5
+      "unlisted_shows": 6
     },
     "Dubak": {
       "total_shows": 1,
@@ -1030,7 +1051,7 @@
       "unlisted_shows": 1
     },
     "Chandigarh": {
-      "total_shows": 6,
+      "total_shows": 7,
       "venues": [
         {
           "name": "SOCIAL",
@@ -1039,6 +1060,14 @@
           "price_max": null,
           "next_date": "27 Nov Fri",
           "growth": 0
+        },
+        {
+          "name": "Kitty Su Chandigarh",
+          "shows": 1,
+          "price_min": 3540,
+          "price_max": 3540,
+          "next_date": "31 Dec Thu",
+          "growth": null
         }
       ],
       "unlisted_shows": 5
@@ -1074,11 +1103,6 @@
       "unlisted_shows": 0
     },
     "Bir Khas": {
-      "total_shows": 1,
-      "venues": [],
-      "unlisted_shows": 1
-    },
-    "Mandawa": {
       "total_shows": 1,
       "venues": [],
       "unlisted_shows": 1
@@ -1163,6 +1187,11 @@
           "growth": 0
         }
       ],
+      "unlisted_shows": 1
+    },
+    "Rohtak": {
+      "total_shows": 1,
+      "venues": [],
       "unlisted_shows": 1
     },
     "Shimla": {
