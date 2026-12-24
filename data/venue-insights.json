@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23T07:02:42.418441+00:00",
-  "snapshot_date": "2026-12-23",
+  "generated_at": "2026-12-24T07:16:03.776417+00:00",
+  "snapshot_date": "2026-12-24",
   "cities": {
     "Mumbai": {
-      "total_shows": 80,
+      "total_shows": 82,
       "venues": [
         {
           "name": "The Grand Theatre, NMACC",
@@ -51,6 +51,14 @@
           "price_min": 499,
           "price_max": 999,
           "next_date": "24 Dec Thu",
+          "growth": 0
+        },
+        {
+          "name": "High Note",
+          "shows": 2,
+          "price_min": 999,
+          "price_max": 8400,
+          "next_date": "26 Dec Sat",
           "growth": 1
         },
         {
@@ -182,14 +190,6 @@
           "growth": 0
         },
         {
-          "name": "High Note",
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "26 Dec Sat",
-          "growth": 0
-        },
-        {
           "name": "Rule34",
           "shows": 1,
           "price_min": 499,
@@ -235,7 +235,7 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-02-06",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Mukesh Mills",
@@ -246,7 +246,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 40
+      "unlisted_shows": 41
     },
     "Ludhiana": {
       "total_shows": 1,
@@ -305,7 +305,7 @@
       "unlisted_shows": 0
     },
     "Goa": {
-      "total_shows": 57,
+      "total_shows": 59,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -329,7 +329,7 @@
           "price_min": 1000,
           "price_max": 1000,
           "next_date": "24 Dec Thu",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "PSY 30.0",
@@ -348,10 +348,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 52
+      "unlisted_shows": 54
     },
     "Bangalore": {
-      "total_shows": 125,
+      "total_shows": 128,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -376,6 +376,14 @@
           "price_max": null,
           "next_date": "21 Nov Sat",
           "growth": 0
+        },
+        {
+          "name": "Watson\u2019s Indiranagar, Bangalore.",
+          "shows": 2,
+          "price_min": 300,
+          "price_max": 300,
+          "next_date": "22 Nov Sun",
+          "growth": 1
         },
         {
           "name": "District Arena @ Terraform",
@@ -410,20 +418,12 @@
           "growth": 0
         },
         {
-          "name": "Watson\u2019s Indiranagar, Bangalore.",
-          "shows": 1,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "22 Nov Sun",
-          "growth": 0
-        },
-        {
           "name": "Redroom",
           "shows": 1,
           "price_min": 399,
           "price_max": 399,
           "next_date": "25 Dec Fri",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "MIxtape",
@@ -514,6 +514,14 @@
           "growth": 0
         },
         {
+          "name": "Beige",
+          "shows": 1,
+          "price_min": 1499,
+          "price_max": 9999,
+          "next_date": "31 Dec Thu",
+          "growth": null
+        },
+        {
           "name": "Bhartiya Mall Of",
           "shows": 1,
           "price_min": null,
@@ -522,7 +530,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 80
+      "unlisted_shows": 81
     },
     "Kolkata": {
       "total_shows": 13,
@@ -585,7 +593,7 @@
       "unlisted_shows": 0
     },
     "Delhi": {
-      "total_shows": 86,
+      "total_shows": 88,
       "venues": [
         {
           "name": "BROWN CORTILE",
@@ -599,7 +607,7 @@
           "name": "Room XO",
           "shows": 2,
           "price_min": 999,
-          "price_max": 999,
+          "price_max": 3999,
           "next_date": "26 Dec Sat",
           "growth": 0
         },
@@ -796,7 +804,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 57
+      "unlisted_shows": 59
     },
     "Guwahati": {
       "total_shows": 6,
@@ -882,10 +890,37 @@
       ],
       "unlisted_shows": 13
     },
+    "Vagator": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
+    },
     "Hoshiarpur": {
       "total_shows": 1,
       "venues": [],
       "unlisted_shows": 1
+    },
+    "Kochi": {
+      "total_shows": 8,
+      "venues": [
+        {
+          "name": "An Extreme Metal Gathering",
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 899,
+          "next_date": "2027-02-28",
+          "growth": null
+        },
+        {
+          "name": "Watson\u2019s",
+          "shows": 1,
+          "price_min": 300,
+          "price_max": 300,
+          "next_date": "29 Nov Sun",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 6
     },
     "Secunderabad": {
       "total_shows": 1,
@@ -953,7 +988,7 @@
       "unlisted_shows": 9
     },
     "Pune": {
-      "total_shows": 20,
+      "total_shows": 21,
       "venues": [
         {
           "name": "XCLUSIVE",
@@ -980,10 +1015,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 17
+      "unlisted_shows": 18
     },
     "Chennai": {
-      "total_shows": 3,
+      "total_shows": 4,
       "venues": [
         {
           "name": "Watson\u2019s Chennai.",
@@ -1010,21 +1045,12 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 0
+      "unlisted_shows": 1
     },
-    "Kochi": {
-      "total_shows": 7,
-      "venues": [
-        {
-          "name": "Watson\u2019s",
-          "shows": 1,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "29 Nov Sun",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 6
+    "Delakhari": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
     },
     "Dubak": {
       "total_shows": 1,
@@ -1038,7 +1064,7 @@
           "name": "SOCIAL",
           "shows": 2,
           "price_min": 399,
-          "price_max": 999,
+          "price_max": 1999,
           "next_date": "23 Dec Wed",
           "growth": 0
         }
@@ -1067,7 +1093,7 @@
           "price_min": 3540,
           "price_max": 3540,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         }
       ],
       "unlisted_shows": 5
@@ -1113,17 +1139,8 @@
       "unlisted_shows": 1
     },
     "Kasol": {
-      "total_shows": 4,
-      "venues": [
-        {
-          "name": "goSTOPS PLUS Kasol, Manikaran Road | Bar and Hostel",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31",
-          "growth": 0
-        }
-      ],
+      "total_shows": 3,
+      "venues": [],
       "unlisted_shows": 3
     },
     "Varanasi": {
@@ -1158,6 +1175,11 @@
         }
       ],
       "unlisted_shows": 0
+    },
+    "Bir Billing": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
     },
     "Indore": {
       "total_shows": 4,

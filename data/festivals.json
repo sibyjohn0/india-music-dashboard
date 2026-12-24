@@ -1,65 +1,34 @@
 {
-  "generated_at": "2026-12-23T07:12:03.715925+00:00",
+  "generated_at": "2026-12-24T07:32:29.600110+00:00",
   "counts": {
     "festivals": 28,
-    "tours": 13,
+    "tours": 12,
     "marquee": 14,
-    "international": 5,
+    "international": 4,
     "indian": 36,
-    "new_this_run": 0
+    "new_this_run": 6
   },
   "festivals": [
-    {
-      "title": "Lollapalooza India",
-      "type": "festival",
-      "key": "lollapalooza india",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2027-01-23",
-          "date_obj": "2027-01-23",
-          "city": "Mumbai",
-          "venue": "Mahalaxmi Race Course",
-          "time": "",
-          "price": "from ₹4,499",
-          "url": "https://in.bookmyshow.com/events/lollapalooza-india-2027/ET00513740",
-          "source": "bookmyshow"
-        }
-      ],
-      "soonest": "2027-01-23",
-      "marquee": true,
-      "official_url": "https://www.lollapaloozaindia.com/",
-      "ig": "lollapaloozaind",
-      "season": "Jan – Mar",
-      "tags": [
-        "international",
-        "multi-genre"
-      ],
-      "home_city": "Mumbai",
-      "origin": "international"
-    },
     {
       "title": "Sunburn Festival",
       "type": "festival",
       "key": "sunburn arena ft martin garrix",
       "cities": [
-        "Mumbai"
+        "Chennai"
       ],
       "dates": [
         {
-          "date": "2027-03-21",
-          "date_obj": "2027-03-21",
-          "city": "Mumbai",
-          "venue": "MMRDA Grounds",
+          "date": "2027-03-13",
+          "date_obj": "2027-03-13",
+          "city": "Chennai",
+          "venue": "Four Points by Sheraton Mahabalipuram Resort",
           "time": "",
-          "price": "from ₹1,750",
-          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-martin-garrix-mumbai/et3f4m680d",
+          "price": "from ₹2,000",
+          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-martin-garrix-chennai/eten288360",
           "source": "bookmyshow"
         }
       ],
-      "soonest": "2027-03-21",
+      "soonest": "2027-03-13",
       "marquee": true,
       "official_url": "https://www.sunburn.in/",
       "ig": "sunburnfestival",
@@ -136,6 +105,27 @@
       ],
       "home_city": "Kisama, Nagaland",
       "origin": "indian"
+    },
+    {
+      "title": "Lollapalooza India",
+      "type": "festival",
+      "key": "lollapalooza india",
+      "cities": [
+        "Mumbai"
+      ],
+      "dates": [],
+      "soonest": null,
+      "marquee": true,
+      "status": "dates TBA",
+      "official_url": "https://www.lollapaloozaindia.com/",
+      "ig": "lollapaloozaind",
+      "season": "Jan – Mar",
+      "tags": [
+        "international",
+        "multi-genre"
+      ],
+      "home_city": "Mumbai",
+      "origin": "international"
     },
     {
       "title": "Magnetic Fields Festival",
@@ -687,61 +677,34 @@
       "origin": "indian"
     },
     {
-      "title": "Johnnie&Co Music Festival Ft.Charlie Puth & Ellie",
+      "title": "Chennaiyil Sangeeth Utsav Season 5",
       "type": "festival",
-      "key": "johnnie co music festival ft charlie puth ellie",
+      "key": "chennaiyil sangeeth utsav season 5",
       "cities": [
-        "Mumbai"
+        "Chennai"
       ],
       "dates": [
         {
-          "date": "2027-02-13",
-          "date_obj": "2027-02-13",
-          "city": "Mumbai",
-          "venue": "Mahalaxmi Race Course",
+          "date": "2027-01-09",
+          "date_obj": "2027-01-09",
+          "city": "Chennai",
+          "venue": "AMRK Banquet Hall",
           "time": "",
-          "price": "from ₹4,499",
-          "url": "https://in.bookmyshow.com/events/johnnie-co-music-festival/etz57x87nj",
+          "price": "from ₹299",
+          "url": "https://in.bookmyshow.com/events/chennaiyil-sangeeth-utsav-season-5/ete895fk4d",
           "source": "bookmyshow"
         }
       ],
-      "soonest": "2027-02-13",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "international"
-    }
-  ],
-  "tours": [
-    {
-      "title": "Dead Man’s Face Debut Release Tour",
-      "type": "tour",
-      "key": "dead man s face debut release tour",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-23",
-          "date_obj": "2026-12-23",
-          "city": "Mumbai",
-          "venue": "",
-          "time": "08:00 PM",
-          "price": "",
-          "url": "https://www.skillboxes.com/events/dead-man-s-face-debut-release-tour-mumbai-sbzaidpw",
-          "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-23",
+      "soonest": "2027-01-09",
       "marquee": false,
       "official_url": "",
       "ig": "",
       "season": "",
       "tags": [],
       "origin": "indian"
-    },
+    }
+  ],
+  "tours": [
     {
       "title": "After Dark ft. Monika Starling live in Gurugram",
       "type": "tour",
@@ -759,33 +722,6 @@
           "price": "from ₹499",
           "url": "https://www.skillboxes.com/events/after-dark-ft-monika-starling-live-in-gurugram-sbbhkion",
           "source": "skillboxes"
-        }
-      ],
-      "soonest": "2026-12-24",
-      "marquee": false,
-      "official_url": "",
-      "ig": "",
-      "season": "",
-      "tags": [],
-      "origin": "indian"
-    },
-    {
-      "title": "Francis Mercier - Live in Mumbai",
-      "type": "tour",
-      "key": "francis mercier",
-      "cities": [
-        "Mumbai"
-      ],
-      "dates": [
-        {
-          "date": "2026-12-24",
-          "date_obj": "2026-12-24",
-          "city": "Mumbai",
-          "venue": "Infinity Ballroom, Fairmont Hotel",
-          "time": "",
-          "price": "from ₹3,000",
-          "url": "https://in.bookmyshow.com/events/sunburn-arena-ft-francis-mercier-mumbai/et9p0150f2",
-          "source": "bookmyshow"
         }
       ],
       "soonest": "2026-12-24",
@@ -1084,6 +1020,33 @@
       "origin": "indian"
     },
     {
+      "title": "Diljit Dosanjh - RuPay Aura India Tour, Ludhiana",
+      "type": "tour",
+      "key": "diljit dosanjh",
+      "cities": [
+        "Ludhiana"
+      ],
+      "dates": [
+        {
+          "date": "2026-12-31",
+          "date_obj": "2026-12-31",
+          "city": "Ludhiana",
+          "venue": "PAU",
+          "time": "",
+          "price": "from ₹3,999",
+          "url": "https://in.bookmyshow.com/events/diljit-dosanjh-rupay-aura-india-tour-ludhiana/etrzql3555",
+          "source": "bookmyshow"
+        }
+      ],
+      "soonest": "2026-12-31",
+      "marquee": false,
+      "official_url": "",
+      "ig": "",
+      "season": "",
+      "tags": [],
+      "origin": "indian"
+    },
+    {
       "title": "Gorillaz The Mountain Tour 2027",
       "type": "tour",
       "key": "gorillaz the mountain tour",
@@ -1122,18 +1085,25 @@
       "origin": "international"
     }
   ],
-  "new_this_run": [],
+  "new_this_run": [
+    "Foxtail Orchid Festival",
+    "Chennaiyil Sangeeth Utsav Season 5",
+    "MAHESH KALE  - LIVE IN CONCERT",
+    "CTMA's Bum Baa Diga Diga: Vedan's Live & Food Fest",
+    "Foo Fighters India Tour 2027",
+    "Sounds Of Harris Jayaraj live in Concert Chennai"
+  ],
   "_all_keys": [
     "strcture music festival",
     "chaar diwari",
     "spacetech festival arena nye ft mrak",
     "gaia 3 day festival pass",
     "the sid sriram story",
+    "foxtail orchid festival",
     "holi utsav",
     "the silent show aerocity canvas utsav gallery",
     "niharika tiwari",
     "shuffleverse boutique music festival",
-    "dead man s face debut release tour",
     "ocha music festival volume iv",
     "new year carnival ft shiva choudhary",
     "after dark ft monika starling live in",
@@ -1163,12 +1133,12 @@
     "jungle music festival jmf",
     "parvati shangri",
     "last minute india on tour",
-    "francis mercier",
     "diljit dosanjh",
-    "kumar sanu live in concert",
-    "lollapalooza india",
-    "johnnie co music festival ft charlie puth ellie",
-    "agam live in",
+    "chennaiyil sangeeth utsav season 5",
+    "mahesh kale",
+    "ctma s bum baa diga diga vedan s live food fest",
+    "foo fighters india tour",
+    "sounds of harris jayaraj live in concert",
     "sunburn arena ft martin garrix",
     "faheem abdullah the unbecoming india tour",
     "home festival",
@@ -1178,6 +1148,7 @@
     "gorillaz the mountain tour",
     "papon live in concert",
     "nh7 weekender",
+    "lollapalooza india",
     "echoes of earth",
     "magnetic fields festival",
     "ziro festival of music",
