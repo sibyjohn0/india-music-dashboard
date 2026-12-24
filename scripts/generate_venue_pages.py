@@ -173,6 +173,64 @@ def venue_card(v):
   </div>'''
 
 
+
+def unplaced_shows(city_name, skip_urls, limit=30):
+    """Dated, upcoming shows in this city whose feed row has no usable venue.
+    build_venues drops them (no room to hang them on), but they're real
+    concerts: Skillboxes alone lists 85 venue-less Bangalore shows, against
+    ~23 shown on the page. Listed as plain rows, no Event schema (no venue
+    means no valid location for Google's event markup)."""
+    import sys, glob, os
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_venues as bv
+    today = datetime.date.today().isoformat()
+    seen, out = set(), []
+    for f in sorted(glob.glob(str(REPO / "data" / "events-*.json"))):
+        src = os.path.basename(f).replace("events-", "").replace(".json", "")
+        try:
+            d = json.load(open(f))
+        except Exception:
+            continue
+        arr = d.get("events", []) if isinstance(d, dict) else (d if isinstance(d, list) else [])
+        for e in arr:
+            venue = (e.get("venue") or "").strip()
+            if venue and not bv.JUNK_VENUE.search(venue) and not bv.is_place_only(venue):
+                continue
+            if bv.norm_city(e.get("city", ""), "") != city_name:
+                continue
+            name = (e.get("name") or "").strip()
+            if not name or bv.NOT_GIG.search(name) or e.get("url") in skip_urls:
+                continue
+            iso = bv.parse_date(e.get("date"))
+            if not iso or iso < today:
+                continue
+            key = (re.sub(r"\W+", " ", name.lower()).strip(), iso)
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({"name": name, "date": iso, "url": e.get("url"), "source": src,
+                        "price": bv.price_str(e.get("price_min"), e.get("price_max"))})
+    out.sort(key=lambda g: g["date"])
+    return out[:limit]
+
+
+def unplaced_block(gigs, city_disp):
+    if not gigs:
+        return ""
+    rows = []
+    for g in gigs:
+        price = f'<span class="gprice">{esc(g["price"])}</span>' if g.get("price") else ""
+        src = SRC_LABEL.get(g.get("source", ""), g.get("source", "").title())
+        tix = f'<a class="gtix" href="{esc(g["url"])}" target="_blank" rel="noopener">Tickets · {esc(src)} ↗</a>' if g.get("url") else ""
+        rows.append(f'<div class="grow"><span class="gwhen">{fmt(g["date"])}</span><span class="gname">{esc(g["name"])}</span>{price}{tix}</div>')
+    return f'''
+  <h2 class="sec">More upcoming concerts and nights in {esc(city_disp)}</h2>
+  <p style="font-size:14px;color:var(--muted);margin:-4px 0 12px">Shows listed by ticketing platforms without a fixed venue yet, soonest first. Check the ticket page for the location.</p>
+  <div class="venue unplaced">
+{chr(10).join(rows)}
+  </div>
+  <style>.venue.unplaced>.grow:first-child{{border-top:0;margin-top:0}}</style>'''
+
 def venue_schema(v, city_name):
     addr = ", ".join([x for x in [v.get("area"), city_name] if x])
     return ('{"@type":"MusicVenue","name":%s,"address":{"@type":"PostalAddress","addressLocality":%s,"addressRegion":%s,"addressCountry":"IN"}}'
@@ -344,8 +402,8 @@ def build():
             if len(picks) == 2:
                 break
         nxt = "; ".join(picks)
-        if len(nxt) > 115:
-            nxt = picks[0][:115].rstrip()
+        if len(nxt) > 95:
+            nxt = picks[0] if len(picks[0]) <= 95 else picks[0][:92].rsplit(" ", 1)[0] + "..."
         page = head(f"Upcoming Concerts in {disp} ({month}): Live Music & Gigs",
                     (f"Next concerts in {disp}: {nxt}. " if nxt else f"Upcoming concerts and live music in {disp}. ")
                     + ("Tickets and venues, updated daily." if nxt else f"Who's playing, where, and how to get tickets. {count_line}"),
@@ -355,13 +413,21 @@ def build():
         scene_link = (f' New here? Read the <a href="/guides/independent-music-scene-{slug}/" '
                       f'style="color:var(--pink-text);font-weight:700">{esc(c["name"])} scene guide</a>.'
                       if slug in ("mumbai", "bengaluru", "delhi", "hyderabad", "pune", "goa") else "")
+        more_block = unplaced_block(unplaced_shows(c["name"], {g.get("url") for v in venues for g in v["gigs"]}), disp)
         q_next = f"What are the next concerts in {disp}?"
-        a_next = (f"The next concerts in {disp} are {nxt}. The full list below updates daily from public ticketing listings."
+        a_next = (f"The next concerts in {disp} are {nxt}. The full list on this page updates daily from public ticketing listings."
                   if nxt else f"New concerts in {disp} appear here as soon as they're announced on public ticketing platforms. The list updates daily.")
-        next_faq_html = (f'<h3 style="font-size:15px;font-weight:800;margin:16px 0 4px">{esc(q_next)}</h3>'
-                         f'<p style="font-size:14px;color:var(--muted);line-height:1.7">{esc(a_next)}</p>')
+        busiest = [v["name"].split(",")[0].strip() for v in sorted(venues, key=lambda v: -v["shows"])[:3]]
+        q_where = f"Where can I see live music in {disp}?"
+        a_where = ((f"The venues with the most upcoming shows in {disp} right now are " +
+                    (", ".join(busiest[:-1]) + " and " + busiest[-1] if len(busiest) > 1 else busiest[0]) +
+                    ". Every venue on this page is ranked by what's on, with ticket links.")
+                   if busiest else f"Live music venues in {disp} appear here as soon as they have a show on sale.")
+        faqs = [(q_next, a_next), (q_where, a_where)]
+        next_faq_html = "".join(f'<h3 style="font-size:15px;font-weight:800;margin:16px 0 4px">{esc(q)}</h3>'
+                                f'<p style="font-size:14px;color:var(--muted);line-height:1.7">{esc(a)}</p>' for q, a in faqs)
         faq_ld = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
-                  "mainEntity": [{"@type": "Question", "name": q_next, "acceptedAnswer": {"@type": "Answer", "text": a_next}}]})
+                  "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
                   + '</script>')
         page = page.replace("</head>", "  " + faq_ld + "\n</head>", 1)
         page += f'''
@@ -381,6 +447,7 @@ def build():
 
   <h2 class="sec">Live music venues in {esc(c["name"])}, by what's on</h2>
 {cards}
+{more_block}
   <section style="margin:36px 0">
     <h2 style="font-size:18px;font-weight:800;margin-bottom:14px">About live music in {esc(c["name"])}</h2>
     {next_faq_html}

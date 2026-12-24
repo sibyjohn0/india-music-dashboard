@@ -157,7 +157,7 @@ def build(g):
 {NAV}
 <div class="page">
   {f'<div class="g-hero"><img src="/assets/guide-heroes/{esc(g["hero"])}.jpg" alt="" width="1300" height="340" /></div>' if g.get('hero') else ''}
-  <div class="crumb"><a href="/">Home</a> › <a href="/answers/">Answers</a> › {esc(g['title'])}</div>
+  <div class="crumb"><a href="/">Home</a> › <a href="/guides/">Guides</a> › {esc(g['title'])}</div>
   <div class="g-eyebrow">Guide · {esc(g['cat'])}</div>
   <h1>{esc(g['title'])}</h1>
   <p class="g-lead">{g['lead']}</p>

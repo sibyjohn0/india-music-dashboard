@@ -108,7 +108,7 @@ GUIDES = [
 },
 {
  "slug":"free-music-distribution-india","cat":"Distribution","hero":"pool-chair",
- "title":"Free music distribution platforms in India (2026): are they worth it?",
+ "title":"Free Music Distribution in India (2026): Is It Worth It?",
  "desc":"The free music distribution platforms Indian artists use in 2026, what 'free' really costs, and when it's smarter to pay a distributor instead.",
  "lead":"Free distribution is real, but nothing is truly free. Here is what you actually give up, and when that trade is worth it.",
  "tldr":"Several distributors let you get on Spotify, Apple Music and JioSaavn for free, they make money by taking a <b>percentage of your royalties</b> (often around 10 to 20%) instead of an upfront fee. Free is fine when your streams are low or uncertain. Once you earn steadily, a <b>flat annual fee</b> usually keeps more money in your pocket. Do the math at your real numbers, not the marketing.",
@@ -203,7 +203,7 @@ GUIDES = [
 # ---------- CITY SCENE PAGES ----------
 {
  "slug":"independent-music-scene-mumbai","cat":"Scene · Mumbai","hero":"pool-chair","cta_h":"Building something in Mumbai?",
- "title":"Live music in Mumbai: the independent scene, venues and gigs (2026)",
+ "title":"Live Music in Mumbai: Indie Scene, Venues & Gigs (2026)",
  "desc":"Live music in Mumbai beyond the big concerts: the independent venues, the nights to know, the rising artists, and how to get heard.",
  "lead":"Mumbai has the deepest live circuit in the country. Here is how the independent scene actually works, and how to plug into it.",
  "tldr":"Mumbai is India's busiest independent music city, with the most live rooms and the most gigs on any given week. If you make music here, the fastest way in is to play the small rooms, get on our <a href=\"/venues/mumbai/\">Mumbai venues list</a>, track what's on through the <a href=\"/live/\">festivals and tours calendar</a>, and get your releases in front of the <a href=\"/reviewers/\">curators and blogs</a> who cover the city.",
@@ -245,7 +245,7 @@ GUIDES = [
 },
 {
  "slug":"independent-music-scene-hyderabad","cat":"Scene · Hyderabad","hero":"lamp-pool","cta_h":"Building something in Hyderabad?",
- "title":"Live music in Hyderabad: the independent scene, venues and gigs (2026)",
+ "title":"Live Music in Hyderabad: Indie Scene, Venues & Gigs (2026)",
  "desc":"Live music in Hyderabad: the independent venues and cafes hosting gigs, the nights to know, the rising artists, and how to get heard.",
  "lead":"Hyderabad's independent scene is younger than Mumbai's or Bengaluru's, but it's growing fast, across indie, hip-hop and a strong Telugu-language wave. Here's how to plug into it.",
  "tldr":"Hyderabad is an emerging live city, with a rising hip-hop and indie scene alongside a busy Telugu-language music economy. The way in is the same as anywhere: play the rooms that book new acts (see the <a href=\"/venues/hyderabad/\">Hyderabad venues list</a>), track touring shows on the <a href=\"/live/\">festivals and tours calendar</a>, and get your releases to the <a href=\"/reviewers/\">curators and blogs</a> that cover the scene.",
@@ -337,7 +337,7 @@ GUIDES = [
 },
 {
  "slug":"independent-music-scene-delhi","cat":"Scene · Delhi","hero":"desert-chair","cta_h":"Building something in Delhi?",
- "title":"Live music in Delhi: the independent scene, venues and gigs (2026)",
+ "title":"Live Music in Delhi: Indie Scene, Venues & Gigs (2026)",
  "desc":"Live music in Delhi beyond the big concerts: the independent venues and listening rooms, the nights to know, the rising artists, and how to get heard.",
  "lead":"Delhi NCR blends hip-hop, indie and a strong club circuit. Here is how the independent scene works and how to get in.",
  "tldr":"Delhi and the wider NCR have a fast-growing independent scene, strong in hip-hop and indie, with a busy club and gig circuit across the capital and Gurugram. Get on our <a href=\"/venues/delhi/\">Delhi venues list</a>, track shows through the <a href=\"/live/\">festivals and tours calendar</a>, and reach the <a href=\"/reviewers/\">curators and blogs</a> covering the scene.",
@@ -441,7 +441,7 @@ GUIDES = [
 },
 {
  "slug":"how-to-become-an-independent-artist-india","cat":"Getting started","hero":"guitar-case","cta_h":"Starting out? We can help.",
- "title":"How to become a singer in India as an independent artist (2026 guide)",
+ "title":"How to Become a Singer in India as an Independent Artist (2026)",
  "desc":"How to become a singer in India without a label: building your sound, releasing songs, registering your rights, getting heard and earning, step by step.",
  "lead":"You don't need a label, a manager, or money to start. You need to release, protect and promote your music the right way. Here's the whole path.",
  "tldr":"Becoming an independent artist in India means owning your career: you make the music, you keep the rights, and you build the audience. The path: finish and <a href=\"/guides/how-to-release-a-song-in-india/\">release music</a> through a <a href=\"/guides/best-music-distributor-india/\">distributor</a> (no label needed), handle your <a href=\"/guides/isrc-code-india/\">ISRC</a> and <a href=\"/guides/register-music-copyright-iprs-india/\">copyright and IPRS</a>, then <a href=\"/guides/how-to-promote-music-in-india/\">promote</a> and build a fanbase. Treat it as a business you own, not a lottery you enter.",
@@ -469,7 +469,7 @@ GUIDES = [
 },
 {
  "slug":"caller-tune-hello-tune-india","cat":"Monetisation","hero":"cassette","cta_h":"Want help monetising your music?",
- "title":"Caller tunes and hello tunes for artists in India: how to set them up and earn",
+ "title":"Caller Tunes & Hello Tunes for Artists in India: Setup & Earnings",
  "desc":"How to make your song a caller tune or hello tune in India: which distributors offer Jio and Airtel delivery, how royalties work, and whether it's worth it.",
  "lead":"Caller tunes are a real revenue and reach channel in India that most independent artists ignore. Here's how to get your song set up and paid.",
  "tldr":"Caller tunes (also called hello tunes) let phone callers hear your song, and you earn a share when listeners set it. It's a genuinely India-specific income and discovery channel. To offer it you need a distributor or aggregator with telco deals (Jio, Airtel and others), not every distributor has this, so ask before you distribute. Royalties are modest per set but add up, and it puts your music in front of people who aren't on streaming.",
@@ -495,7 +495,7 @@ GUIDES = [
 },
 {
  "slug":"artist-development-india","cat":"Artist development","hero":"lamp-pool","cta_h":"Want a team on your development?",
- "title":"Artist development in India: what it is and how it works for independent musicians",
+ "title":"Artist Development in India: What It Is and How It Works",
  "desc":"What artist development means for independent musicians in India, what a programme actually does, and how to find the right team to build your career.",
  "lead":"Artist development is the work of building you, your sound, your positioning, your audience, into a career. Here is what it involves, and when it is worth getting a team on it.",
  "tldr":"Artist development is the long game most independent Indian artists skip: shaping your identity and sound, planning releases as a body of work instead of one-offs, and building an audience that lasts. It is different from a <a href=\"/guides/artist-management-india/\">manager</a> (who runs the business) and a distributor (who ships the files). Talent is rarely the thing that stalls a career, strategy is, and that is exactly what development addresses.",
@@ -522,7 +522,7 @@ GUIDES = [
 },
 {
  "slug":"artist-branding-and-positioning-india","cat":"Branding","hero":"desert-chair","cta_h":"Want help building your artist brand?",
- "title":"Artist branding and positioning in India: how to build a brand as an independent musician",
+ "title":"Artist Branding in India: How to Build Your Brand as a Musician",
  "desc":"How to build your brand and positioning as an independent artist in India: finding your identity and sound, and creating a brand people remember.",
  "lead":"Your brand is not a logo. It is what people recognise and remember about you. Here is how to build a clear artist identity and positioning that actually pulls listeners in.",
  "tldr":"Artist branding is positioning: what you sound like, who it is for, and what you stand for, made consistent across everything you release. A muddy identity markets terribly; a clear one gives listeners a reason to follow and remember you. Start with positioning, then let your visuals, copy, and content flow from it, not the other way around.",

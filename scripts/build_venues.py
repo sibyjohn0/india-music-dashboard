@@ -50,7 +50,7 @@ SLUG = {"Mumbai": "mumbai", "Delhi": "delhi", "Bengaluru": "bengaluru",
 JUNK_VENUE = re.compile(r"^\s*$|venue to be announced|to be announced|^tba$|"
                         r"multiple venues|^online|^various|^edition\b|\bedition$", re.I)
 # Ticketed events that aren't live music (sports screenings, film fan parties).
-NOT_GIG = re.compile(r"\bscreening\b|fan party", re.I)
+NOT_GIG = re.compile(r"\bscreening\b|fan party|\bworkshop\b|\bkaraoke\b|\bclinic\b|\bmasterclass\b|nerd nights?|\bquiz\b|\bstand.?up\b|\bcomedy\b|\bopen mic poetry\b|\bdating\b|romantic night out|\bsingles\b|\btheatre\b|\btheater\b", re.I)
 # Alternate city names that shouldn't show as a venue's "area".
 CITY_ALIASES = {"bombay", "calcutta", "madras", "bangalore", "bengaluru", "new delhi"}
 

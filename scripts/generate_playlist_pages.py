@@ -553,13 +553,13 @@ def build():
             name_ideas += ('\n    <p>More ideas for every mood, with a name generator: '
                            '<a href="/playlist-names/" style="color:var(--pink-text);font-weight:700">playlist names</a>.</p>')
         if lang_playlists:
-            title = f"{lang} Indie Spotify Playlists: {len(lang_playlists)} Curators to Pitch" + ("" if lang == "Punjabi" else " + Name Ideas")
-            meta_desc = f"{len(lang_playlists)} independently run {lang} indie Spotify playlists with 1,000+ followers, curator names and contact info where available. Updated daily, free to browse."
-            lead = f"{len(lang_playlists)} independently run {esc(lang)} playlists with 1,000+ followers, sorted by followers. {with_contact} have a contact we could find directly in the playlist's own description."
+            title = f"{lang} Indie Spotify Playlists: Curators to Pitch" + ("" if lang == "Punjabi" else " + Name Ideas")
+            meta_desc = f"Independently run {lang} indie Spotify playlists with 1,000+ followers, curator names and contact info where available. Updated daily, free to browse."
+            lead = f"Independently run {esc(lang)} playlists with 1,000+ followers, sorted by followers. Where the playlist's own description lists a way to reach the curator, we show it."
         else:
             title = f"{lang} Indie Spotify Playlists: None Yet Over 1,000 Followers"
-            meta_desc = f"We're tracking {lang_counts_all.get(lang,0)} {lang} indie Spotify playlists, but none have cleared our 1,000-follower quality bar yet. Updated daily."
-            lead = f"We've found {lang_counts_all.get(lang,0)} {esc(lang)} playlists on Spotify, but none have cleared our 1,000-follower bar yet, so there's nothing honest to list here right now."
+            meta_desc = f"We track {lang} indie Spotify playlists daily, but none have cleared our 1,000-follower quality bar yet. Check back soon."
+            lead = f"We track {esc(lang)} playlists on Spotify daily, but none have cleared our 1,000-follower bar yet, so there's nothing honest to list here right now."
 
         page = head(title, meta_desc, f"https://indiemusicindia.com/playlists/{slug}/", page_ld)
         page += f'''
