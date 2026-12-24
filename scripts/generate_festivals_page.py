@@ -170,16 +170,20 @@ def build():
     _vc = _venue_cities()
     city_links = "\n".join(f'    <a class="official" href="/venues/{k}/">Concerts in {n} →</a>' for k, n in _vc)
     city_inline = " · ".join(f'<a href="/venues/{k}/" style="color:var(--pink-text);font-weight:600">{n}</a>' for k, n in _vc)
+    # Late December spans two years ("concerts in india 2027" starts trending
+    # while December shows are still listed), so label it 2026-27 until January.
+    _t = datetime.date.today()
+    SEASON = f"{_t.year}-{str(_t.year + 1)[2:]}" if (_t.month == 12 and _t.day >= 15) else str(_t.year)
     page = f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R7EYMGZEJZ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-R7EYMGZEJZ');</script>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upcoming Concerts in India {datetime.date.today().year}: Festivals, Tours, Dates &amp; Tickets</title>
+  <title>Upcoming Concerts &amp; Music Festivals in India ({SEASON})</title>
   <meta name="description" content="Upcoming concerts in India, plus music festivals and tours: dates, cities, venues, lineups and ticket links, updated daily from the real calendar." />
   <link rel="canonical" href="https://indiemusicindia.com/live/" />
-  <meta property="og:title" content="Upcoming Concerts in India {datetime.date.today().year}: Festivals, Tours, Dates & Tickets" />
+  <meta property="og:title" content="Upcoming Concerts & Music Festivals in India ({SEASON})" />
   <meta property="og:description" content="Every upcoming concert, festival and tour in India right now, updated daily. Tickets, venues and official links in one place." />
   <meta property="og:url" content="https://indiemusicindia.com/live/" />
   <meta property="og:type" content="website" />
@@ -264,7 +268,7 @@ nav.js-primnav a{{font-size:22px!important;font-weight:700!important;padding:14p
 <div class="page">
   <div class="crumb"><a href="/">Home</a> / Live</div>
   <div class="eyebrow">Festivals &amp; tours</div>
-  <h1>Upcoming concerts, festivals and tours in India, {datetime.date.today().year}</h1>
+  <h1>Upcoming concerts and music festivals in India, {SEASON}</h1>
   <p class="lead">Every upcoming concert, festival and tour worth knowing about, in one place: dates, cities, venues and ticket links, from India's marquee festivals to the international acts touring here. Deduped from the ticketing platforms and updated daily.</p>
   <div class="stat">{c.get("festivals",0)} festivals · {c.get("tours",0)} tours · {c.get("international",0)} international acts · updated {updated}</div>
   <p style="font-size:14px;margin-top:10px">Concerts by city: {city_inline}. Festival guides: <a href="/live/dgtl-india-2026/" style="color:var(--pink-text);font-weight:600">DGTL India 2026</a>. The data behind the scene: <a href="/deep-dive/" style="color:var(--pink-text);font-weight:600">Indian indie music data</a>.</p>

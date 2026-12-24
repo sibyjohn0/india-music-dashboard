@@ -306,24 +306,69 @@ def build():
         city_ld = f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"CollectionPage","name":"Concerts and live music in {esc(c["name"])}","url":"https://indiemusicindia.com/venues/{esc(slug)}/"}}</script>
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ItemList","name":"Live music venues in {esc(c["name"])}","numberOfItems":{len(venues)},"itemListElement":[{items}]}}</script>{events_ld}
   <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"https://indiemusicindia.com/"}},{{"@type":"ListItem","position":2,"name":"Venues","item":"https://indiemusicindia.com/venues/"}},{{"@type":"ListItem","position":3,"name":"{esc(c["name"])}","item":"https://indiemusicindia.com/venues/{esc(slug)}/"}}]}}</script>'''
-        count_line = (f"{c['show_count']} shows across {c['venue_count']} venues, updated daily."
+        _pl = lambda n, w: f"{n} {w}" + ("" if n == 1 else "s")
+        count_line = (f"{_pl(c['show_count'], 'show')} across {_pl(c['venue_count'], 'venue')}, updated daily."
                       if c["show_count"] else "Updated daily as new dates are announced.")
         # Searchers use the old city names ("concerts in bangalore" is 5x "bengaluru"),
         # and "concerts in <city>" out-searches "live music venues" by far.
         disp = SEARCH_NAME.get(slug, c["name"])
-        page = head(f"Upcoming Concerts in {disp}: Live Music, Gigs & Venues",
-                    f"Upcoming concerts and live music in {disp}: who's playing, where, and how to get tickets. {count_line}",
+        # "next/upcoming concert in <city>" is how people search: lead with the
+        # soonest dated shows and stamp the month so the result reads as fresh.
+        dated = sorted(((g["date"], g, v["name"]) for v in venues for g in v["gigs"] if g.get("date")),
+                       key=lambda t: t[0])
+        today_iso = datetime.date.today().isoformat()
+        dated = [t for t in dated if t[0][:10] >= today_iso]
+        month = datetime.date.today().strftime("%B %Y")
+        def _clean(name):
+            name = name.split(" | ")[0].strip()
+            name = re.sub(r"\s*[-,]\s*(%s|%s)\b.*$" % (re.escape(c["name"]), re.escape(disp)), "", name, flags=re.I)
+            name = re.sub(r"\s*\b\d{1,2}(st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b.*$", "", name, flags=re.I)
+            return name.strip(" -,") or "Live show"
+        def _show(t):
+            try:
+                day = datetime.date.fromisoformat(t[0][:10]).strftime("%-d %b")
+            except ValueError:
+                day = t[0][:10]
+            name = _clean(t[1].get("name") or "Live show")
+            venue = re.split(r"\s*,\s*", t[2].strip())[0]
+            venue = re.sub(r"\s*-\s*(%s|%s)$" % (re.escape(c["name"]), re.escape(disp)), "", venue, flags=re.I)
+            where = "" if venue.lower() in name.lower() else f" at {venue}"
+            return f"{name}{where} ({day})"
+        picks, seen = [], set()
+        for t in dated:
+            key = _clean(t[1].get("name") or "").lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            picks.append(_show(t))
+            if len(picks) == 2:
+                break
+        nxt = "; ".join(picks)
+        if len(nxt) > 115:
+            nxt = picks[0][:115].rstrip()
+        page = head(f"Upcoming Concerts in {disp} ({month}): Live Music & Gigs",
+                    (f"Next concerts in {disp}: {nxt}. " if nxt else f"Upcoming concerts and live music in {disp}. ")
+                    + ("Tickets and venues, updated daily." if nxt else f"Who's playing, where, and how to get tickets. {count_line}"),
                     f"https://indiemusicindia.com/venues/{slug}/", city_ld,
                     noindex=slug not in ORIGINAL and c["venue_count"] < INDEX_MIN_VENUES)
         # The original six cities have a scene guide to link back to.
         scene_link = (f' New here? Read the <a href="/guides/independent-music-scene-{slug}/" '
                       f'style="color:var(--pink-text);font-weight:700">{esc(c["name"])} scene guide</a>.'
                       if slug in ("mumbai", "bengaluru", "delhi", "hyderabad", "pune", "goa") else "")
+        q_next = f"What are the next concerts in {disp}?"
+        a_next = (f"The next concerts in {disp} are {nxt}. The full list below updates daily from public ticketing listings."
+                  if nxt else f"New concerts in {disp} appear here as soon as they're announced on public ticketing platforms. The list updates daily.")
+        next_faq_html = (f'<h3 style="font-size:15px;font-weight:800;margin:16px 0 4px">{esc(q_next)}</h3>'
+                         f'<p style="font-size:14px;color:var(--muted);line-height:1.7">{esc(a_next)}</p>')
+        faq_ld = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+                  "mainEntity": [{"@type": "Question", "name": q_next, "acceptedAnswer": {"@type": "Answer", "text": a_next}}]})
+                  + '</script>')
+        page = page.replace("</head>", "  " + faq_ld + "\n</head>", 1)
         page += f'''
 <div class="page">
   <div class="crumb"><a href="/">Home</a> / <a href="/venues/">Venues</a> / {esc(c["name"])}</div>
   <div class="eyebrow">{esc(c["name"])} live venues · gigs &amp; concerts</div>
-  <h1>Concerts &amp; live music in {esc(disp)}</h1>
+  <h1>Upcoming concerts in {esc(disp)}</h1>
   <p class="lead">{FLAVOR.get(slug, "The rooms hosting live music in " + esc(c["name"]) + ".")} Every upcoming concert in {esc(c["name"])} right now, ranked by what's on, not a stale list from last month. Tap a show for tickets, or see the full <a href="/live/" style="color:var(--pink-text);font-weight:700">festivals &amp; tours calendar</a>.{scene_link}</p>
   <div class="stat">{c["venue_count"]} venues · {c["show_count"]} upcoming shows · updated {updated}</div>
 
@@ -338,6 +383,7 @@ def build():
 {cards}
   <section style="margin:36px 0">
     <h2 style="font-size:18px;font-weight:800;margin-bottom:14px">About live music in {esc(c["name"])}</h2>
+    {next_faq_html}
     <h3 style="font-size:15px;font-weight:800;margin:16px 0 4px">What counts as a venue on this list?</h3>
     <p style="font-size:14px;color:var(--muted);line-height:1.7">A room, bar, club or outdoor space in {esc(c["name"])} with an actual show booked on its calendar right now, pulled from public ticketing platforms daily. We don't list venues with no upcoming date.</p>
     <h3 style="font-size:15px;font-weight:800;margin:16px 0 4px">How do I book one of these venues?</h3>
