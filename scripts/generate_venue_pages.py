@@ -350,7 +350,7 @@ def build():
                     (f"Next concerts in {disp}: {nxt}. " if nxt else f"Upcoming concerts and live music in {disp}. ")
                     + ("Tickets and venues, updated daily." if nxt else f"Who's playing, where, and how to get tickets. {count_line}"),
                     f"https://indiemusicindia.com/venues/{slug}/", city_ld,
-                    noindex=slug not in ORIGINAL and c["venue_count"] < INDEX_MIN_VENUES)
+                    noindex=not indexable(slug, c))
         # The original six cities have a scene guide to link back to.
         scene_link = (f' New here? Read the <a href="/guides/independent-music-scene-{slug}/" '
                       f'style="color:var(--pink-text);font-weight:700">{esc(c["name"])} scene guide</a>.'
@@ -404,15 +404,25 @@ def build():
 
     n_pages = 1 + len(cities)
     print(f"generate_venue_pages: wrote {n_pages} pages ({tot_v} venues) to {VDIR}")
-    sync_sitemap([slug for slug, c in cities.items()
-                  if slug in ORIGINAL or c["venue_count"] >= INDEX_MIN_VENUES])
+    sync_sitemap([slug for slug, c in cities.items() if indexable(slug, c)])
+
+
+def indexable(slug, c):
+    """A city is indexable once it has cleared the venue bar, and it stays that
+    way: once its URL is in sitemap.xml, a quiet week (fewer venues with dates)
+    must not noindex a page Google already ranks. Kolkata dropped to 2 venues
+    on 2026-12-24 while ranking ~10 for "concerts in kolkata" and got noindexed."""
+    if slug in ORIGINAL or c["venue_count"] >= INDEX_MIN_VENUES:
+        return True
+    sm = (Path(__file__).resolve().parent.parent / "sitemap.xml").read_text()
+    return f"<loc>https://indiemusicindia.com/venues/{slug}/</loc>" in sm
 
 
 def sync_sitemap(indexable_slugs):
     """A city that graduates past INDEX_MIN_VENUES becomes indexable; add it to
     sitemap.xml so Google can find it (nothing else adds city URLs). Never
     removes entries: a city that dips below the bar keeps its sitemap URL and
-    is simply noindexed until it recovers."""
+    stays indexable (see indexable())."""
     sm_path = Path(__file__).resolve().parent.parent / "sitemap.xml"
     sm = sm_path.read_text()
     added = []
