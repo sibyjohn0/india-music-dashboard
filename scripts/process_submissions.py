@@ -92,7 +92,7 @@ def esc(s):
 
 
 def spotify_ref(url):
-    m = re.search(r"open\.spotify\.com/(artist|track|album)/([A-Za-z0-9]+)", url or "")
+    m = re.search(r"open\.spotify\.com/(?:intl-[a-z]+/)?(artist|track|album)/([A-Za-z0-9]+)", url or "")
     return (m.group(1), m.group(2)) if m else (None, None)
 
 
