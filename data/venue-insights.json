@@ -1,49 +1,157 @@
 {
-  "generated_at": "2026-12-24T07:16:03.776417+00:00",
-  "snapshot_date": "2026-12-24",
+  "generated_at": "2026-12-25T07:34:36.680241+00:00",
+  "snapshot_date": "2026-12-25",
   "cities": {
-    "Mumbai": {
-      "total_shows": 82,
+    "Chennai": {
+      "total_shows": 34,
       "venues": [
         {
-          "name": "The Grand Theatre, NMACC",
-          "shows": 4,
-          "price_min": 950,
-          "price_max": 1500,
+          "name": "Kamarajar Arangam",
+          "shows": 10,
+          "price_min": 300,
+          "price_max": 500,
+          "next_date": "2027-01-09",
+          "growth": null
+        },
+        {
+          "name": "Bharat Kalachar",
+          "shows": 6,
+          "price_min": 300,
+          "price_max": 300,
           "next_date": "2026-12-26",
+          "growth": null
+        },
+        {
+          "name": "Venue To Be Announced",
+          "shows": 4,
+          "price_min": 13,
+          "price_max": 659,
+          "next_date": "2026-12-27",
+          "growth": null
+        },
+        {
+          "name": "Sri Ramanujar Millennium Hall",
+          "shows": 2,
+          "price_min": 300,
+          "price_max": 500,
+          "next_date": "2026-12-28",
+          "growth": null
+        },
+        {
+          "name": "Kreate By Kraft",
+          "shows": 1,
+          "price_min": 299,
+          "price_max": 299,
+          "next_date": "2026-12-26",
+          "growth": null
+        },
+        {
+          "name": "Kat and Kin Coffee Roasters",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "2026-12-26",
+          "growth": null
+        },
+        {
+          "name": "YMCA, Royapettah",
+          "shows": 1,
+          "price_min": 999,
+          "price_max": 999,
+          "next_date": "2027-01-09",
+          "growth": null
+        },
+        {
+          "name": "AMRK Banquet Hall",
+          "shows": 1,
+          "price_min": 299,
+          "price_max": 299,
+          "next_date": "2027-01-09",
+          "growth": null
+        },
+        {
+          "name": "YMCA Grounds",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "2027-01-30",
+          "growth": null
+        },
+        {
+          "name": "Bharata Kalakshetra",
+          "shows": 1,
+          "price_min": 500,
+          "price_max": 500,
+          "next_date": "2027-01-30",
+          "growth": null
+        },
+        {
+          "name": "YMCA Nandanam",
+          "shows": 1,
+          "price_min": 1199,
+          "price_max": 1199,
+          "next_date": "2027-02-27",
+          "growth": null
+        },
+        {
+          "name": "Four Points by Sheraton Mahabalipuram Resort",
+          "shows": 1,
+          "price_min": 2000,
+          "price_max": 2000,
+          "next_date": "2027-03-13",
+          "growth": null
+        },
+        {
+          "name": "Watson\u2019s Chennai.",
+          "shows": 1,
+          "price_min": 300,
+          "price_max": 300,
+          "next_date": "22 Nov Sun",
           "growth": 0
         },
         {
-          "name": "Shanmukhananda Hall",
-          "shows": 3,
-          "price_min": 299,
-          "price_max": 1299,
-          "next_date": "2027-01-02",
+          "name": "Edition 54",
+          "shows": 1,
+          "price_min": 379,
+          "price_max": 379,
+          "next_date": "29 Nov Sun",
           "growth": 0
         },
+        {
+          "name": "Watsons.pub Chennai.",
+          "shows": 1,
+          "price_min": 300,
+          "price_max": 300,
+          "next_date": "29 Nov Sun",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 1
+    },
+    "Ludhiana": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "PAU",
+          "shows": 1,
+          "price_min": 3999,
+          "price_max": 3999,
+          "next_date": "2026-12-31",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 0
+    },
+    "Mumbai": {
+      "total_shows": 58,
+      "venues": [
         {
           "name": "Mahalaxmi Race Course",
-          "shows": 3,
-          "price_min": 4499,
-          "price_max": 4499,
-          "next_date": "2027-01-23",
-          "growth": 0
-        },
-        {
-          "name": "Ravindra Natya Mandir",
           "shows": 2,
-          "price_min": 200,
-          "price_max": 500,
-          "next_date": "2026-12-26",
-          "growth": 0
-        },
-        {
-          "name": "MMRDA Grounds",
-          "shows": 2,
-          "price_min": 1499,
-          "price_max": 1750,
-          "next_date": "2027-01-10",
-          "growth": 0
+          "price_min": 4000,
+          "price_max": 4000,
+          "next_date": "2027-01-31",
+          "growth": -1
         },
         {
           "name": "antiSOCIAL,",
@@ -59,110 +167,6 @@
           "price_min": 999,
           "price_max": 8400,
           "next_date": "26 Dec Sat",
-          "growth": 1
-        },
-        {
-          "name": "Infinity Ballroom, Fairmont Hotel",
-          "shows": 1,
-          "price_min": 3000,
-          "price_max": 3000,
-          "next_date": "2026-12-24",
-          "growth": 0
-        },
-        {
-          "name": "Aum Life",
-          "shows": 1,
-          "price_min": 1800,
-          "price_max": 1800,
-          "next_date": "2026-12-24",
-          "growth": 0
-        },
-        {
-          "name": "Fairmont",
-          "shows": 1,
-          "price_min": 3250,
-          "price_max": 3250,
-          "next_date": "2026-12-26",
-          "growth": 0
-        },
-        {
-          "name": "Yashwant Natya Mandir",
-          "shows": 1,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "2026-12-27",
-          "growth": 0
-        },
-        {
-          "name": "Rasa- The Stage",
-          "shows": 1,
-          "price_min": 459,
-          "price_max": 459,
-          "next_date": "2026-12-27",
-          "growth": 0
-        },
-        {
-          "name": "Vishnudas Bhave Natyagruha",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "2027-01-01",
-          "growth": 0
-        },
-        {
-          "name": "Nehru Centre Auditorium, Worli",
-          "shows": 1,
-          "price_min": 1000,
-          "price_max": 1000,
-          "next_date": "2027-01-08",
-          "growth": 0
-        },
-        {
-          "name": "St. Andrews Auditorium",
-          "shows": 1,
-          "price_min": 500,
-          "price_max": 500,
-          "next_date": "2027-01-09",
-          "growth": 0
-        },
-        {
-          "name": "Antisocial - Lower Parel",
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
-          "next_date": "2027-01-17",
-          "growth": 0
-        },
-        {
-          "name": "St. Xaviers College",
-          "shows": 1,
-          "price_min": 900,
-          "price_max": 900,
-          "next_date": "2027-01-25",
-          "growth": 0
-        },
-        {
-          "name": "Prabodhankar Thackeray Audi",
-          "shows": 1,
-          "price_min": 100,
-          "price_max": 100,
-          "next_date": "2027-01-30",
-          "growth": 0
-        },
-        {
-          "name": "Ram Ganesh Gadkari Rangayatan",
-          "shows": 1,
-          "price_min": 200,
-          "price_max": 200,
-          "next_date": "2027-02-04",
-          "growth": 0
-        },
-        {
-          "name": "Studio Seven",
-          "shows": 1,
-          "price_min": 1999,
-          "price_max": 1999,
-          "next_date": "2027-04-24",
           "growth": 0
         },
         {
@@ -184,8 +188,8 @@
         {
           "name": "ONE NIGHT IN MUMBAI \ud83d\udd31",
           "shows": 1,
-          "price_min": 999,
-          "price_max": 999,
+          "price_min": 1250,
+          "price_max": 1250,
           "next_date": "26 Dec Sat",
           "growth": 0
         },
@@ -246,66 +250,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 41
-    },
-    "Ludhiana": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "PAU",
-          "shows": 1,
-          "price_min": 3999,
-          "price_max": 3999,
-          "next_date": "2026-12-31",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
-    "NCPA.": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "Jamshed Bhabha Theatre",
-          "shows": 1,
-          "price_min": 500,
-          "price_max": 500,
-          "next_date": "2027-02-14",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
-    "Mahalaxmi Race Course": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "Members Enclosure",
-          "shows": 1,
-          "price_min": 2000,
-          "price_max": 2000,
-          "next_date": "2027-03-13",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
-    "NCPA": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "Jamshed Bhabha Theatre",
-          "shows": 1,
-          "price_min": 749,
-          "price_max": 749,
-          "next_date": "2027-03-20",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
+      "unlisted_shows": 42
     },
     "Goa": {
-      "total_shows": 59,
+      "total_shows": 60,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -332,6 +280,14 @@
           "growth": 0
         },
         {
+          "name": "OLIVE & OUZO",
+          "shows": 1,
+          "price_min": 2499,
+          "price_max": 2499,
+          "next_date": "25 Dec Fri",
+          "growth": null
+        },
+        {
           "name": "PSY 30.0",
           "shows": 1,
           "price_min": 1000,
@@ -351,7 +307,7 @@
       "unlisted_shows": 54
     },
     "Bangalore": {
-      "total_shows": 128,
+      "total_shows": 132,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -370,20 +326,20 @@
           "growth": 0
         },
         {
+          "name": "Watson\u2019s Indiranagar, Bangalore.",
+          "shows": 3,
+          "price_min": 300,
+          "price_max": 300,
+          "next_date": "22 Nov Sun",
+          "growth": 1
+        },
+        {
           "name": "HAMILTON",
           "shows": 2,
           "price_min": null,
           "price_max": null,
           "next_date": "21 Nov Sat",
           "growth": 0
-        },
-        {
-          "name": "Watson\u2019s Indiranagar, Bangalore.",
-          "shows": 2,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "22 Nov Sun",
-          "growth": 1
         },
         {
           "name": "District Arena @ Terraform",
@@ -482,14 +438,6 @@
           "growth": 0
         },
         {
-          "name": "KALINGA",
-          "shows": 1,
-          "price_min": 3999,
-          "price_max": 6999,
-          "next_date": "31 Dec Thu",
-          "growth": 0
-        },
-        {
           "name": "SIDDHARTHA",
           "shows": 1,
           "price_min": 3999,
@@ -519,7 +467,7 @@
           "price_min": 1499,
           "price_max": 9999,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Bhartiya Mall Of",
@@ -530,7 +478,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 81
+      "unlisted_shows": 85
     },
     "Kolkata": {
       "total_shows": 13,
@@ -593,7 +541,7 @@
       "unlisted_shows": 0
     },
     "Delhi": {
-      "total_shows": 88,
+      "total_shows": 94,
       "venues": [
         {
           "name": "BROWN CORTILE",
@@ -610,6 +558,14 @@
           "price_max": 3999,
           "next_date": "26 Dec Sat",
           "growth": 0
+        },
+        {
+          "name": "Basko",
+          "shows": 2,
+          "price_min": 4000,
+          "price_max": 8400,
+          "next_date": "26 Dec Sat",
+          "growth": 1
         },
         {
           "name": "PER SE ROOFTOP",
@@ -650,6 +606,14 @@
           "price_max": null,
           "next_date": "23 Dec Wed",
           "growth": 0
+        },
+        {
+          "name": "BELISARIO",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "24 Dec Thu",
+          "growth": null
         },
         {
           "name": "Basko ft. DJ Sandy",
@@ -780,14 +744,6 @@
           "growth": 0
         },
         {
-          "name": "Basko",
-          "shows": 1,
-          "price_min": 8400,
-          "price_max": 8400,
-          "next_date": "31 Dec Thu",
-          "growth": 0
-        },
-        {
           "name": "Cyber Hub parking",
           "shows": 1,
           "price_min": null,
@@ -804,10 +760,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 59
+      "unlisted_shows": 63
     },
     "Guwahati": {
-      "total_shows": 6,
+      "total_shows": 7,
       "venues": [
         {
           "name": "Novotel",
@@ -834,7 +790,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 3
+      "unlisted_shows": 4
     },
     "Mandawa": {
       "total_shows": 1,
@@ -869,7 +825,7 @@
       "unlisted_shows": 1
     },
     "Hyderabad": {
-      "total_shows": 15,
+      "total_shows": 16,
       "venues": [
         {
           "name": "Ayaan & Tushara",
@@ -878,6 +834,14 @@
           "price_max": 499,
           "next_date": "29 Nov Sun",
           "growth": 0
+        },
+        {
+          "name": "De Chocolatier Cafe & Bistro",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-16",
+          "growth": null
         },
         {
           "name": "Gachibowli Outdoor Stadium",
@@ -909,7 +873,7 @@
           "price_min": 799,
           "price_max": 899,
           "next_date": "2027-02-28",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Watson\u2019s",
@@ -950,15 +914,15 @@
       "unlisted_shows": 5
     },
     "Jaipur": {
-      "total_shows": 13,
+      "total_shows": 14,
       "venues": [
         {
           "name": "Jaipur",
-          "shows": 1,
+          "shows": 2,
           "price_min": 349,
-          "price_max": 499,
+          "price_max": 2000,
           "next_date": "27 Dec Sun",
-          "growth": 0
+          "growth": 1
         },
         {
           "name": "The LaLiT Jaipur",
@@ -988,7 +952,7 @@
       "unlisted_shows": 9
     },
     "Pune": {
-      "total_shows": 21,
+      "total_shows": 22,
       "venues": [
         {
           "name": "XCLUSIVE",
@@ -1015,37 +979,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 18
-    },
-    "Chennai": {
-      "total_shows": 4,
-      "venues": [
-        {
-          "name": "Watson\u2019s Chennai.",
-          "shows": 1,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "22 Nov Sun",
-          "growth": 0
-        },
-        {
-          "name": "Edition 54",
-          "shows": 1,
-          "price_min": 379,
-          "price_max": 379,
-          "next_date": "29 Nov Sun",
-          "growth": 0
-        },
-        {
-          "name": "Watsons.pub Chennai.",
-          "shows": 1,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "29 Nov Sun",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 1
+      "unlisted_shows": 19
     },
     "Delakhari": {
       "total_shows": 1,
@@ -1319,6 +1253,28 @@
       ],
       "unlisted_shows": 0
     },
+    "Nagpur": {
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "Melody & Malt",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-10",
+          "growth": null
+        },
+        {
+          "name": "Vasantrao Deshpande Hall",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-02-06",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 0
+    },
     "Jabalpur": {
       "total_shows": 1,
       "venues": [
@@ -1328,20 +1284,6 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-02-05",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
-    "Nagpur": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "Vasantrao Deshpande Hall",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-02-06",
           "growth": 0
         }
       ],
