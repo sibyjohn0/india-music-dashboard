@@ -291,7 +291,8 @@ FOOT = """</div>
     <a href="/radar.html">Radar</a><a href="/reviewers/">Reviewers</a><a href="/industry/">Industry</a>
     <a href="/resources/">Resources</a><a href="/answers/">Answers</a>
   </div>
-  <div>Built by Siby John and Karishma Changroth · Free to use</div>
+  <div>Built by Siby John and Karishma Changroth · Free to read</div>
+<div class="footer-copy" style="font-size:12px;opacity:.75;margin-top:6px">&copy; 2026 Indie Music India. All rights reserved. <a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a></div>
 </footer>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('nav.js-primnav a');if(a)document.body.classList.remove('mnav-open');});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.body.classList.remove('mnav-open');});</script>
 <script>
@@ -500,7 +501,7 @@ def build_hub(stats):
 {faq_html(faqs)}
   </article>
   <div class="g-softcta">Made a playlist of Indian indie? Pitch it, or find curators for your own music, through <a href="/playlists/">our playlist list</a> and the guide to <a href="/guides/submit-music-spotify-playlists-india/">submitting music to Spotify playlists</a>.</div>
-  <div class="g-updated">Last updated {MODIFIED}. Free to use. Part of <a href="/playlists/" style="color:var(--pink-text)">Playlists</a> by Indie Music India.</div>
+  <div class="g-updated">Last updated {MODIFIED}. Free to read. Part of <a href="/playlists/" style="color:var(--pink-text)">Playlists</a> by Indie Music India.</div>
 <script>
 (function(){{
   var D={json.dumps(gen_data, ensure_ascii=False)};
@@ -596,7 +597,7 @@ def build_punjabi(stats):
 {faq_html(faqs)}
   </article>
   <div class="g-softcta">More ideas in English, Hindi and Hinglish, plus a name generator: <a href="/playlist-names/">playlist names for every mood</a>.</div>
-  <div class="g-updated">Last updated {MODIFIED}. Free to use. Part of <a href="/playlists/" style="color:var(--pink-text)">Playlists</a> by Indie Music India.</div>
+  <div class="g-updated">Last updated {MODIFIED}. Free to read. Part of <a href="/playlists/" style="color:var(--pink-text)">Playlists</a> by Indie Music India.</div>
 """
     return head(title, desc, path, og, ld) + body + FOOT
 

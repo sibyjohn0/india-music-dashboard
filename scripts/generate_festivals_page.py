@@ -311,6 +311,7 @@ nav.js-primnav a{{font-size:22px!important;font-weight:700!important;padding:14p
     <a href="https://instagram.com/indiemusicindia.co" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div>Dates aggregated from public ticketing listings (District, BookMyShow, Skillboxes and more) and official festival sources. Always confirm on the official page before booking. Built by Siby John and Karishma Changroth.</div>
+<div class="footer-copy" style="font-size:12px;opacity:.75;margin-top:6px">&copy; 2026 Indie Music India. All rights reserved. <a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a></div>
 </footer>
 <script>document.addEventListener('click',function(e){{var a=e.target.closest('nav.js-primnav a');if(a)document.body.classList.remove('mnav-open');}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')document.body.classList.remove('mnav-open');}});</script>
 <script src="/assets/analytics.js" defer></script>

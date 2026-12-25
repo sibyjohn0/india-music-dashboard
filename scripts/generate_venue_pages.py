@@ -146,6 +146,7 @@ FOOT = f'''<footer>
     <a href="https://instagram.com/indiemusicindia.co" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div>Venue and show data aggregated from public ticketing listings (District, BookMyShow, Skillboxes and more). Confirm on the official listing before booking. Built by Siby John and Karishma Changroth.</div>
+<div class="footer-copy" style="font-size:12px;opacity:.75;margin-top:6px">&copy; 2026 Indie Music India. All rights reserved. <a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a></div>
 </footer>
 {SCRIPTJS}
 <script src="/assets/analytics.js" defer></script>

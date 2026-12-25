@@ -126,7 +126,7 @@ def build_pdf(slug,title,blocks):
             for x in val: st.append(Paragraph(esc(x),LI,bulletText="•"))
     flush_rows()
     st.append(Spacer(1,16)); st.append(HRFlowable(width="100%",thickness=0.6,color=LINE,spaceAfter=6))
-    st.append(Paragraph("Free to use from indiemusicindia.com. Share the page, not the file.",
+    st.append(Paragraph("Free to read from indiemusicindia.com. Share the page, not the file.",
                         ParagraphStyle("f",fontName="Inter",fontSize=8.5,leading=12,textColor=MUT)))
     doc.build(st); return pdf
 
@@ -176,7 +176,7 @@ def build_xlsx(slug,title,blocks):
     widths=[26,22,16,16,22,16]
     for i,w in enumerate(widths,1): ws.column_dimensions[openpyxl.utils.get_column_letter(i)].width=w
     ws.sheet_view.showGridLines=False
-    footer=ws.cell(r+1,1,"Free to use from indiemusicindia.com. Share the page, not the file."); footer.font=muted
+    footer=ws.cell(r+1,1,"Free to read from indiemusicindia.com. Share the page, not the file."); footer.font=muted
     out=REPO/"toolkit"/slug; out.mkdir(parents=True,exist_ok=True); xp=out/f"{slug}.xlsx"; wb.save(xp); return xp
 
 def main():

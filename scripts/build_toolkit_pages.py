@@ -339,14 +339,15 @@ def page(doc):
     <p class="g-lead">{lead}</p>
     <article>
 {body}
-      <p class="g-updated">Free to use · Part of the Indie Music India toolkit · Updated September 2026</p>
+      <p class="g-updated">Free to read · Part of the Indie Music India toolkit · Updated September 2026</p>
     </article>
 {copybtn}
   </div>
   <footer>
     <div class="footer-logo">◉ Indie Music India</div>
     <div class="footer-links"><a href="/">Home</a><a href="/programme/">Programme</a><a href="/about/">About</a><a href="/radar.html">Radar</a><a href="/reviewers/">Reviewers</a><a href="/playlists/">Playlists</a><a href="/industry/">Industry</a><a href="/resources/">Resources</a><a href="/answers/">Answers</a><a href="/tools/royalty-calculator/">Royalty calculator</a><a href="https://instagram.com/indiemusicindia.co" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/919960025559" target="_blank" rel="noopener">WhatsApp</a></div>
-  </footer>
+  <div class="footer-copy" style="font-size:12px;opacity:.75;margin-top:6px">&copy; 2026 Indie Music India. All rights reserved. <a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a></div>
+</footer>
   <script>
   document.querySelectorAll('.ck li').forEach(function(li){{li.addEventListener('click',function(){{li.classList.toggle('done');}});}});
   var b=document.querySelector('.mnav-burger');

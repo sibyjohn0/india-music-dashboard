@@ -221,6 +221,7 @@ FOOT = '''<footer>
     <a href="https://instagram.com/indiemusicindia.co" target="_blank" rel="noopener">Instagram</a>
   </div>
   <div>Playlist data discovered via Spotify search, updated daily. Follower counts and activity are what Spotify reports publicly; we do not run or guarantee placement on any playlist.</div>
+<div class="footer-copy" style="font-size:12px;opacity:.75;margin-top:6px">&copy; 2026 Indie Music India. All rights reserved. <a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a></div>
 </footer>
 ''' + SCRIPTJS + '''
 <script src="/assets/analytics.js" defer></script>
