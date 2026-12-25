@@ -8,3 +8,6 @@ __pycache__/
 # The Radar generator (scripts/generate_radar.py) writes here for LOCAL use only.
 social/
 data/radar_artists/
+
+# Artist submissions hold emails: never publish (repo is public)
+data/submissions.json
