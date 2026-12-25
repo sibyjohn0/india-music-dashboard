@@ -48,5 +48,26 @@ Disallow: /data/
 User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /data/
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /data/
+User-agent: Claude-User
+Allow: /
+Disallow: /data/
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /data/
+User-agent: MistralAI-User
+Allow: /
+Disallow: /data/
+User-agent: Applebot
+Allow: /
+Disallow: /data/
+User-agent: Gemini-Deep-Research
+Allow: /
+Disallow: /data/
+User-agent: YouBot
+Allow: /
+Disallow: /data/
 
 Sitemap: https://indiemusicindia.com/sitemap.xml
