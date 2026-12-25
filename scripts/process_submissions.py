@@ -392,7 +392,9 @@ def send_feature_email(to_addr, name, highlight, reel_url=None, on_radio=False):
 {highlight}
 
 You've been featured here: https://indiemusicindia.com/artists/
-Get your badge here as well: https://indiemusicindia.com/featured/
+
+One small ask: add your "Featured on Indie Music India" badge to your website, EPK or Linktree. It takes 30 seconds and helps more people find you: https://indiemusicindia.com/featured/
+
 {radio_line}Follow us on IG and collab with us at https://www.instagram.com/indiemusicindia.co/
 If you ever want more than a feature, here's what we do and what it costs: https://indiemusicindia.com/tiers/
 {reel_block}

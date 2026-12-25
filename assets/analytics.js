@@ -39,6 +39,10 @@
     if (/programme/i.test(href) || /\b(work with us|put a real team|see how|the programme)\b/i.test(label)) {
       gtag("event", "cta_click", { cta: label || "programme", from_page: path });
     }
+    // submit-your-music CTAs (the artist funnel's first step)
+    if (/^\/submit\/?(#.*)?$/.test(href) || /indiemusicindia\.com\/submit/.test(href)) {
+      gtag("event", "cta_click", { cta: "submit: " + label, from_page: path });
+    }
     // outbound (different host)
     if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
       var dest = href.replace(/^https?:\/\//, "").split("/")[0];
