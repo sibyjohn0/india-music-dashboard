@@ -49,11 +49,11 @@ SubmitHub uses Meteor.js/Minimongo — all 869 curator records live in the brows
 1. Open submithub.com/curators via Puppeteer MCP
 2. Run in browser console: `Browser.find({name: 'all_blogs'}).fetch()[0].data`
 3. Download blob to `~/Downloads/submithub_raw.json` (blob URL trick: new Blob + anchor click)
-4. Run inline Python to rebuild `data/reviewers/submithub.json`
+4. Run `python scripts/rebuild_submithub.py ~/Downloads/submithub_raw.json` to rebuild `data/reviewers/submithub.json`
 5. Run `python scripts/merge_reviewers.py`
 6. Commit and push, then set a new CronCreate reminder ~2 months out
 
-Last scraped: 2026-05-25. Next due: ~2026-07-25 (CronCreate reminder set).
+Last scraped: 2026-12-25 (1,427 curators on SubmitHub, 1,139 active kept). Next due: ~2027-03-01.
 
 ## Key constants (fetch_youtube.py)
 

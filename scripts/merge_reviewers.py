@@ -84,7 +84,7 @@ def quality_score(entry):
 # self-published contact, meant to be found and used by exactly the people
 # pitching music here. The problem isn't that any ONE of these is public
 # (it already is, on that curator's own channel); it's that aggregating
-# 1,100+ of them into one downloadable JSON turns a "visit each channel"
+# 1,400+ of them into one downloadable JSON turns a "visit each channel"
 # cost into a single `grep -oE '[...]+@[...]'` command -- confirmed by hand
 # via GSC: real search traffic landing on /reviewers/ is dominated by
 # queries built around exactly that pattern ("@gmail.com" OR "@yahoo.com").
@@ -108,6 +108,16 @@ def main():
         counts[category] = len(entries)
         all_reviewers.extend(entries)
         print(f"  {category}: {len(entries)} entries")
+
+    # Ids must be unique across categories (the same outlet can be both an
+    # editorial pick and a SubmitHub curator) and never empty.
+    seen = set()
+    for r in all_reviewers:
+        rid = r.get("id") or re.sub(r"[^a-z0-9]+", "-", (r.get("name") or "reviewer").lower()).strip("-")
+        if rid in seen:
+            rid = f"{rid}-{r.get('category', 'x')}"
+        r["id"] = rid
+        seen.add(rid)
 
     # Sort by quality score desc
     all_reviewers.sort(key=quality_score, reverse=True)
