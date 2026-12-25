@@ -17,7 +17,7 @@ Ranking within merged file:
   - Final merged list: editorial > podcast > youtube > spotify (interleaved by quality tier)
 """
 
-import json, os, re
+import json, os, re, unicodedata
 from datetime import datetime, timezone
 
 DATA_DIR    = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -113,7 +113,8 @@ def main():
     # editorial pick and a SubmitHub curator) and never empty.
     seen = set()
     for r in all_reviewers:
-        rid = r.get("id") or re.sub(r"[^a-z0-9]+", "-", (r.get("name") or "reviewer").lower()).strip("-")
+        name = unicodedata.normalize("NFKC", r.get("name") or "")
+        rid = r.get("id") or re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or f"{r.get('category', 'reviewer')}-{len(seen) + 1}"
         if rid in seen:
             rid = f"{rid}-{r.get('category', 'x')}"
         r["id"] = rid
