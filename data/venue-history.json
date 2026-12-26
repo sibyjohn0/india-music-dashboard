@@ -4973,7 +4973,7 @@
   },
   {
     "week": "2026-W52",
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "cities": {
       "Chennai": {
         "Kreate By Kraft": {
@@ -5049,7 +5049,7 @@
           "next_date": "2027-03-13"
         },
         "Watson\u2019s Chennai.": {
-          "shows": 1,
+          "shows": 2,
           "price_min": 300,
           "price_max": 300,
           "next_date": "22 Nov Sun"
@@ -5181,7 +5181,7 @@
           "next_date": "2027-01-02"
         },
         "Venue TBC": {
-          "shows": 54,
+          "shows": 56,
           "price_min": 300,
           "price_max": 20000,
           "next_date": "21 Dec Mon"
@@ -5219,7 +5219,7 @@
           "next_date": "2027-01-23"
         },
         "Venue TBC": {
-          "shows": 85,
+          "shows": 86,
           "price_min": 80,
           "price_max": 54999,
           "next_date": "2026-12-31"
@@ -5338,6 +5338,12 @@
           "price_max": 9999,
           "next_date": "31 Dec Thu"
         },
+        "KORAMANGALA": {
+          "shows": 1,
+          "price_min": 999,
+          "price_max": 9000,
+          "next_date": "31 Dec Thu"
+        },
         "Bhartiya Mall Of": {
           "shows": 1,
           "price_min": null,
@@ -5376,6 +5382,12 @@
           "price_max": null,
           "next_date": "25 Dec Fri"
         },
+        "Club Fenicia": {
+          "shows": 1,
+          "price_min": 1200,
+          "price_max": 1200,
+          "next_date": "25 Dec Fri"
+        },
         "Dhono Dhanyo Auditorium": {
           "shows": 1,
           "price_min": null,
@@ -5392,23 +5404,17 @@
         }
       },
       "Delhi": {
-        "Room xo": {
-          "shows": 1,
-          "price_min": 999,
-          "price_max": 3999,
-          "next_date": "2026-12-25"
-        },
-        "Venue TBC": {
-          "shows": 63,
-          "price_min": 250,
-          "price_max": 30000,
-          "next_date": "2026-12-25"
-        },
         "Cosy Box": {
           "shows": 1,
           "price_min": 799,
           "price_max": 1499,
           "next_date": "2026-12-26"
+        },
+        "Venue TBC": {
+          "shows": 63,
+          "price_min": 250,
+          "price_max": 30000,
+          "next_date": "2027-01-15"
         },
         "Cosy Box,": {
           "shows": 1,
@@ -5548,6 +5554,12 @@
           "price_max": 3499,
           "next_date": "31 Dec Thu"
         },
+        "The Stranger\u2019s Night \u2013 Gurugram": {
+          "shows": 1,
+          "price_min": 2600,
+          "price_max": 2600,
+          "next_date": "31 Dec Thu"
+        },
         "Cyber Hub parking": {
           "shows": 1,
           "price_min": null,
@@ -5559,40 +5571,6 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-03-27"
-        }
-      },
-      "Guwahati": {
-        "Venue TBC": {
-          "shows": 4,
-          "price_min": 499,
-          "price_max": 15000,
-          "next_date": "2026-12-25"
-        },
-        "Novotel": {
-          "shows": 1,
-          "price_min": 799,
-          "price_max": 3999,
-          "next_date": "25 Dec Fri"
-        },
-        "Guwahati": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "28 Nov Sat"
-        },
-        "Jyoti Bishnu Prekhyagriha": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-01-10"
-        }
-      },
-      "Mandawa": {
-        "Venue TBC": {
-          "shows": 1,
-          "price_min": 5999,
-          "price_max": 199999,
-          "next_date": "2026-12-25"
         }
       },
       "Lucknow": {
@@ -5655,6 +5633,12 @@
           "price_min": 3999,
           "price_max": 17499,
           "next_date": "2026-12-31"
+        },
+        "Artistry,": {
+          "shows": 1,
+          "price_min": 1500,
+          "price_max": 3000,
+          "next_date": "30 Dec Wed"
         }
       },
       "Hoshiarpur": {
@@ -5663,6 +5647,32 @@
           "price_min": 7999,
           "price_max": 7999,
           "next_date": "2027-01-22"
+        }
+      },
+      "Guwahati": {
+        "Venue TBC": {
+          "shows": 3,
+          "price_min": 599,
+          "price_max": 15000,
+          "next_date": "2027-02-06"
+        },
+        "Novotel": {
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 3999,
+          "next_date": "25 Dec Fri"
+        },
+        "Guwahati": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "28 Nov Sat"
+        },
+        "Jyoti Bishnu Prekhyagriha": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-10"
         }
       },
       "Kochi": {
@@ -5691,6 +5701,14 @@
           "price_min": null,
           "price_max": null,
           "next_date": "21 Dec Mon"
+        }
+      },
+      "Alwar": {
+        "Venue TBC": {
+          "shows": 1,
+          "price_min": 799,
+          "price_max": 1200,
+          "next_date": "21 Mar Sun"
         }
       },
       "Dehradun": {
@@ -5758,12 +5776,6 @@
           "price_max": 2499,
           "next_date": "24 Dec Thu"
         },
-        "Ballr -": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-25"
-        },
         "Backspace": {
           "shows": 1,
           "price_min": null,
@@ -5773,7 +5785,7 @@
       },
       "Delakhari": {
         "Venue TBC": {
-          "shows": 1,
+          "shows": 2,
           "price_min": null,
           "price_max": null,
           "next_date": "23 Dec Wed"
@@ -5965,14 +5977,6 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2026-12-31"
-        }
-      },
-      "Siliguri": {
-        "LOD SILIGURI": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-25"
         }
       },
       "Bardez": {
