@@ -280,6 +280,16 @@ def tile_color(name):
     return TILE_PALETTE[h % len(TILE_PALETTE)]
 
 
+def clean_link(url):
+    """Drop share-tracking query params (?si=, ?is=, utm_*, igsh, etc.) that
+    YouTube and Instagram add to copied links; keep real ones like ?v=."""
+    if "?" not in (url or ""):
+        return url
+    base, q = url.split("?", 1)
+    keep = [kv for kv in q.split("&") if kv.split("=")[0] in ("v", "list", "t")]
+    return base + ("?" + "&".join(keep) if keep else "")
+
+
 def youtube_video_id(url):
     m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([A-Za-z0-9_-]+)", url or "")
     return m.group(1) if m else None
@@ -310,9 +320,9 @@ def build_card(sub, slug, city_slug, city_label, genre_slug, genre_label):
         tags += f'<span class="artist-tag">{esc(genre_label)}</span>'
     links = [f'<a class="sp" href="https://open.spotify.com/{kind}/{sid}" target="_blank" rel="noopener">Spotify</a>']
     if sub.get("youtube"):
-        links.append(f'<a href="{esc(sub["youtube"])}" target="_blank" rel="noopener">YouTube</a>')
+        links.append(f'<a href="{esc(clean_link(sub["youtube"]))}" target="_blank" rel="noopener">YouTube</a>')
     if sub.get("instagram"):
-        links.append(f'<a href="{esc(sub["instagram"])}" target="_blank" rel="noopener">Instagram</a>')
+        links.append(f'<a href="{esc(clean_link(sub["instagram"]))}" target="_blank" rel="noopener">Instagram</a>')
     links_html = "\n          ".join(links)
 
     # Spotify's public og:image works for artist/track/album alike with no auth
@@ -395,7 +405,7 @@ You've been featured here: https://indiemusicindia.com/artists/
 
 One small ask: add your "Featured on Indie Music India" badge to your website, EPK or Linktree. It takes 30 seconds and helps more people find you: https://indiemusicindia.com/featured/
 
-{radio_line}Follow us on IG and collab with us at https://www.instagram.com/indiemusicindia.co/ (tag @indiemusicindia.co when you post your reel, or add us as a collaborator, and we'll reshare it)
+{radio_line}Follow us on IG and collab with us at https://www.instagram.com/indiemusicindia.co/ (when you post your reel, add @indiemusicindia.co as a collaborator so it shows on both our profiles: tap Tag people, then Invite collaborator)
 If you ever want more than a feature, here's what we do and what it costs: https://indiemusicindia.com/tiers/
 {reel_block}
 Siby"""
