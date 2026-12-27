@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-26T07:08:57.699692+00:00",
-  "snapshot_date": "2026-12-26",
+  "generated_at": "2026-12-27T07:01:10.689333+00:00",
+  "snapshot_date": "2026-12-27",
   "cities": {
     "Chennai": {
-      "total_shows": 35,
+      "total_shows": 32,
       "venues": [
         {
           "name": "Kamarajar Arangam",
@@ -15,11 +15,11 @@
         },
         {
           "name": "Bharat Kalachar",
-          "shows": 6,
+          "shows": 5,
           "price_min": 300,
           "price_max": 300,
-          "next_date": "2026-12-26",
-          "growth": 0
+          "next_date": "2026-12-27",
+          "growth": -1
         },
         {
           "name": "Venue To Be Announced",
@@ -43,22 +43,6 @@
           "price_min": 300,
           "price_max": 300,
           "next_date": "22 Nov Sun",
-          "growth": 1
-        },
-        {
-          "name": "Kreate By Kraft",
-          "shows": 1,
-          "price_min": 299,
-          "price_max": 299,
-          "next_date": "2026-12-26",
-          "growth": 0
-        },
-        {
-          "name": "Kat and Kin Coffee Roasters",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "2026-12-26",
           "growth": 0
         },
         {
@@ -143,7 +127,7 @@
       "unlisted_shows": 0
     },
     "Mumbai": {
-      "total_shows": 58,
+      "total_shows": 57,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -218,14 +202,6 @@
           "growth": 0
         },
         {
-          "name": "Aarambh Studio",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-26",
-          "growth": 0
-        },
-        {
           "name": "Lake Shore Mall, Thane",
           "shows": 1,
           "price_min": null,
@@ -253,7 +229,7 @@
       "unlisted_shows": 42
     },
     "Goa": {
-      "total_shows": 62,
+      "total_shows": 63,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -304,10 +280,10 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 56
+      "unlisted_shows": 57
     },
     "Bangalore": {
-      "total_shows": 134,
+      "total_shows": 135,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -380,6 +356,14 @@
           "price_max": 399,
           "next_date": "25 Dec Fri",
           "growth": 0
+        },
+        {
+          "name": "AIOMxSinhatra",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "26 Dec Sat",
+          "growth": null
         },
         {
           "name": "MIxtape",
@@ -475,7 +459,7 @@
           "price_min": 999,
           "price_max": 9000,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Bhartiya Mall Of",
@@ -529,7 +513,7 @@
           "price_min": 1200,
           "price_max": 1200,
           "next_date": "25 Dec Fri",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Dhono Dhanyo Auditorium",
@@ -556,8 +540,79 @@
       ],
       "unlisted_shows": 0
     },
+    "Lucknow": {
+      "total_shows": 3,
+      "venues": [
+        {
+          "name": "SOCIAL",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "25 Dec Fri",
+          "growth": 0
+        },
+        {
+          "name": "Indira Gandhi Pratishthan (Jupiter Hall)",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-13",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 1
+    },
+    "Calicut": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
+    },
+    "Hyderabad": {
+      "total_shows": 16,
+      "venues": [
+        {
+          "name": "Ayaan & Tushara",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "29 Nov Sun",
+          "growth": 0
+        },
+        {
+          "name": "De Chocolatier Cafe & Bistro",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-16",
+          "growth": 0
+        },
+        {
+          "name": "Gachibowli Outdoor Stadium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-05-15",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 13
+    },
+    "Vagator": {
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "Artistry,",
+          "shows": 1,
+          "price_min": 1500,
+          "price_max": 3000,
+          "next_date": "30 Dec Wed",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 1
+    },
     "Delhi": {
-      "total_shows": 94,
+      "total_shows": 95,
       "venues": [
         {
           "name": "BROWN CORTILE",
@@ -589,14 +644,6 @@
           "price_min": 799,
           "price_max": 1499,
           "next_date": "27 Nov Fri",
-          "growth": 0
-        },
-        {
-          "name": "Cosy Box",
-          "shows": 1,
-          "price_min": 799,
-          "price_max": 1499,
-          "next_date": "2026-12-26",
           "growth": 0
         },
         {
@@ -757,7 +804,7 @@
           "price_min": 2600,
           "price_max": 2600,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Cyber Hub parking",
@@ -776,78 +823,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 63
-    },
-    "Lucknow": {
-      "total_shows": 3,
-      "venues": [
-        {
-          "name": "SOCIAL",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "25 Dec Fri",
-          "growth": 0
-        },
-        {
-          "name": "Indira Gandhi Pratishthan (Jupiter Hall)",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-03-13",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 1
-    },
-    "Calicut": {
-      "total_shows": 1,
-      "venues": [],
-      "unlisted_shows": 1
-    },
-    "Hyderabad": {
-      "total_shows": 16,
-      "venues": [
-        {
-          "name": "Ayaan & Tushara",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "29 Nov Sun",
-          "growth": 0
-        },
-        {
-          "name": "De Chocolatier Cafe & Bistro",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-01-16",
-          "growth": 0
-        },
-        {
-          "name": "Gachibowli Outdoor Stadium",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-05-15",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 13
-    },
-    "Vagator": {
-      "total_shows": 2,
-      "venues": [
-        {
-          "name": "Artistry,",
-          "shows": 1,
-          "price_min": 1500,
-          "price_max": 3000,
-          "next_date": "30 Dec Wed",
-          "growth": null
-        }
-      ],
-      "unlisted_shows": 1
+      "unlisted_shows": 65
     },
     "Hoshiarpur": {
       "total_shows": 1,
