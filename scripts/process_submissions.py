@@ -79,11 +79,11 @@ CITY_MAP = [
     ("tripura", "tripura", "Tripura"), ("bengaluru", "bengaluru", "Bengaluru"),
     ("bangalore", "bengaluru", "Bengaluru"), ("kolkata", "kolkata", "Kolkata"),
     ("rajasthan", "rajasthan", "Rajasthan"), ("chandigarh", "chandigarh", "Chandigarh"),
-    ("gurgaon", "gurgaon", "Gurgaon"), ("gurugram", "gurgaon", "Gurgaon"),
+    ("gurgaon", "gurgaon", "Delhi NCR"), ("gurugram", "gurgaon", "Delhi NCR"),
     ("himachal", "himachal", "Himachal"), ("kerala", "kerala", "Kerala"),
     ("madhya pradesh", "madhya-pradesh", "Madhya Pradesh"),
     ("maharashtra", "maharashtra", "Maharashtra"), ("nashik", "maharashtra", "Maharashtra"),
-    ("pune", "maharashtra", "Maharashtra"), ("delhi", "gurgaon", "Gurgaon"),
+    ("pune", "maharashtra", "Maharashtra"), ("delhi", "gurgaon", "Delhi NCR"),
 ]
 
 
@@ -395,7 +395,7 @@ You've been featured here: https://indiemusicindia.com/artists/
 
 One small ask: add your "Featured on Indie Music India" badge to your website, EPK or Linktree. It takes 30 seconds and helps more people find you: https://indiemusicindia.com/featured/
 
-{radio_line}Follow us on IG and collab with us at https://www.instagram.com/indiemusicindia.co/
+{radio_line}Follow us on IG and collab with us at https://www.instagram.com/indiemusicindia.co/ (tag @indiemusicindia.co when you post your reel, or add us as a collaborator, and we'll reshare it)
 If you ever want more than a feature, here's what we do and what it costs: https://indiemusicindia.com/tiers/
 {reel_block}
 Siby"""
