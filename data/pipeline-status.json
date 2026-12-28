@@ -1,203 +1,161 @@
 {
-  "last_run": "2026-12-27T06:55:56.245486+00:00",
-  "overall": "partial",
+  "last_run": "2026-12-28T07:52:17.660043+00:00",
+  "overall": "ok",
   "sources": {
     "youtube": {
       "status": "ok",
       "records": 225,
-      "ms": 259813,
+      "ms": 236722,
       "error": null
     },
     "lastfm": {
       "status": "ok",
-      "records": 147,
-      "ms": 54000,
+      "records": 143,
+      "ms": 49415,
       "error": null
     },
     "radar": {
       "status": "ok",
-      "records": 143,
-      "ms": 23,
+      "records": 138,
+      "ms": 27,
       "error": null
     },
     "insights": {
       "status": "ok",
       "records": null,
-      "ms": 579,
+      "ms": 701,
       "error": null
     },
     "venue_analysis": {
       "status": "ok",
       "records": null,
-      "ms": 36,
+      "ms": 45,
       "error": null
     },
     "monthly_digest": {
       "status": "ok",
       "records": null,
-      "ms": 107,
+      "ms": 133,
       "error": null
     },
     "spotify": {
       "status": "ok",
-      "records": 68,
-      "ms": 60406,
+      "records": 66,
+      "ms": 55137,
       "error": null
     },
     "playlist_insights": {
       "status": "ok",
       "records": null,
-      "ms": 426890,
+      "ms": 420466,
       "error": null
     },
     "playlist_insights_pages": {
       "status": "ok",
       "records": null,
-      "ms": 61,
+      "ms": 70,
       "error": null
     },
     "radar_social": {
       "status": "ok",
       "records": null,
-      "ms": 135,
+      "ms": 158,
       "error": null
     },
     "social": {
       "status": "ok",
-      "records": 389,
-      "ms": 23042,
+      "records": 400,
+      "ms": 22583,
       "error": null
     },
     "playboard": {
       "status": "ok",
       "records": null,
-      "ms": 50639,
+      "ms": 50390,
       "error": null
     },
     "jiosaavn": {
       "status": "ok",
       "records": null,
-      "ms": 1767,
+      "ms": 1227,
       "error": null
     },
     "events_paytm": {
       "status": "ok",
       "records": null,
-      "ms": 47,
+      "ms": 62,
       "error": null
     },
     "news_rss": {
       "status": "ok",
       "records": null,
-      "ms": 6862,
+      "ms": 7627,
       "error": null
     },
     "news_page": {
       "status": "ok",
       "records": null,
-      "ms": 25,
+      "ms": 28,
       "error": null
     },
     "events_district": {
       "status": "ok",
       "records": 92,
-      "ms": 106088,
+      "ms": 105568,
       "error": null
     },
     "spotify_playwright": {
       "status": "ok",
       "records": 0,
-      "ms": 200440,
+      "ms": 196592,
       "error": null
     },
     "bookmyshow": {
       "status": "ok",
       "records": 32,
-      "ms": 41641,
+      "ms": 41745,
       "error": null
     },
     "skillboxes": {
       "status": "ok",
-      "records": 468,
-      "ms": 34175,
+      "records": 472,
+      "ms": 44933,
       "error": null
     },
     "events_thumpn": {
       "status": "ok",
-      "records": 38,
-      "ms": 24755,
+      "records": 37,
+      "ms": 26344,
       "error": null
     },
     "festivals_build": {
       "status": "ok",
       "records": null,
-      "ms": 34,
+      "ms": 43,
       "error": null
     },
     "festivals_page": {
       "status": "ok",
       "records": null,
-      "ms": 26,
+      "ms": 31,
       "error": null
     },
     "venues_build": {
       "status": "ok",
       "records": null,
-      "ms": 49,
+      "ms": 63,
       "error": null
     },
     "venues_pages": {
       "status": "ok",
       "records": null,
-      "ms": 227,
+      "ms": 304,
       "error": null
     },
     "radar_static": {
       "status": "ok",
       "records": null,
-      "ms": 21,
-      "error": null
-    },
-    "industry": {
-      "status": "ok",
-      "records": null,
-      "ms": 419,
-      "error": null
-    },
-    "reviewers_editorial": {
-      "status": "ok",
-      "records": null,
-      "ms": 16360,
-      "error": null
-    },
-    "reviewers_podcasts": {
-      "status": "ok",
-      "records": null,
-      "ms": 11765,
-      "error": null
-    },
-    "reviewers_spotify": {
-      "status": "failed",
-      "records": null,
-      "ms": 600098,
-      "error": "timeout"
-    },
-    "reviewers_youtube": {
-      "status": "ok",
-      "records": null,
-      "ms": 178720,
-      "error": null
-    },
-    "reviewers_merge": {
-      "status": "ok",
-      "records": 1445,
-      "ms": 95,
-      "error": null
-    },
-    "reviewers_genre_summary": {
-      "status": "ok",
-      "records": null,
-      "ms": 71,
+      "ms": 27,
       "error": null
     }
   }

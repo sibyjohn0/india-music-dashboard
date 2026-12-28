@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-27T07:01:10.689333+00:00",
-  "snapshot_date": "2026-12-27",
+  "generated_at": "2026-12-28T07:57:04.558053+00:00",
+  "snapshot_date": "2026-12-28",
   "cities": {
     "Chennai": {
-      "total_shows": 32,
+      "total_shows": 30,
       "venues": [
         {
           "name": "Kamarajar Arangam",
@@ -15,19 +15,19 @@
         },
         {
           "name": "Bharat Kalachar",
-          "shows": 5,
+          "shows": 4,
           "price_min": 300,
           "price_max": 300,
-          "next_date": "2026-12-27",
+          "next_date": "2026-12-31",
           "growth": -1
         },
         {
           "name": "Venue To Be Announced",
-          "shows": 4,
-          "price_min": 13,
+          "shows": 3,
+          "price_min": 499,
           "price_max": 659,
-          "next_date": "2026-12-27",
-          "growth": 0
+          "next_date": "2027-02-13",
+          "growth": -1
         },
         {
           "name": "Sri Ramanujar Millennium Hall",
@@ -127,7 +127,7 @@
       "unlisted_shows": 0
     },
     "Mumbai": {
-      "total_shows": 57,
+      "total_shows": 56,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -172,8 +172,8 @@
         {
           "name": "ONE NIGHT IN MUMBAI \ud83d\udd31",
           "shows": 1,
-          "price_min": 1250,
-          "price_max": 1250,
+          "price_min": null,
+          "price_max": null,
           "next_date": "26 Dec Sat",
           "growth": 0
         },
@@ -226,7 +226,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 42
+      "unlisted_shows": 41
     },
     "Goa": {
       "total_shows": 63,
@@ -283,7 +283,7 @@
       "unlisted_shows": 57
     },
     "Bangalore": {
-      "total_shows": 135,
+      "total_shows": 136,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -363,7 +363,7 @@
           "price_min": null,
           "price_max": null,
           "next_date": "26 Dec Sat",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "MIxtape",
@@ -470,18 +470,18 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 86
+      "unlisted_shows": 87
     },
     "Kolkata": {
-      "total_shows": 14,
+      "total_shows": 15,
       "venues": [
         {
           "name": "The Calcutta Listening Club",
-          "shows": 2,
+          "shows": 3,
           "price_min": 499,
           "price_max": 499,
           "next_date": "24 Dec Thu",
-          "growth": 0
+          "growth": 1
         },
         {
           "name": "Venue to be announced",
@@ -516,12 +516,12 @@
           "growth": 0
         },
         {
-          "name": "Dhono Dhanyo Auditorium",
+          "name": "Bollywood Night",
           "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-27",
-          "growth": 0
+          "price_min": 2600,
+          "price_max": 3800,
+          "next_date": "31 Dec Thu",
+          "growth": null
         }
       ],
       "unlisted_shows": 7
@@ -539,28 +539,6 @@
         }
       ],
       "unlisted_shows": 0
-    },
-    "Lucknow": {
-      "total_shows": 3,
-      "venues": [
-        {
-          "name": "SOCIAL",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "25 Dec Fri",
-          "growth": 0
-        },
-        {
-          "name": "Indira Gandhi Pratishthan (Jupiter Hall)",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-03-13",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 1
     },
     "Calicut": {
       "total_shows": 1,
@@ -612,7 +590,7 @@
       "unlisted_shows": 1
     },
     "Delhi": {
-      "total_shows": 95,
+      "total_shows": 97,
       "venues": [
         {
           "name": "BROWN CORTILE",
@@ -823,7 +801,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 65
+      "unlisted_shows": 67
     },
     "Hoshiarpur": {
       "total_shows": 1,
@@ -1059,6 +1037,28 @@
       "total_shows": 1,
       "venues": [],
       "unlisted_shows": 1
+    },
+    "Lucknow": {
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "SOCIAL",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "25 Dec Fri",
+          "growth": 0
+        },
+        {
+          "name": "Indira Gandhi Pratishthan (Jupiter Hall)",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-03-13",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 0
     },
     "Meerut City": {
       "total_shows": 1,
