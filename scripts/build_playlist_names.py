@@ -375,7 +375,7 @@ def ld_block(headline, desc, path, crumbs, faqs):
            "author": {"@type": "Person", "name": "Siby John", "url": "https://indiemusicindia.com/about/",
                       "sameAs": ["https://linkedin.com/in/sibyjohn"]},
            "publisher": {"@type": "Organization", "name": "Indie Music India",
-                         "logo": {"@type": "ImageObject", "url": "https://indiemusicindia.com/og-image.png"}},
+                         "logo": {"@type": "ImageObject", "url": "https://indiemusicindia.com/logo.png", "width": 512, "height": 512}},
            "mainEntityOfPage": url}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": f"https://indiemusicindia.com{p}"}

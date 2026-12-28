@@ -116,7 +116,7 @@ def build(g):
         "description":g["desc"],"image":"https://indiemusicindia.com/og-image.png",
         "datePublished":PUBDATE,"dateModified":g.get("modified",TODAY),
         "author":{"@type":"Person","name":"Siby John","url":"https://indiemusicindia.com/about/","sameAs":["https://linkedin.com/in/sibyjohn"],"jobTitle":"Senior Creator Manager, LinkedIn (ex-YouTube India)"},
-        "publisher":{"@type":"Organization","name":"Indie Music India","logo":{"@type":"ImageObject","url":"https://indiemusicindia.com/og-image.png"}},
+        "publisher":{"@type":"Organization","name":"Indie Music India","logo":{"@type":"ImageObject","url":"https://indiemusicindia.com/logo.png","width":512,"height":512}},
         "mainEntityOfPage":url}
     crumb_ld = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"Home","item":"https://indiemusicindia.com/"},
