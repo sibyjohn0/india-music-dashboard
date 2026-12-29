@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T08:13:17.817411+00:00",
+  "generated_at": "2026-12-29T08:19:53.298838+00:00",
   "cities": {
     "mumbai": {
       "name": "Mumbai",
@@ -130,8 +130,31 @@
     "delhi": {
       "name": "Delhi",
       "venue_count": 7,
-      "show_count": 7,
+      "show_count": 8,
       "venues": [
+        {
+          "name": "Basko",
+          "city": "Delhi",
+          "area": "",
+          "gigs": [
+            {
+              "name": "Toast to 2027: A Rooftop Glitter Gala at Basko",
+              "date": "2026-12-31",
+              "url": "https://www.skillboxes.com/events/toast-to-2027-a-rooftop-glitter-gala-at-basko-sbdbjdtg",
+              "price": "from ₹8,400",
+              "source": "skillboxes"
+            },
+            {
+              "name": "Goodbye to 2026 Festive Lunch at Basko",
+              "date": "2026-12-31",
+              "url": "https://www.skillboxes.com/events/goodbye-to-2026-festive-lunch-at-basko-sbrltfbc",
+              "price": "from ₹1,000",
+              "source": "skillboxes"
+            }
+          ],
+          "shows": 2,
+          "next_date": "2026-12-31"
+        },
         {
           "name": "Room XO",
           "city": "Delhi",
@@ -197,22 +220,6 @@
           "next_date": "2026-12-31"
         },
         {
-          "name": "Basko",
-          "city": "Delhi",
-          "area": "",
-          "gigs": [
-            {
-              "name": "Toast to 2027: A Rooftop Glitter Gala at Basko",
-              "date": "2026-12-31",
-              "url": "https://www.skillboxes.com/events/toast-to-2027-a-rooftop-glitter-gala-at-basko-sbdbjdtg",
-              "price": "from ₹8,400",
-              "source": "skillboxes"
-            }
-          ],
-          "shows": 1,
-          "next_date": "2026-12-31"
-        },
-        {
           "name": "Cyber Hub parking",
           "city": "Delhi",
           "area": "Cyber Hub",
@@ -249,7 +256,7 @@
     "bengaluru": {
       "name": "Bengaluru",
       "venue_count": 10,
-      "show_count": 18,
+      "show_count": 17,
       "venues": [
         {
           "name": "BLR Brewing Co.",
@@ -274,35 +281,35 @@
               "name": "Straight to BLR 2027 at BLR Brewing Co. – Eco World",
               "date": "2026-12-31",
               "url": "https://www.skillboxes.com/events/the-last-pour-of-2026-new-year-s-eve-at-blr-brewing-co-eco-world-sbkzbjks",
-              "price": "₹999–₹3,999",
+              "price": "₹1,999–₹7,999",
               "source": "skillboxes"
             },
             {
               "name": "Straight to BLR 2027 at BLR Brewing Co. – Marathahalli",
               "date": "2026-12-31",
               "url": "https://www.skillboxes.com/events/the-last-pour-of-2026-new-year-s-eve-at-blr-brewing-co-ptp-marathahalli-sbkurovk",
-              "price": "₹999–₹3,999",
+              "price": "₹1,999–₹7,999",
               "source": "skillboxes"
             },
             {
               "name": "Straight to BLR 2027 at BLR Brewing Co. – HSR Layout",
               "date": "2026-12-31",
               "url": "https://www.skillboxes.com/events/the-last-pour-of-2026-new-year-s-eve-at-blr-brewing-co-hsr-layout-sbksmrnt",
-              "price": "₹999–₹3,999",
+              "price": "₹1,999–₹7,999",
               "source": "skillboxes"
             },
             {
               "name": "Straight to BLR 2027 at BLR Brewing Co. – Kanakapura Road",
               "date": "2026-12-31",
               "url": "https://www.skillboxes.com/events/the-last-pour-of-2026-new-year-s-eve-at-blr-brewing-co-kanakapura-road-sbkqhugc",
-              "price": "₹999–₹3,999",
+              "price": "₹1,999–₹7,999",
               "source": "skillboxes"
             },
             {
               "name": "Straight to BLR 2027 at BLR Brewing Co. – Electronic City",
               "date": "2026-12-31",
               "url": "https://www.skillboxes.com/events/the-last-pour-of-2026-new-year-s-eve-at-blr-brewing-co-blr-brewing-co-electronic-sbkocwyl",
-              "price": "₹999–₹3,999",
+              "price": "₹1,999–₹7,999",
               "source": "skillboxes"
             }
           ],
@@ -314,13 +321,6 @@
           "city": "Bengaluru",
           "area": "",
           "gigs": [
-            {
-              "name": "Final Monday | Christin, Tom live at HOD CLUB",
-              "date": "2026-12-28",
-              "url": "https://www.skillboxes.com/events/final-monday-christin-tom-live-at-hod-club-sbymzxwx",
-              "price": "",
-              "source": "skillboxes"
-            },
             {
               "name": "Mode Off | Barot plays live at HOD CLUB",
               "date": "2026-12-30",
@@ -336,8 +336,8 @@
               "source": "skillboxes"
             }
           ],
-          "shows": 3,
-          "next_date": "2026-12-28"
+          "shows": 2,
+          "next_date": "2026-12-30"
         },
         {
           "name": "DJ Zia and DJ Melvin play HOD CLUB",
@@ -616,7 +616,7 @@
               "name": "NYE 2027- Dj Rohan & Punjabi Dhol  | Bollywood Night",
               "date": "2026-12-31",
               "url": "https://www.skillboxes.com/events/nye-2027-dj-rohan-punjabi-dhol-bollywood-night-sbkfodsw",
-              "price": "₹2,600–₹3,800",
+              "price": "₹2,600–₹4,000",
               "source": "skillboxes"
             }
           ],
@@ -753,14 +753,14 @@
           "gigs": [
             {
               "name": "Margazhi Utsavam 2026",
-              "date": "2026-12-28",
-              "url": "https://in.bookmyshow.com/events/margazhi-utsavam-2026/et6620rnoq",
-              "price": "from ₹500",
+              "date": "2026-12-31",
+              "url": "https://in.bookmyshow.com/events/margazhi-utsavam-2026/etig8n3jn0",
+              "price": "from ₹300",
               "source": "bookmyshow"
             }
           ],
           "shows": 1,
-          "next_date": "2026-12-28"
+          "next_date": "2026-12-31"
         },
         {
           "name": "YMCA, Royapettah",

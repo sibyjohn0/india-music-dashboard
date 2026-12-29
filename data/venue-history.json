@@ -5837,17 +5837,17 @@
   },
   {
     "week": "2026-W53",
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "cities": {
       "Chennai": {
-        "Sri Ramanujar Millennium Hall": {
-          "shows": 2,
-          "price_min": 300,
-          "price_max": 500,
-          "next_date": "2026-12-28"
-        },
         "Bharat Kalachar": {
           "shows": 4,
+          "price_min": 300,
+          "price_max": 300,
+          "next_date": "2026-12-31"
+        },
+        "Sri Ramanujar Millennium Hall": {
+          "shows": 1,
           "price_min": 300,
           "price_max": 300,
           "next_date": "2026-12-31"
@@ -6027,7 +6027,7 @@
           "next_date": "2027-01-02"
         },
         "Venue TBC": {
-          "shows": 57,
+          "shows": 59,
           "price_min": 300,
           "price_max": 20000,
           "next_date": "21 Dec Mon"
@@ -6181,7 +6181,7 @@
         "BLR Brewing Co.": {
           "shows": 7,
           "price_min": 999,
-          "price_max": 5999,
+          "price_max": 7999,
           "next_date": "31 Dec Thu"
         },
         "Beige": {
@@ -6263,52 +6263,12 @@
           "next_date": "2026-12-31"
         }
       },
-      "Hyderabad": {
-        "Venue TBC": {
-          "shows": 13,
-          "price_min": 49,
-          "price_max": 45000,
-          "next_date": "2026-12-31"
-        },
-        "Ayaan & Tushara": {
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "29 Nov Sun"
-        },
-        "De Chocolatier Cafe & Bistro": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-01-16"
-        },
-        "Gachibowli Outdoor Stadium": {
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-05-15"
-        }
-      },
-      "Vagator": {
-        "Venue TBC": {
-          "shows": 1,
-          "price_min": 3999,
-          "price_max": 17499,
-          "next_date": "2026-12-31"
-        },
-        "Artistry,": {
-          "shows": 1,
-          "price_min": 1500,
-          "price_max": 3000,
-          "next_date": "30 Dec Wed"
-        }
-      },
       "Delhi": {
         "Venue TBC": {
-          "shows": 67,
+          "shows": 68,
           "price_min": 250,
           "price_max": 30000,
-          "next_date": "2027-01-15"
+          "next_date": "2026-12-31"
         },
         "Cosy Box,": {
           "shows": 1,
@@ -6467,6 +6427,46 @@
           "next_date": "2027-03-27"
         }
       },
+      "Hyderabad": {
+        "Venue TBC": {
+          "shows": 13,
+          "price_min": 49,
+          "price_max": 45000,
+          "next_date": "2026-12-31"
+        },
+        "Ayaan & Tushara": {
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "29 Nov Sun"
+        },
+        "De Chocolatier Cafe & Bistro": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-16"
+        },
+        "Gachibowli Outdoor Stadium": {
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-05-15"
+        }
+      },
+      "Vagator": {
+        "Venue TBC": {
+          "shows": 1,
+          "price_min": 3999,
+          "price_max": 17499,
+          "next_date": "2026-12-31"
+        },
+        "Artistry,": {
+          "shows": 1,
+          "price_min": 1500,
+          "price_max": 3000,
+          "next_date": "30 Dec Wed"
+        }
+      },
       "Hoshiarpur": {
         "Venue TBC": {
           "shows": 1,
@@ -6555,6 +6555,12 @@
           "price_min": 349,
           "price_max": 349,
           "next_date": "29 Nov Sun"
+        },
+        "Studio XO Dehradun": {
+          "shows": 1,
+          "price_min": 3000,
+          "price_max": 8000,
+          "next_date": "31 Dec Thu"
         }
       },
       "Jaipur": {
@@ -6755,6 +6761,14 @@
           "next_date": "28 Nov Sat"
         }
       },
+      "Bir": {
+        "Venue TBC": {
+          "shows": 1,
+          "price_min": 6000,
+          "price_max": 6000,
+          "next_date": "30 Dec Wed"
+        }
+      },
       "Bir Billing": {
         "Venue TBC": {
           "shows": 1,
@@ -6787,6 +6801,14 @@
           "price_min": null,
           "price_max": null,
           "next_date": "2027-05-01"
+        }
+      },
+      "Mandrem": {
+        "WONDERLAND": {
+          "shows": 1,
+          "price_min": 1000,
+          "price_max": 1000,
+          "next_date": "31 Dec Thu"
         }
       },
       "Rohtak": {

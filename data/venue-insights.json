@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-28T07:57:04.558053+00:00",
-  "snapshot_date": "2026-12-28",
+  "generated_at": "2026-12-29T08:03:10.220810+00:00",
+  "snapshot_date": "2026-12-29",
   "cities": {
     "Chennai": {
-      "total_shows": 30,
+      "total_shows": 29,
       "venues": [
         {
           "name": "Kamarajar Arangam",
@@ -19,7 +19,7 @@
           "price_min": 300,
           "price_max": 300,
           "next_date": "2026-12-31",
-          "growth": -1
+          "growth": 0
         },
         {
           "name": "Venue To Be Announced",
@@ -27,14 +27,6 @@
           "price_min": 499,
           "price_max": 659,
           "next_date": "2027-02-13",
-          "growth": -1
-        },
-        {
-          "name": "Sri Ramanujar Millennium Hall",
-          "shows": 2,
-          "price_min": 300,
-          "price_max": 500,
-          "next_date": "2026-12-28",
           "growth": 0
         },
         {
@@ -44,6 +36,14 @@
           "price_max": 300,
           "next_date": "22 Nov Sun",
           "growth": 0
+        },
+        {
+          "name": "Sri Ramanujar Millennium Hall",
+          "shows": 1,
+          "price_min": 300,
+          "price_max": 300,
+          "next_date": "2026-12-31",
+          "growth": -1
         },
         {
           "name": "YMCA, Royapettah",
@@ -229,7 +229,7 @@
       "unlisted_shows": 41
     },
     "Goa": {
-      "total_shows": 63,
+      "total_shows": 65,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -280,7 +280,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 57
+      "unlisted_shows": 59
     },
     "Bangalore": {
       "total_shows": 136,
@@ -297,7 +297,7 @@
           "name": "BLR Brewing Co.",
           "shows": 7,
           "price_min": 999,
-          "price_max": 5999,
+          "price_max": 7999,
           "next_date": "31 Dec Thu",
           "growth": 0
         },
@@ -481,7 +481,7 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "24 Dec Thu",
-          "growth": 1
+          "growth": 0
         },
         {
           "name": "Venue to be announced",
@@ -521,7 +521,7 @@
           "price_min": 2600,
           "price_max": 3800,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         }
       ],
       "unlisted_shows": 7
@@ -545,52 +545,8 @@
       "venues": [],
       "unlisted_shows": 1
     },
-    "Hyderabad": {
-      "total_shows": 16,
-      "venues": [
-        {
-          "name": "Ayaan & Tushara",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 499,
-          "next_date": "29 Nov Sun",
-          "growth": 0
-        },
-        {
-          "name": "De Chocolatier Cafe & Bistro",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-01-16",
-          "growth": 0
-        },
-        {
-          "name": "Gachibowli Outdoor Stadium",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2027-05-15",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 13
-    },
-    "Vagator": {
-      "total_shows": 2,
-      "venues": [
-        {
-          "name": "Artistry,",
-          "shows": 1,
-          "price_min": 1500,
-          "price_max": 3000,
-          "next_date": "30 Dec Wed",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 1
-    },
     "Delhi": {
-      "total_shows": 97,
+      "total_shows": 98,
       "venues": [
         {
           "name": "BROWN CORTILE",
@@ -801,7 +757,51 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 67
+      "unlisted_shows": 68
+    },
+    "Hyderabad": {
+      "total_shows": 16,
+      "venues": [
+        {
+          "name": "Ayaan & Tushara",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "29 Nov Sun",
+          "growth": 0
+        },
+        {
+          "name": "De Chocolatier Cafe & Bistro",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-01-16",
+          "growth": 0
+        },
+        {
+          "name": "Gachibowli Outdoor Stadium",
+          "shows": 1,
+          "price_min": null,
+          "price_max": null,
+          "next_date": "2027-05-15",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 13
+    },
+    "Vagator": {
+      "total_shows": 2,
+      "venues": [
+        {
+          "name": "Artistry,",
+          "shows": 1,
+          "price_min": 1500,
+          "price_max": 3000,
+          "next_date": "30 Dec Wed",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 1
     },
     "Hoshiarpur": {
       "total_shows": 1,
@@ -871,7 +871,7 @@
       "unlisted_shows": 1
     },
     "Dehradun": {
-      "total_shows": 7,
+      "total_shows": 8,
       "venues": [
         {
           "name": "Christmas",
@@ -888,6 +888,14 @@
           "price_max": 349,
           "next_date": "29 Nov Sun",
           "growth": 0
+        },
+        {
+          "name": "Studio XO Dehradun",
+          "shows": 1,
+          "price_min": 3000,
+          "price_max": 8000,
+          "next_date": "31 Dec Thu",
+          "growth": null
         }
       ],
       "unlisted_shows": 5
@@ -1103,6 +1111,11 @@
       ],
       "unlisted_shows": 0
     },
+    "Bir": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
+    },
     "Bir Billing": {
       "total_shows": 1,
       "venues": [],
@@ -1137,6 +1150,20 @@
         }
       ],
       "unlisted_shows": 1
+    },
+    "Mandrem": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "WONDERLAND",
+          "shows": 1,
+          "price_min": 1000,
+          "price_max": 1000,
+          "next_date": "31 Dec Thu",
+          "growth": null
+        }
+      ],
+      "unlisted_shows": 0
     },
     "Rohtak": {
       "total_shows": 1,
