@@ -13,7 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SRC = REPO / "data" / "playlist_insights.json"
-MODIFIED = "2026-12-11"
+MODIFIED = "2026-12-29"
 YEAR = 2026
 
 
@@ -188,6 +188,53 @@ GLOSSARY = [
     ("Sohneya", "beautiful one"), ("Akhiyan", "eyes"), ("Nakhra", "attitude, playful tantrums"),
     ("Velly", "idle, jobless (slang)"), ("Gaddi", "car"), ("Dhol", "the big drum"),
     ("Giddha", "women's folk dance"), ("Boliyan", "folk couplets sung at weddings"), ("Saanjh", "dusk"),
+]
+
+HINDI = [
+    ("romantic", "Romantic and love", "For ishq, pyaar and slow evenings.", [
+        "Ishq Wala Love", "Tum Hi Ho Playlist", "Dil Se Dil Tak", "Pyaar Ke Pal", "Mohabbat Mode",
+        "Tere Liye", "Rang De Mujhe", "Saath Saath", "Ishqiya Evenings", "Chand Sifarish",
+        "Baarish Aur Tum", "Hum Tum Aur Gaane", "Soft Hindi Love", "Pehli Nazar", "Dil Ki Baat",
+    ]),
+    ("sad", "Sad and heartbreak", "For dard, yaadein and 3am thoughts.", [
+        "Dard Bhare Gaane", "Toota Dil", "Yaadein", "Raat Ke Teen Baje", "Akela Hoon Main",
+        "Khamoshi", "Adhoori Baatein", "Bewafa Playlist", "Aansu Aur Gaane", "Dil Ka Haal",
+        "Judaai", "Kuch Toh Hai", "Sad Hindi Nights", "Bheegi Palkein", "Woh Purane Din",
+    ]),
+    ("bollywood", "Bollywood party", "For sangeet, house parties and the drive back.", [
+        "Bollywood Bangers", "Nachle Bhai", "Desi Dance Floor", "Sangeet Night", "Baraat Ready",
+        "Filmy Party", "Item Number Hits", "Dance Pe Chance", "Shaadi Season", "Bollywood Throwbacks",
+        "Full Volume Desi", "Dhinchak Mode", "Party Abhi Baaki Hai", "Thumka Time", "Bollywood Gym Pump",
+    ]),
+    ("chill", "Chill and indie", "For chai, rain and slow Sundays.", [
+        "Chai Aur Gaane", "Baarish Wale Gaane", "Sukoon", "Itminaan", "Hindi Indie Chill",
+        "Lofi Hindi Nights", "Shaam Ki Chai", "Aaram Se", "Dhoop Chaon", "Sunday Sukoon",
+        "Balcony Sessions", "Hindi Acoustic", "Khidki Ke Paas", "Thehraav", "Halki Phulki",
+    ]),
+    ("drive", "Road trip and drive", "For highways, chai stops and windows down.", [
+        "Safar", "Lambi Drive", "Road Trip Desi", "Highway Pe Gaane", "Musafir",
+        "Raste Aur Gaane", "Chalte Chalte", "Gaadi Mein Gaane", "Manali Wali Drive", "Pahadon Ki Taraf",
+        "Dhaba Stop", "Window Seat", "Raat Ka Safar", "Goa Road Trip", "Yaari Wali Drive",
+    ]),
+    ("retro", "Old Hindi songs and retro", "For Kishore, Lata, Rafi and family car rides.", [
+        "Purane Gaane", "Golden Era Hindi", "Kishore Da Forever", "Radio Ke Din", "Vividh Bharati Vibes",
+        "Mummy Papa Ke Gaane", "Black and White Hits", "Evergreen Hindi", "Rafi Saab Classics", "Old Is Gold",
+        "Retro Bollywood", "Doordarshan Days", "Cassette Wale Gaane", "Purani Jeans", "Sunday Morning Classics",
+    ]),
+    ("friends", "Friends and yaari", "For the group chat, college and reunions.", [
+        "Yaari Dosti", "Dost Aur Gaane", "College Ke Din", "Hostel Nights", "Squad Desi",
+        "Bhai Log", "Yaaron Ki Playlist", "Canteen Wale Gaane", "Dil Chahta Hai Vibes", "Gang Ka Gaana",
+    ]),
+    ("devotional", "Devotional and Sufi", "For mornings, Sufi nights and calm.", [
+        "Sufi Raatein", "Bhakti Subah", "Rooh Ka Sukoon", "Qawwali Nights", "Kun Faya Kun Mood",
+        "Subah Ki Prarthana", "Sufi Soul", "Ibaadat", "Mann Ki Shanti", "Dargah Nights",
+    ]),
+]
+
+HINDI_GLOSSARY = [
+    ("Sukoon", "peace, calm"), ("Safar", "journey"), ("Yaadein", "memories"), ("Ishq", "love"),
+    ("Dard", "pain"), ("Musafir", "traveller"), ("Thehraav", "stillness"), ("Itminaan", "ease, contentment"),
+    ("Rooh", "soul"), ("Khamoshi", "silence"), ("Shaam", "evening"), ("Baarish", "rain"),
 ]
 
 PUNJABI_PATTERNS = [
@@ -365,7 +412,7 @@ body.mnav-open nav.js-primnav{transform:translateX(0)!important}
 nav.js-primnav a{font-size:22px!important;font-weight:700!important;padding:14px 30px!important;height:auto!important;border:0!important}}</style>"""
 
 BYLINE = ('<div style="font-size:13px;color:var(--muted);margin-top:14px">By <a href="/about/" style="color:var(--pink-text);font-weight:600">Siby John</a>, '
-          'ex-YouTube India music marketing, who tracks 1,400+ Indian Spotify playlists for this site. Updated 11 December 2026.</div>')
+          'ex-YouTube India music marketing, who tracks Indian indie Spotify playlists for this site for this site. Updated 11 December 2026.</div>')
 
 
 def ld_block(headline, desc, path, crumbs, faqs):
@@ -403,7 +450,7 @@ def faq_html(faqs):
 def build_hub(stats):
     n_hub = sum(len(c[3]) for c in HUB)
     n_hub = floor10(n_hub)
-    title = f"Playlist Names: {n_hub}+ Spotify Playlist Name Ideas ({YEAR})"
+    title = f"Playlist Names: {n_hub}+ Good Spotify Playlist Ideas, Desi to Aesthetic ({YEAR})"
     og = "Playlist names: ideas for every mood, and how to name a playlist"
     desc = (f"{n_hub}+ playlist names for Spotify by mood: aesthetic, sad, love, chill, party, gym, desi. "
             "Tap to copy, use the generator, and learn how to name a playlist.")
@@ -443,21 +490,21 @@ def build_hub(stats):
         for i, (cid, lab) in enumerate(labels))
 
     toc = "".join(f'<a href="#{cid}">{esc(lab.replace(" playlist names", "").replace("Good Spotify", "Any mood"))}</a>' for cid, lab, _, _ in HUB)
-    toc += '<a href="/playlist-names/punjabi/">Punjabi →</a>'
+    toc += '<a href="/playlist-names/hindi/">Hindi →</a><a href="/playlist-names/punjabi/">Punjabi →</a>'
 
     sections = []
     for cid, lab, blurb, names in HUB:
         s = f'<h2 id="{cid}">{esc(lab)}</h2>\n<p class="pn-blurb">{esc(blurb)}</p>\n{name_list(names)}'
         if cid == "indian":
             s += ('\n<p>Want Punjabi names? There is a whole page of '
-                  '<a href="/playlist-names/punjabi/">Punjabi playlist names</a>, from bhangra to sad songs to wedding playlists.</p>')
+                  '<a href="/playlist-names/punjabi/">Punjabi playlist names</a>, from bhangra to sad songs to wedding playlists, and one of '
+                  '<a href="/playlist-names/hindi/">Hindi playlist names</a> for Bollywood, romantic and retro mixes.</p>')
         sections.append(s)
 
     evidence = ""
     if stats:
         evidence = (
-            f"<p>We track {stats['total']:,} Indian indie playlists on Spotify. "
-            f"<em>Desi Indie</em> and <em>Indie Punjabi</em> alone appear {stats['generic_total']} times between them, and "
+            f"<p>Among the Indian indie playlists we track on Spotify, <em>Desi Indie</em> and <em>Indie Punjabi</em> are two of the most repeated names, and "
             f"{stats['generic_under10_pct']}% of those have fewer than 10 followers, against {stats['all_under10_pct']}% across every playlist we track. "
             "A generic name is one more copy in a long list. Many of the playlists with real audiences say exactly what is inside, like "
             "<em>Punjabi Romantic Hits</em> or <em>Hindi Indie | New Music Every Week</em>.</p>")
@@ -567,8 +614,8 @@ def build_punjabi(stats):
     if stats:
         f, nm = stats["top_pun"][0]
         evidence = (
-            f"<p>Out of {stats['total']:,} Indian indie playlists we track on Spotify, <em>Desi Indie</em> or <em>Indie Punjabi</em> "
-            f"(in some spelling) is the name of {stats['generic_total']}, and {stats['generic_under10_pct']}% of those have fewer than 10 followers, "
+            f"<p>Among the Indian indie playlists we track on Spotify, <em>Desi Indie</em> or <em>Indie Punjabi</em> "
+            f"(in some spelling) is one of the most repeated names, and {stats['generic_under10_pct']}% of those have fewer than 10 followers, "
             f"against {stats['all_under10_pct']}% across all of them. The biggest Punjabi playlist in our data says exactly what is inside: "
             f"<em>{esc(nm)}</em>, with {f:,} followers.</p>")
 
@@ -602,9 +649,66 @@ def build_punjabi(stats):
     return head(title, desc, path, og, ld) + body + FOOT
 
 
+# ---------------------------------------------------------------- hindi page
+def build_hindi(stats):
+    n = floor10(sum(len(c[3]) for c in HINDI))
+    title = f"Hindi Playlist Names: {n}+ Bollywood & Desi Ideas for Spotify ({YEAR})"
+    og = "Hindi playlist names: Bollywood and desi ideas for every mood"
+    desc = (f"{n}+ Hindi playlist names for Spotify: romantic, sad, Bollywood party, chill, road trip, retro and Sufi, "
+            "plus Hindi words that make good names. Tap any name to copy it.")
+    path = "/playlist-names/hindi/"
+    faqs = [
+        ("What are good Hindi playlist names?",
+         "Short names that pair a Hindi word with a mood or moment: Chai Aur Gaane for slow evenings, Safar for drives, "
+         "Dard Bhare Gaane for heartbreak, Bollywood Bangers for parties. They are easy to read and easy to find again."),
+        ("What is a good name for a Bollywood playlist?",
+         "Name it for the moment: Bollywood Bangers or Party Abhi Baaki Hai for parties, Sangeet Night for weddings, "
+         "Bollywood Throwbacks or Purane Gaane for older songs."),
+        ("What should I name a sad Hindi playlist?",
+         "Try Dard Bhare Gaane, Toota Dil, Yaadein, Raat Ke Teen Baje or Adhoori Baatein."),
+        ("What is a good name for an old Hindi songs playlist?",
+         "Purane Gaane, Golden Era Hindi, Kishore Da Forever, Radio Ke Din or Mummy Papa Ke Gaane."),
+        ("Can I write a Spotify playlist name in Devanagari?",
+         "Yes, Spotify shows Devanagari names fine, for example सुकून (Sukoon). For a public playlist, add the romanised word too, "
+         "because most people search Spotify in English letters."),
+        ("How do I make my Hindi playlist show up in Spotify search?",
+         "Put the words people search into the name: Hindi or Bollywood, plus a mood, plus a year if it is a hits list. "
+         "Hindi Romantic Hits will be found; a name made only of emojis will not."),
+    ]
+    crumbs = [("Home", "/"), ("Playlists", "/playlists/"), ("Playlist names", "/playlist-names/"), ("Hindi", path)]
+    ld = ld_block(og, desc, path, crumbs, faqs)
+    toc = "".join(f'<a href="#{cid}">{esc(lab)}</a>' for cid, lab, _, _ in HINDI) + '<a href="#words">Word meanings</a>'
+    sections = [f'<h2 id="{cid}">{esc(lab)} Hindi playlist names</h2>\n<p class="pn-blurb">{esc(blurb)}</p>\n{name_list(names)}'
+                for cid, lab, blurb, names in HINDI]
+    gloss = "".join(f"<tr><td><b>{esc(w)}</b></td><td>{esc(m)}</td></tr>" for w, m in HINDI_GLOSSARY)
+    body = f"""  <div class="crumb"><a href="/">Home</a> › <a href="/playlists/">Playlists</a> › <a href="/playlist-names/">Playlist names</a> › Hindi</div>
+  <div class="g-eyebrow">Ideas · Hindi and Bollywood playlists</div>
+  <h1>Hindi playlist names: {n}+ Bollywood and desi ideas</h1>
+  <p class="g-lead">Romantic, sad, Bollywood party, chill, road trip, retro and Sufi names, written the way people actually type Hindi. Tap any name to copy it.</p>
+  {BYLINE}
+  <div class="tldr"><b>Quick pick</b><p>Love: <em>Ishq Wala Love</em>. Sad: <em>Dard Bhare Gaane</em>. Party: <em>Bollywood Bangers</em>. Chill: <em>Chai Aur Gaane</em>. Drive: <em>Safar</em>. Old songs: <em>Purane Gaane</em>. Want Punjabi or English names? See <a href="/playlist-names/punjabi/" style="color:var(--pink-text);font-weight:600">Punjabi playlist names</a> and the full list of <a href="/playlist-names/" style="color:var(--pink-text);font-weight:600">playlist names</a>.</p></div>
+  <div class="pn-toc">{toc}</div>
+  <article>
+{chr(10).join(sections)}
+<h2 id="words">Hindi words that make good playlist names</h2>
+<p>Mix any of these with a mood or an English word and you have a name.</p>
+<div style="overflow-x:auto"><table class="pn-table"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>{gloss}</tbody></table></div>
+<h2 id="get-found">Want people to find your Hindi playlist?</h2>
+<p>For a public playlist, the name is what Spotify search reads. Put <b>Hindi</b> or <b>Bollywood</b> in it, plus the mood, plus the year if it is a hits list.</p>
+<p>Making Hindi music yourself? See which <a href="/playlists/hindi/">Hindi indie playlists on Spotify</a> are worth pitching, or <a href="/submit/">submit your song</a> to be featured on Indie Music India.</p>
+<h2 id="faq">Questions people ask</h2>
+{faq_html(faqs)}
+  </article>
+  <div class="g-softcta">More ideas in English and Hinglish, plus a name generator: <a href="/playlist-names/">playlist names for every mood</a>.</div>
+  <div class="g-updated">Last updated {MODIFIED}. Free to read. Part of <a href="/playlists/" style="color:var(--pink-text)">Playlists</a> by Indie Music India.</div>
+"""
+    return head(title, desc, path, og, ld) + body + FOOT
+
+
 def main():
     stats = taken_names()
-    for path, page in (("playlist-names", build_hub(stats)), ("playlist-names/punjabi", build_punjabi(stats))):
+    for path, page in (("playlist-names", build_hub(stats)), ("playlist-names/punjabi", build_punjabi(stats)),
+                       ("playlist-names/hindi", build_hindi(stats))):
         out = REPO / path / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page)

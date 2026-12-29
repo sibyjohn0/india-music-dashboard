@@ -529,6 +529,9 @@ def main():
         html = apply_pill_updates(html, "city", '<div class="filter-row"><span class="filter-label">City</span>', city_deltas, city_labels)
         html = apply_pill_updates(html, "genre", '<div class="filter-row"><span class="filter-label">Genre</span>', genre_deltas, genre_labels)
         ARTISTS_HTML.write_text(html, encoding="utf-8")
+        # One page per featured artist (/artists/<id>/), plus sitemap entries.
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_artist_pages.py")], check=False)
 
     PROCESSED.write_text(json.dumps(sorted(processed_set), indent=2))
 

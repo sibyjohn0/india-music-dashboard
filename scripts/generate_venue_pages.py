@@ -405,7 +405,7 @@ def build():
         nxt = "; ".join(picks)
         if len(nxt) > 95:
             nxt = picks[0] if len(picks[0]) <= 95 else picks[0][:92].rsplit(" ", 1)[0] + "..."
-        page = head(f"Upcoming Concerts in {disp} ({month}): Live Music & Gigs",
+        page = head(f"Concerts in {disp} ({month}): Upcoming Shows, Gigs & Tickets",
                     (f"Next concerts in {disp}: {nxt}. " if nxt else f"Upcoming concerts and live music in {disp}. ")
                     + ("Tickets and venues, updated daily." if nxt else f"Who's playing, where, and how to get tickets. {count_line}"),
                     f"https://indiemusicindia.com/venues/{slug}/", city_ld,
