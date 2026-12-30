@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T08:03:10.220810+00:00",
-  "snapshot_date": "2026-12-29",
+  "generated_at": "2026-12-30T07:49:08.224858+00:00",
+  "snapshot_date": "2026-12-30",
   "cities": {
     "Chennai": {
       "total_shows": 29,
@@ -43,7 +43,7 @@
           "price_min": 300,
           "price_max": 300,
           "next_date": "2026-12-31",
-          "growth": -1
+          "growth": 0
         },
         {
           "name": "YMCA, Royapettah",
@@ -127,7 +127,7 @@
       "unlisted_shows": 0
     },
     "Mumbai": {
-      "total_shows": 56,
+      "total_shows": 59,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -226,7 +226,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 41
+      "unlisted_shows": 44
     },
     "Goa": {
       "total_shows": 65,
@@ -519,7 +519,7 @@
           "name": "Bollywood Night",
           "shows": 1,
           "price_min": 2600,
-          "price_max": 3800,
+          "price_max": 4000,
           "next_date": "31 Dec Thu",
           "growth": 0
         }
@@ -546,8 +546,16 @@
       "unlisted_shows": 1
     },
     "Delhi": {
-      "total_shows": 98,
+      "total_shows": 100,
       "venues": [
+        {
+          "name": "Basko",
+          "shows": 3,
+          "price_min": 1000,
+          "price_max": 8400,
+          "next_date": "26 Dec Sat",
+          "growth": 1
+        },
         {
           "name": "BROWN CORTILE",
           "shows": 2,
@@ -561,14 +569,6 @@
           "shows": 2,
           "price_min": 999,
           "price_max": 3999,
-          "next_date": "26 Dec Sat",
-          "growth": 0
-        },
-        {
-          "name": "Basko",
-          "shows": 2,
-          "price_min": 4000,
-          "price_max": 8400,
           "next_date": "26 Dec Sat",
           "growth": 0
         },
@@ -757,7 +757,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 68
+      "unlisted_shows": 69
     },
     "Hyderabad": {
       "total_shows": 16,
@@ -839,7 +839,7 @@
       "unlisted_shows": 3
     },
     "Kochi": {
-      "total_shows": 8,
+      "total_shows": 9,
       "venues": [
         {
           "name": "An Extreme Metal Gathering",
@@ -858,7 +858,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 6
+      "unlisted_shows": 7
     },
     "Secunderabad": {
       "total_shows": 1,
@@ -895,7 +895,7 @@
           "price_min": 3000,
           "price_max": 8000,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         }
       ],
       "unlisted_shows": 5
@@ -1151,6 +1151,11 @@
       ],
       "unlisted_shows": 1
     },
+    "Jhunjhunu": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
+    },
     "Mandrem": {
       "total_shows": 1,
       "venues": [
@@ -1160,7 +1165,7 @@
           "price_min": 1000,
           "price_max": 1000,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         }
       ],
       "unlisted_shows": 0
@@ -1190,15 +1195,15 @@
       "unlisted_shows": 1
     },
     "Bardez": {
-      "total_shows": 2,
+      "total_shows": 1,
       "venues": [
         {
           "name": "Vagator",
-          "shows": 2,
+          "shows": 1,
           "price_min": null,
           "price_max": null,
-          "next_date": "2026-12-29",
-          "growth": 0
+          "next_date": "2026-12-30",
+          "growth": -1
         }
       ],
       "unlisted_shows": 0
