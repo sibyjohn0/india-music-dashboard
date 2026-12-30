@@ -4,12 +4,9 @@ const TRACKER_URL     = "data/tracked_artists.json";
 const INSIGHTS_URL    = "data/insights.json";
 const SOCIAL_URL      = "data/social.json";
 const SPOTIFY_URL     = "data/spotify_enrichment.json";
-const EVENTS_URL      = "data/events-paytm.json";
-const EVENTS_URL_SK   = "data/events-songkick.json";
 const EVENTS_URL_DT   = "data/events-district.json";
 const EVENTS_URL_BMS  = "data/events-bookmyshow.json";
 const EVENTS_URL_SBX  = "data/events-skillboxes.json";
-const EVENTS_URL_FB   = "data/live-events.json";
 const EVENTS_URL_TN   = "data/events-thumpn.json";
 const REVIEWERS_URL       = "data/reviewers.json";
 const VENUE_INSIGHTS_URL  = "data/venue-insights.json";
@@ -48,19 +45,16 @@ async function init() {
   let data, insightsData = null, socialData = null;
   try {
     const NC = {};
-    const [ytRes, lfmRes, trackerRes, insightsRes, socialRes, spotifyRes, eventsRes, eventsSkRes, eventsDtRes, eventsBmsRes, eventsSbxRes, eventsFbRes, eventsTnRes, venueInsightsRes, statusRes] = await Promise.allSettled([
+    const [ytRes, lfmRes, trackerRes, insightsRes, socialRes, spotifyRes, eventsDtRes, eventsBmsRes, eventsSbxRes, eventsTnRes, venueInsightsRes, statusRes] = await Promise.allSettled([
       fetch(DATA_URL, NC).then(r=>r.json()),
       fetch(LFM_URL,  NC).then(r=>r.json()).catch(()=>null),
       fetch(TRACKER_URL, NC).then(r=>r.json()).catch(()=>null),
       fetch(INSIGHTS_URL, NC).then(r=>r.json()).catch(()=>null),
       fetch(SOCIAL_URL,  NC).then(r=>r.json()).catch(()=>null),
       fetch(SPOTIFY_URL, NC).then(r=>r.json()).catch(()=>null),
-      fetch(EVENTS_URL, NC).then(r=>r.json()).catch(()=>null),
-      fetch(EVENTS_URL_SK, NC).then(r=>r.json()).catch(()=>null),
       fetch(EVENTS_URL_DT, NC).then(r=>r.json()).catch(()=>null),
       fetch(EVENTS_URL_BMS, NC).then(r=>r.json()).catch(()=>null),
       fetch(EVENTS_URL_SBX, NC).then(r=>r.json()).catch(()=>null),
-      fetch(EVENTS_URL_FB, NC).then(r=>r.json()).catch(()=>null),
       fetch(EVENTS_URL_TN, NC).then(r=>r.json()).catch(()=>null),
       fetch(VENUE_INSIGHTS_URL, NC).then(r=>r.json()).catch(()=>null),
       fetch(STATUS_URL, NC).then(r=>r.json()).catch(()=>null),
@@ -84,7 +78,6 @@ async function init() {
       { label: "BookMyShow", res: eventsBmsRes },
       { label: "Skillboxes", res: eventsSbxRes },
       { label: "District",   res: eventsDtRes },
-      { label: "Paytm",      res: eventsRes },
       { label: "thumpN",     res: eventsTnRes },
     ].map(s => ({
       label: s.label,
@@ -92,12 +85,9 @@ async function init() {
       ok:    s.res.status === "fulfilled" && !!s.res.value,
     }));
     const _rawEvents = [
-      { label: "Paytm",      res: eventsRes },
-      { label: "Songkick",   res: eventsSkRes },
       { label: "District",   res: eventsDtRes },
       { label: "BookMyShow", res: eventsBmsRes },
       { label: "Skillboxes", res: eventsSbxRes },
-      { label: "Insider",    res: eventsFbRes },
       { label: "thumpN",     res: eventsTnRes },
     ].filter(s => s.res.status === "fulfilled" && s.res.value)
      .flatMap(s => _extractEvents(s.res.value).map(e => ({ ...e, _source: s.label })));

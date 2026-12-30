@@ -5645,17 +5645,15 @@ function loadLiveEvents() {
   Promise.allSettled([
     fetch('../data/events-district.json').then(r => r.ok ? r.json() : null),
     fetch('../data/events-skillboxes.json').then(r => r.ok ? r.json() : null),
-    fetch('../data/events-paytm.json').then(r => r.ok ? r.json() : null),
     fetch('../data/events-bookmyshow.json').then(r => r.ok ? r.json() : null),
-  ]).then(([districtResult, skillboxResult, townscriptResult, bmsResult]) => {
+  ]).then(([districtResult, skillboxResult, bmsResult]) => {
     const district = districtResult.status === 'fulfilled' ? districtResult.value : null;
     const skillbox = skillboxResult.status === 'fulfilled' ? skillboxResult.value : null;
-    const townscript = townscriptResult.status === 'fulfilled' ? townscriptResult.value : null;
     const bms = bmsResult.status === 'fulfilled' ? bmsResult.value : null;
-    if (!district && !skillbox && !townscript && !bms) return;
+    if (!district && !skillbox && !bms) return;
 
     const mergedCities = _mergeCities(
-      _mergeCities(_mergeCities(district?.cities, skillbox?.cities), townscript?.cities),
+      _mergeCities(district?.cities, skillbox?.cities),
       bms?.cities
     );
     const total = Object.values(mergedCities).reduce((s, a) => s + a.length, 0);

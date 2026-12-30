@@ -102,22 +102,10 @@ SOURCES = [
         "outputs": ["data/social.json"],
     },
     {
-        "name": "playboard",
-        "script": "fetch_playboard.py",
-        "env_required": [],
-        "outputs": ["data/playboard.json"],
-    },
-    {
         "name": "jiosaavn",
         "script": "fetch_jiosaavn.py",
         "env_required": [],
         "outputs": ["data/jiosaavn.json"],
-    },
-    {
-        "name": "events_paytm",
-        "script": "fetch_events_paytm.py",
-        "env_required": [],
-        "outputs": ["data/events-paytm.json"],
     },
     {
         "name": "news_rss",
@@ -136,12 +124,6 @@ SOURCES = [
         "script": "fetch_events_district.py",
         "env_required": [],
         "outputs": ["data/events-district.json"],
-    },
-    {
-        "name": "spotify_playwright",
-        "script": "fetch_spotify_playwright.py",
-        "env_required": [],
-        "outputs": ["data/spotify_playwright.json"],
     },
     {
         "name": "bookmyshow",
@@ -288,7 +270,7 @@ def copy_fallback(output_path: str, source: dict) -> bool:
 def run_source(source: dict) -> dict:
     """
     Run a single source script. Returns a result dict:
-      status: "ok" | "failed" | "skipped"
+      status: "ok" | "empty" | "failed" | "skipped"
       records: int or None
       ms: int
       error: str or None
@@ -335,6 +317,10 @@ def run_source(source: dict) -> dict:
 
         # Count records from primary output if it exists
         records = count_records(source)
+        if records == 0:
+            # Ran without crashing but collected nothing: a broken scraper, not a success.
+            print(f"[{name}] EMPTY in {ms}ms | records=0")
+            return {"status": "empty", "records": 0, "ms": ms, "error": "ran but returned 0 records"}
         print(f"[{name}] OK in {ms}ms | records={records}")
         return {"status": "ok", "records": records, "ms": ms, "error": None}
 
@@ -363,8 +349,11 @@ def count_records(source: dict):
             with open(p) as f:
                 data = json.load(f)
             # Try common keys for record counts
-            for key in ("total", "videos", "artists", "entries", "items",
-                        "enrichment", "posts", "reviewers"):
+            if isinstance(data, list):
+                return len(data)
+            for key in ("total", "videos", "artists", "entries", "items", "events",
+                        "enrichment", "posts", "reviewers", "playlists", "articles",
+                        "trending_tracks", "festivals", "feed", "entities", "cities"):
                 val = data.get(key)
                 if isinstance(val, int):
                     return val
