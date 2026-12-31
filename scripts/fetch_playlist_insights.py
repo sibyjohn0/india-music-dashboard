@@ -151,6 +151,9 @@ def api_get(path, params=None, _retries=3):
 # elsewhere in this repo's Spotify pipeline code): market=IN caps limit at
 # 10: anything higher is a flat 400 "Invalid limit", undocumented by Spotify.
 SEARCH_LIMIT = 10
+ENRICH_ROTATION = 10   # refresh ~1/10 of known playlists per day
+ENRICH_NEW_CAP = 100   # at most this many never-enriched playlists per day
+DISCOVER_ROTATION = 7  # run ~1/7 of the search queries per day
 
 def search_playlists(query, offset=0, limit=SEARCH_LIMIT):
     data = api_get("/search", {"q": query, "type": "playlist", "market": "IN",
@@ -177,9 +180,13 @@ def extract_contact(description):
 
 
 def discover():
-    """Sweep all search queries, return deduped playlist records keyed by id."""
+    """Sweep today's share of the search queries (see DISCOVER_ROTATION), return
+    deduped playlist records keyed by id. Every query still runs once a week."""
     found = {}
+    day = datetime.now(timezone.utc).timetuple().tm_yday
     for qi, query in enumerate(SEARCH_QUERIES):
+        if qi % DISCOVER_ROTATION != day % DISCOVER_ROTATION:
+            continue
         if _severe_rate_limit_hit:
             print(f"  Stopping early at query {qi+1}/{len(SEARCH_QUERIES)}: severe rate limit hit, "
                   f"continuing would just rack up more failed calls against an active ban.")
@@ -320,8 +327,16 @@ def main():
     print(f"Fetching follower counts for {len(registry)} known playlists...")
     never_enriched = [pid for pid, rec in registry.items() if "followers" not in rec]
     already_checked = [pid for pid, rec in registry.items() if "followers" in rec]
-    ordered = {pid: registry[pid] for pid in never_enriched + already_checked}
-    print(f"  Prioritizing {len(never_enriched)} never-enriched playlists before {len(already_checked)} known ones")
+    # QUOTA (2026-12-31): Spotify's Dec 2026 "Personal" developer tier caps
+    # playlist calls per developer account (429 reason QUOTA_EXCEEDED, ~22h).
+    # Re-reading all ~1,500 playlists daily used the whole quota, which also
+    # blocked IIM Radio's playlist writes from a separate app on the same
+    # account. Refresh known playlists on a rotation instead: about 1/10 a day,
+    # so each follower count is at most ~10 days old.
+    day = datetime.now(timezone.utc).timetuple().tm_yday
+    rotation = [pid for i, pid in enumerate(already_checked) if i % ENRICH_ROTATION == day % ENRICH_ROTATION]
+    ordered = {pid: registry[pid] for pid in never_enriched[:ENRICH_NEW_CAP] + rotation}
+    print(f"  Enriching {min(len(never_enriched), ENRICH_NEW_CAP)} never-enriched + {len(rotation)} of {len(already_checked)} known (rotation 1/{ENRICH_ROTATION})")
     enrich_followers(ordered)
 
     print(f"Searching {len(SEARCH_QUERIES)} queries for India-indie playlists...")
