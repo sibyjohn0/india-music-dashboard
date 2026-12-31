@@ -142,7 +142,10 @@ def spotify_resolves(kind, sid):
 
 
 def slugify(name):
-    return re.sub(r"[^a-z0-9]+", "-", (name or "artist").lower()).strip("-") or "artist"
+    # Fold accents first (Sebastián -> sebastian) so they don't become hyphens.
+    import unicodedata
+    folded = unicodedata.normalize("NFKD", name or "artist").encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", folded.lower()).strip("-") or "artist"
 
 
 def load_featured():
