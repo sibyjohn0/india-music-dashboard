@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T07:49:08.224858+00:00",
-  "snapshot_date": "2026-12-30",
+  "generated_at": "2026-12-31T07:52:13.583504+00:00",
+  "snapshot_date": "2026-12-31",
   "cities": {
     "Chennai": {
       "total_shows": 29,
@@ -127,7 +127,7 @@
       "unlisted_shows": 0
     },
     "Mumbai": {
-      "total_shows": 59,
+      "total_shows": 60,
       "venues": [
         {
           "name": "Mahalaxmi Race Course",
@@ -226,7 +226,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 44
+      "unlisted_shows": 45
     },
     "Goa": {
       "total_shows": 65,
@@ -283,7 +283,7 @@
       "unlisted_shows": 59
     },
     "Bangalore": {
-      "total_shows": 136,
+      "total_shows": 138,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -470,7 +470,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 87
+      "unlisted_shows": 89
     },
     "Kolkata": {
       "total_shows": 15,
@@ -546,7 +546,7 @@
       "unlisted_shows": 1
     },
     "Delhi": {
-      "total_shows": 100,
+      "total_shows": 102,
       "venues": [
         {
           "name": "Basko",
@@ -554,7 +554,7 @@
           "price_min": 1000,
           "price_max": 8400,
           "next_date": "26 Dec Sat",
-          "growth": 1
+          "growth": 0
         },
         {
           "name": "BROWN CORTILE",
@@ -741,6 +741,14 @@
           "growth": 0
         },
         {
+          "name": "KOCA",
+          "shows": 1,
+          "price_min": 6000,
+          "price_max": 15000,
+          "next_date": "31 Dec Thu",
+          "growth": null
+        },
+        {
           "name": "Cyber Hub parking",
           "shows": 1,
           "price_min": null,
@@ -757,7 +765,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 69
+      "unlisted_shows": 70
     },
     "Hyderabad": {
       "total_shows": 16,
@@ -801,6 +809,11 @@
           "growth": 0
         }
       ],
+      "unlisted_shows": 1
+    },
+    "Puducherry": {
+      "total_shows": 1,
+      "venues": [],
       "unlisted_shows": 1
     },
     "Hoshiarpur": {
@@ -939,7 +952,7 @@
       "unlisted_shows": 9
     },
     "Pune": {
-      "total_shows": 21,
+      "total_shows": 20,
       "venues": [
         {
           "name": "XCLUSIVE",
@@ -947,14 +960,6 @@
           "price_min": 499,
           "price_max": 2499,
           "next_date": "24 Dec Thu",
-          "growth": 0
-        },
-        {
-          "name": "Backspace",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-30",
           "growth": 0
         }
       ],
@@ -1121,6 +1126,11 @@
       "venues": [],
       "unlisted_shows": 1
     },
+    "Hil": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
+    },
     "Indore": {
       "total_shows": 4,
       "venues": [
@@ -1193,20 +1203,6 @@
         }
       ],
       "unlisted_shows": 1
-    },
-    "Bardez": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "Vagator",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-30",
-          "growth": -1
-        }
-      ],
-      "unlisted_shows": 0
     },
     "Chondhi": {
       "total_shows": 1,
