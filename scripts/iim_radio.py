@@ -7,8 +7,11 @@ promote as the running playlist of the artists we feature.
 
 Writes need a USER token (client-credentials can't modify playlists). The
 refresh token comes from SPOTIFY_IIM_REFRESH_TOKEN (GitHub Actions secret) or,
-locally, ~/.spotify-iim/token.json. Client id/secret come from
-SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET (same Spotify-Indie app).
+locally, ~/.spotify-iim/token.json. Client id/secret come from the dedicated
+"IIM Radio" app (SPOTIFY_IIM_CLIENT_ID / SPOTIFY_IIM_CLIENT_SECRET, or
+~/.spotify-iim/app.json), so the daily pipeline's Spotify traffic can't
+rate-limit playlist writes. Falls back to SPOTIFY_CLIENT_ID / SECRET.
+New app or lost token: python scripts/iim_radio_auth.py
 
 API gotchas (see project memory): artist top-tracks 403s on this app tier, so
 an artist link resolves to the first track of their latest release; playlist
@@ -31,6 +34,7 @@ PLAYLIST_ID = "6O93d2mQY8MpPOK6hJlMru"
 PLAYLIST_URL = f"https://open.spotify.com/playlist/{PLAYLIST_ID}"
 LOCAL_TOKEN = Path.home() / ".spotify-iim" / "token.json"
 LOCAL_ENV = Path.home() / "Downloads" / "music_db" / ".env"
+LOCAL_APP = Path.home() / ".spotify-iim" / "app.json"
 
 _token = None
 _playlist_uris = None
@@ -48,6 +52,16 @@ def _env(key):
     return None
 
 
+def _app_creds():
+    cid, secret = os.environ.get("SPOTIFY_IIM_CLIENT_ID"), os.environ.get("SPOTIFY_IIM_CLIENT_SECRET")
+    if not (cid and secret) and LOCAL_APP.exists():
+        app = json.loads(LOCAL_APP.read_text())
+        cid, secret = app.get("client_id"), app.get("client_secret")
+    if cid and secret:
+        return cid, secret
+    return _env("SPOTIFY_CLIENT_ID"), _env("SPOTIFY_CLIENT_SECRET")
+
+
 def _refresh_token():
     rt = os.environ.get("SPOTIFY_IIM_REFRESH_TOKEN")
     if not rt and LOCAL_TOKEN.exists():
@@ -59,7 +73,7 @@ def _user_token():
     global _token
     if _token:
         return _token
-    cid, secret, rt = _env("SPOTIFY_CLIENT_ID"), _env("SPOTIFY_CLIENT_SECRET"), _refresh_token()
+    cid, secret, rt = _app_creds() + (_refresh_token(),)
     if not (cid and secret and rt):
         return None
     creds = b64encode(f"{cid}:{secret}".encode()).decode()
