@@ -141,6 +141,22 @@ def spotify_resolves(kind, sid):
         return False
 
 
+def queue_for_radio(url, name, email):
+    from pathlib import Path as _P
+    d = _P.home() / "iim_weekly"
+    if not d.exists():
+        return
+    q = d / "radio_queue.txt"
+    if url not in (q.read_text() if q.exists() else ""):
+        with open(q, "a") as fh:
+            fh.write(f"{url}    # {name}\n")
+    p = d / "radio_pending.json"
+    pend = json.loads(p.read_text()) if p.exists() else []
+    if not any(x["url"] == url for x in pend):
+        pend.append({"url": url, "name": name, "email": email or None})
+        p.write_text(json.dumps(pend, indent=1))
+
+
 def slugify(name):
     # Fold accents first (Sebastián -> sebastian) so they don't become hyphens.
     import unicodedata
@@ -503,6 +519,10 @@ def main():
         # Every feature also goes on IIM Radio (standing rule, 2026-12-17).
         radio_status = add_to_radio(sub.get("spotify"), sub.get("bio") or "")
         on_radio = radio_status.startswith(("added", "already"))
+        if not on_radio and sub.get("spotify") and not os.environ.get("GITHUB_ACTIONS"):
+            # Local runs: queue it, and note who to tell once it lands
+            # (~/iim_weekly/radio_flush.py emails them). Kept outside the repo: emails are private.
+            queue_for_radio(sub.get("spotify"), name, (sub.get("email") or "").strip())
         where = ""
         if sub.get("based") or sub.get("audience"):
             where = f" -- based: {sub.get('based') or '?'}, listeners mostly: {sub.get('audience') or '?'}"
