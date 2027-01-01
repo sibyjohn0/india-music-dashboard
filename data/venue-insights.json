@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T07:52:13.583504+00:00",
-  "snapshot_date": "2026-12-31",
+  "generated_at": "2027-01-01T08:02:49.334588+00:00",
+  "snapshot_date": "2027-01-01",
   "cities": {
     "Chennai": {
-      "total_shows": 29,
+      "total_shows": 27,
       "venues": [
         {
           "name": "Kamarajar Arangam",
@@ -15,11 +15,11 @@
         },
         {
           "name": "Bharat Kalachar",
-          "shows": 4,
+          "shows": 3,
           "price_min": 300,
           "price_max": 300,
-          "next_date": "2026-12-31",
-          "growth": 0
+          "next_date": "2027-01-01",
+          "growth": -1
         },
         {
           "name": "Venue To Be Announced",
@@ -35,14 +35,6 @@
           "price_min": 300,
           "price_max": 300,
           "next_date": "22 Nov Sun",
-          "growth": 0
-        },
-        {
-          "name": "Sri Ramanujar Millennium Hall",
-          "shows": 1,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "2026-12-31",
           "growth": 0
         },
         {
@@ -111,20 +103,6 @@
         }
       ],
       "unlisted_shows": 1
-    },
-    "Ludhiana": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "PAU",
-          "shows": 1,
-          "price_min": 3999,
-          "price_max": 3999,
-          "next_date": "2026-12-31",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
     },
     "Mumbai": {
       "total_shows": 60,
@@ -283,7 +261,7 @@
       "unlisted_shows": 59
     },
     "Bangalore": {
-      "total_shows": 138,
+      "total_shows": 135,
       "venues": [
         {
           "name": "HOD CLUB",
@@ -470,7 +448,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 89
+      "unlisted_shows": 86
     },
     "Kolkata": {
       "total_shows": 15,
@@ -540,7 +518,7 @@
       ],
       "unlisted_shows": 0
     },
-    "Calicut": {
+    "Puducherry": {
       "total_shows": 1,
       "venues": [],
       "unlisted_shows": 1
@@ -548,6 +526,14 @@
     "Delhi": {
       "total_shows": 102,
       "venues": [
+        {
+          "name": "Room XO",
+          "shows": 3,
+          "price_min": 999,
+          "price_max": 3999,
+          "next_date": "26 Dec Sat",
+          "growth": 1
+        },
         {
           "name": "Basko",
           "shows": 3,
@@ -562,14 +548,6 @@
           "price_min": 600,
           "price_max": 5000,
           "next_date": "21 Nov Sat",
-          "growth": 0
-        },
-        {
-          "name": "Room XO",
-          "shows": 2,
-          "price_min": 999,
-          "price_max": 3999,
-          "next_date": "26 Dec Sat",
           "growth": 0
         },
         {
@@ -746,7 +724,7 @@
           "price_min": 6000,
           "price_max": 15000,
           "next_date": "31 Dec Thu",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "Cyber Hub parking",
@@ -765,10 +743,15 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 70
+      "unlisted_shows": 69
+    },
+    "Hoshiarpur": {
+      "total_shows": 1,
+      "venues": [],
+      "unlisted_shows": 1
     },
     "Hyderabad": {
-      "total_shows": 16,
+      "total_shows": 12,
       "venues": [
         {
           "name": "Ayaan & Tushara",
@@ -795,31 +778,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 13
-    },
-    "Vagator": {
-      "total_shows": 2,
-      "venues": [
-        {
-          "name": "Artistry,",
-          "shows": 1,
-          "price_min": 1500,
-          "price_max": 3000,
-          "next_date": "30 Dec Wed",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 1
-    },
-    "Puducherry": {
-      "total_shows": 1,
-      "venues": [],
-      "unlisted_shows": 1
-    },
-    "Hoshiarpur": {
-      "total_shows": 1,
-      "venues": [],
-      "unlisted_shows": 1
+      "unlisted_shows": 9
     },
     "Guwahati": {
       "total_shows": 6,
@@ -884,7 +843,7 @@
       "unlisted_shows": 1
     },
     "Dehradun": {
-      "total_shows": 8,
+      "total_shows": 9,
       "venues": [
         {
           "name": "Christmas",
@@ -893,6 +852,14 @@
           "price_max": 4000,
           "next_date": "25 Dec Fri",
           "growth": 0
+        },
+        {
+          "name": "Dehradun",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 499,
+          "next_date": "29 Jan Fri",
+          "growth": null
         },
         {
           "name": "DEHARADUN",
@@ -1131,6 +1098,20 @@
       "venues": [],
       "unlisted_shows": 1
     },
+    "Vagator": {
+      "total_shows": 1,
+      "venues": [
+        {
+          "name": "Artistry,",
+          "shows": 1,
+          "price_min": 1500,
+          "price_max": 3000,
+          "next_date": "30 Dec Wed",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 0
+    },
     "Indore": {
       "total_shows": 4,
       "venues": [
@@ -1173,7 +1154,7 @@
           "name": "WONDERLAND",
           "shows": 1,
           "price_min": 1000,
-          "price_max": 1000,
+          "price_max": 3000,
           "next_date": "31 Dec Thu",
           "growth": 0
         }
@@ -1191,60 +1172,9 @@
       "unlisted_shows": 1
     },
     "Udaipur": {
-      "total_shows": 2,
-      "venues": [
-        {
-          "name": "goSTOPS PLUS Udaipur, Gulab Bagh",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31",
-          "growth": 0
-        }
-      ],
+      "total_shows": 1,
+      "venues": [],
       "unlisted_shows": 1
-    },
-    "Chondhi": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "goSTOPS Alibaug",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
-    "Narendra Nagar": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "Fraz By goSTOPS Rishikesh Tapovan",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
-    },
-    "Mussoorie": {
-      "total_shows": 1,
-      "venues": [
-        {
-          "name": "goSTOPS Mussoorie, Mall Road",
-          "shows": 1,
-          "price_min": null,
-          "price_max": null,
-          "next_date": "2026-12-31",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 0
     },
     "Ranchi": {
       "total_shows": 1,

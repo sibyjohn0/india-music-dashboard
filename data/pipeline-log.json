@@ -29314,5 +29314,149 @@
         "error": null
       }
     }
+  },
+  {
+    "run_at": "2027-01-01T07:57:47.045074+00:00",
+    "overall": "ok",
+    "sources": {
+      "youtube": {
+        "status": "ok",
+        "records": 225,
+        "ms": 246837,
+        "error": null
+      },
+      "lastfm": {
+        "status": "ok",
+        "records": 154,
+        "ms": 54724,
+        "error": null
+      },
+      "radar": {
+        "status": "ok",
+        "records": 148,
+        "ms": 26,
+        "error": null
+      },
+      "insights": {
+        "status": "ok",
+        "records": null,
+        "ms": 672,
+        "error": null
+      },
+      "venue_analysis": {
+        "status": "ok",
+        "records": 49,
+        "ms": 42,
+        "error": null
+      },
+      "monthly_digest": {
+        "status": "ok",
+        "records": null,
+        "ms": 43,
+        "error": null
+      },
+      "spotify": {
+        "status": "ok",
+        "records": 66,
+        "ms": 56467,
+        "error": null
+      },
+      "playlist_insights": {
+        "status": "ok",
+        "records": 1588,
+        "ms": 194983,
+        "error": null
+      },
+      "playlist_insights_pages": {
+        "status": "ok",
+        "records": null,
+        "ms": 67,
+        "error": null
+      },
+      "radar_social": {
+        "status": "ok",
+        "records": null,
+        "ms": 149,
+        "error": null
+      },
+      "social": {
+        "status": "ok",
+        "records": 394,
+        "ms": 22681,
+        "error": null
+      },
+      "jiosaavn": {
+        "status": "ok",
+        "records": 25,
+        "ms": 1237,
+        "error": null
+      },
+      "news_rss": {
+        "status": "ok",
+        "records": 19,
+        "ms": 5704,
+        "error": null
+      },
+      "news_page": {
+        "status": "ok",
+        "records": null,
+        "ms": 27,
+        "error": null
+      },
+      "events_district": {
+        "status": "ok",
+        "records": 92,
+        "ms": 105978,
+        "error": null
+      },
+      "bookmyshow": {
+        "status": "ok",
+        "records": 32,
+        "ms": 41635,
+        "error": null
+      },
+      "skillboxes": {
+        "status": "ok",
+        "records": 481,
+        "ms": 42083,
+        "error": null
+      },
+      "events_thumpn": {
+        "status": "ok",
+        "records": 30,
+        "ms": 23859,
+        "error": null
+      },
+      "festivals_build": {
+        "status": "ok",
+        "records": 25,
+        "ms": 40,
+        "error": null
+      },
+      "festivals_page": {
+        "status": "ok",
+        "records": null,
+        "ms": 29,
+        "error": null
+      },
+      "venues_build": {
+        "status": "ok",
+        "records": 10,
+        "ms": 51,
+        "error": null
+      },
+      "venues_pages": {
+        "status": "ok",
+        "records": null,
+        "ms": 266,
+        "error": null
+      },
+      "radar_static": {
+        "status": "ok",
+        "records": null,
+        "ms": 23,
+        "error": null
+      }
+    }
   }
 ]
