@@ -110,7 +110,7 @@ def page(c, cards):
         if not xs:
             return ""
         items = "".join(f'<li><a href="/artists/{x["id"]}/" style="color:var(--pink-text);font-weight:600">{esc(x["name"])}</a>'
-                        f' <span style="color:var(--muted)">({esc(x["genre"])}, {esc(x["city"])})</span></li>' for x in xs)
+                        f' <span style="color:var(--muted)">({esc(", ".join(filter(None, [x["genre"], x["city"]])))})</span></li>' for x in xs)
         return f'<h2>{esc(label)}</h2>\n<ul style="padding-left:20px;line-height:1.9">{items}</ul>'
 
     body = f"""  <div class="crumb"><a href="/">Home</a> › <a href="/artists/">Featured artists</a> › {esc(c["name"])}</div>
