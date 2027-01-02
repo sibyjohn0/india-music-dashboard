@@ -1561,13 +1561,13 @@
   },
   "2027-01": {
     "month": "2027-01",
-    "snapshots": 1,
-    "last_snapshot_at": "2027-01-01T08:01:53.839283+00:00",
+    "snapshots": 2,
+    "last_snapshot_at": "2027-01-02T07:40:49.351892+00:00",
     "total_videos": 225,
-    "total_artists": 154,
-    "new_artists_seen": 65,
-    "median_score": 64,
-    "median_views": 3440,
+    "total_artists": 186,
+    "new_artists_seen": 117,
+    "median_score": 74,
+    "median_views": 3761,
     "top_artists": [
       {
         "name": "Kalaiyagam Original's",
@@ -1642,34 +1642,34 @@
     ],
     "fastest_growing": [
       {
+        "name": "JANULYRI MUSIC",
+        "views_gained": 410032,
+        "genre": "Folk / Acoustic",
+        "language": "Telugu"
+      },
+      {
         "name": "VEDAN with word",
-        "views_gained": 326447,
+        "views_gained": 326891,
         "genre": "Electronic",
         "language": "Malayalam"
       },
       {
-        "name": "Vathani Tunes",
-        "views_gained": 91354,
-        "genre": "Folk / Acoustic",
-        "language": "Tamil"
-      },
-      {
-        "name": "Sandesh Shetty",
-        "views_gained": 50027,
-        "genre": "Hip Hop / Rap",
+        "name": "Acoustic Collective",
+        "views_gained": 286640,
+        "genre": "Jazz / Blues",
         "language": "Kannada"
       },
       {
-        "name": "Neeraj Madhav",
-        "views_gained": 28194,
-        "genre": "Hip Hop / Rap",
-        "language": "Malayalam"
+        "name": "DIP SR Official",
+        "views_gained": 270943,
+        "genre": "R&B / Soul",
+        "language": "English"
       },
       {
-        "name": "MRSU MUSIC",
-        "views_gained": 21725,
-        "genre": "Indie",
-        "language": "Kannada"
+        "name": "J MURMU",
+        "views_gained": 154706,
+        "genre": "Hip Hop / Rap",
+        "language": "Bengali"
       }
     ],
     "genre_breakdown": [
@@ -1679,39 +1679,39 @@
       ],
       [
         "Folk / Acoustic",
-        47
+        44
       ],
       [
         "Hip Hop / Rap",
-        40
+        44
       ],
       [
         "R&B / Soul",
         23
       ],
       [
+        "Electronic",
+        19
+      ],
+      [
         "Classical/Fusion",
         16
       ],
       [
-        "Electronic",
-        16
-      ],
-      [
         "Rock / Alt",
-        14
+        12
       ],
       [
         "Lo-Fi",
-        8
-      ],
-      [
-        "Indie Pop",
-        4
+        7
       ],
       [
         "Jazz / Blues",
-        3
+        4
+      ],
+      [
+        "Indie Pop",
+        2
       ]
     ],
     "language_breakdown": [
@@ -1753,13 +1753,14 @@
       ]
     ],
     "city_shows": {
-      "Chennai": 27,
+      "Chennai": 26,
       "Mumbai": 60,
-      "Goa": 65,
+      "Goa": 66,
       "Bangalore": 135,
       "Kolkata": 15,
       "India": 1,
       "Puducherry": 1,
+      "Pune": 22,
       "Delhi": 102,
       "Hoshiarpur": 1,
       "Hyderabad": 12,
@@ -1769,7 +1770,6 @@
       "Alwar": 1,
       "Dehradun": 9,
       "Jaipur": 14,
-      "Pune": 20,
       "Delakhari": 2,
       "Dubak": 1,
       "Mohali": 3,
@@ -1804,6 +1804,6 @@
       "Bhopal": 1
     },
     "top_city": "Bangalore",
-    "total_shows": 531
+    "total_shows": 533
   }
 }

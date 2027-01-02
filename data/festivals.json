@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T08:11:04.339997+00:00",
+  "generated_at": "2027-01-02T07:49:04.088240+00:00",
   "counts": {
     "festivals": 25,
     "tours": 16,
     "marquee": 14,
     "international": 5,
     "indian": 36,
-    "new_this_run": 19
+    "new_this_run": 0
   },
   "festivals": [
     {
@@ -383,7 +383,7 @@
           "city": "Kochi",
           "venue": "",
           "time": "04:00 PM",
-          "price": "₹1–₹7,799",
+          "price": "₹899–₹7,799",
           "url": "https://www.skillboxes.com/events/ocha-music-festival-volume-iv-sbvmavii",
           "source": "skillboxes"
         }
@@ -1069,7 +1069,8 @@
       "type": "tour",
       "key": "the sid sriram story",
       "cities": [
-        "Delhi"
+        "Delhi",
+        "Guwahati"
       ],
       "dates": [
         {
@@ -1080,6 +1081,16 @@
           "time": "06:00 PM",
           "price": "₹1,999–₹7,499",
           "url": "https://www.skillboxes.com/events/the-sid-sriram-story-india-tour-2027-sbiamacv",
+          "source": "skillboxes"
+        },
+        {
+          "date": "2027-02-27",
+          "date_obj": "2027-02-27",
+          "city": "Guwahati",
+          "venue": "Guwahati",
+          "time": "06:00 PM",
+          "price": "₹999–₹7,499",
+          "url": "https://www.skillboxes.com/events/the-sid-sriram-story-india-tour-2027-guwahati-sbmmlmsm",
           "source": "skillboxes"
         }
       ],
@@ -1200,27 +1211,7 @@
       "origin": "international"
     }
   ],
-  "new_this_run": [
-    "Rhythm Shaw Live Nothing To Lose India Tour 2026",
-    "AFRO YOKI TOUR",
-    "Dead Man’s Face Debut Release Tour",
-    "New Year Carnival 2026 ft. Shiva Choudhary",
-    "After Dark ft. Monika Starling live in Gurugram",
-    "Lychy Jelly India Tour",
-    "ANAM CARA FESTIVAL 2026",
-    "Christmas Carnival",
-    "Christmas Carnival 2026 ft. Alfaaz",
-    "HEYA FESTIVAL GOA",
-    "Christmas Carnival at Novotel",
-    "Meerut Christmas Mahotsav",
-    "Paradox x Cosy Box presents & Friends live in Mumbai",
-    "Baabarr Mudacer Live – India Tour",
-    "Naarma x Paradox presents &Friends live in Delhi",
-    "FlyHigh Band - Live In Concert",
-    "SEPTOM FESTIVAL 2026",
-    "Himachal Echoes Festival",
-    "NYE WEEKENDER"
-  ],
+  "new_this_run": [],
   "_all_keys": [
     "casa bacard on tour",
     "peter cat recording co",

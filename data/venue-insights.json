@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-01T08:02:49.334588+00:00",
-  "snapshot_date": "2027-01-01",
+  "generated_at": "2027-01-02T07:41:38.203548+00:00",
+  "snapshot_date": "2027-01-02",
   "cities": {
     "Chennai": {
-      "total_shows": 27,
+      "total_shows": 26,
       "venues": [
         {
           "name": "Kamarajar Arangam",
@@ -14,20 +14,20 @@
           "growth": 0
         },
         {
-          "name": "Bharat Kalachar",
-          "shows": 3,
-          "price_min": 300,
-          "price_max": 300,
-          "next_date": "2027-01-01",
-          "growth": -1
-        },
-        {
           "name": "Venue To Be Announced",
           "shows": 3,
           "price_min": 499,
           "price_max": 659,
           "next_date": "2027-02-13",
           "growth": 0
+        },
+        {
+          "name": "Bharat Kalachar",
+          "shows": 2,
+          "price_min": 300,
+          "price_max": 300,
+          "next_date": "2027-01-03",
+          "growth": -1
         },
         {
           "name": "Watson\u2019s Chennai.",
@@ -207,7 +207,7 @@
       "unlisted_shows": 45
     },
     "Goa": {
-      "total_shows": 65,
+      "total_shows": 66,
       "venues": [
         {
           "name": "Thalassa Beach Boutique Resort",
@@ -221,7 +221,7 @@
           "name": "Sunrises",
           "shows": 1,
           "price_min": 2950,
-          "price_max": 8850,
+          "price_max": 14160,
           "next_date": "2027-01-02",
           "growth": 0
         },
@@ -258,7 +258,7 @@
           "growth": 0
         }
       ],
-      "unlisted_shows": 59
+      "unlisted_shows": 60
     },
     "Bangalore": {
       "total_shows": 135,
@@ -523,6 +523,20 @@
       "venues": [],
       "unlisted_shows": 1
     },
+    "Pune": {
+      "total_shows": 22,
+      "venues": [
+        {
+          "name": "XCLUSIVE",
+          "shows": 1,
+          "price_min": 499,
+          "price_max": 2499,
+          "next_date": "24 Dec Thu",
+          "growth": 0
+        }
+      ],
+      "unlisted_shows": 21
+    },
     "Delhi": {
       "total_shows": 102,
       "venues": [
@@ -532,7 +546,7 @@
           "price_min": 999,
           "price_max": 3999,
           "next_date": "26 Dec Sat",
-          "growth": 1
+          "growth": 0
         },
         {
           "name": "Basko",
@@ -859,7 +873,7 @@
           "price_min": 499,
           "price_max": 499,
           "next_date": "29 Jan Fri",
-          "growth": null
+          "growth": 0
         },
         {
           "name": "DEHARADUN",
@@ -917,20 +931,6 @@
         }
       ],
       "unlisted_shows": 9
-    },
-    "Pune": {
-      "total_shows": 20,
-      "venues": [
-        {
-          "name": "XCLUSIVE",
-          "shows": 1,
-          "price_min": 499,
-          "price_max": 2499,
-          "next_date": "24 Dec Thu",
-          "growth": 0
-        }
-      ],
-      "unlisted_shows": 19
     },
     "Delakhari": {
       "total_shows": 2,
